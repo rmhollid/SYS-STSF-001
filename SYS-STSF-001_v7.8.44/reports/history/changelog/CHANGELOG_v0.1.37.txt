@@ -1,0 +1,6 @@
+STSF_SOURCE_v0.1.37
+- Repaired the twelfth identified governing-standard defect without changing STSF authority version 7.8.23.
+- Added the twelve missing intrinsic validation_rule_record instances for VAL-STSF-001 through VAL-STSF-009 and VAL-STSF-013 through VAL-STSF-015.
+- Defined an exact self-hosting projection requiring one record for every canonical rule with matching severity and error_code.
+- Incremented the included validator implementation from PRG-VALIDATE-001_v0.1.13.py to PRG-VALIDATE-001_v0.1.14.py while retaining STD-VALIDATE-001 authority version 0.1.5.
+- Preserved the thirteenth and later defects for individual review.

@@ -1,0 +1,6 @@
+STSF_SOURCE_v0.1.29
+- Repaired the fourth identified governing-standard defect without changing STSF authority version 7.8.23.
+- Added VAL-STSF-023 as the dedicated canonical-source verification defect for current-state artifact requests.
+- Canonical-source verification failure now rejects every requested artifact before undeclared-artifact or eligibility rules are evaluated.
+- Incremented the included validator implementation from PRG-VALIDATE-001_v0.1.7.py to PRG-VALIDATE-001_v0.1.8.py while retaining STD-VALIDATE-001 authority version 0.1.5.
+- Added regression probes proving a valid hash permits generation and a mismatched hash produces only VAL-STSF-023 for all requests.

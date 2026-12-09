@@ -1,0 +1,13 @@
+{
+  "report": "STSF_CORE_REPAIR_AUDIT",
+  "version": "0.1.9",
+  "source": "STSF_SOURCE_v0.1.8",
+  "actions": [
+    "examined v0.1.8 package shape",
+    "expanded CMP into STD-CMP-001_v0.1.1",
+    "updated PRG-CMP and SPL-CMP bindings to v0.1.1",
+    "updated stsf.py to validate corrected std/prg/spl/cmp root model through PRG-STSF-CORE-001_v0.1.8",
+    "regenerated MANIFEST.json and MANIFEST.sha256"
+  ],
+  "known_status": "draft repair package; not declared production-ready"
+}

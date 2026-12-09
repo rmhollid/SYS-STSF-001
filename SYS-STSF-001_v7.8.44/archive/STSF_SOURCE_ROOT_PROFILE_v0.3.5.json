@@ -1,0 +1,65 @@
+{
+  "profile_id": "STSF_SOURCE_ROOT_PROFILE",
+  "version": "0.3.5",
+  "required_directories": [
+    "std",
+    "prg",
+    "spl",
+    "cmp",
+    "registry",
+    "tools",
+    "validation",
+    "reports",
+    "archive"
+  ],
+  "required_entrypoints": [
+    "stsf.py",
+    "std.py",
+    "prg.py",
+    "spl.py",
+    "cmp.py",
+    "SOURCE_SYSTEM_BINDING.json"
+  ],
+  "active_standard_glob": "std/STD-*.txt",
+  "cmp_adapter": "cmp/cmp",
+  "package": "SYS-STSF-001_v7.8.35",
+  "required_registries": [
+    "registry/PARENT_STANDARD_REGISTRY.json",
+    "registry/TOOLS_REGISTRY.json"
+  ],
+  "canonical_family_registry": "registry/PARENT_STANDARD_REGISTRY.json",
+  "authority_layer_order": [
+    "STD",
+    "PRG",
+    "SPL"
+  ],
+  "execution_surface_order": [
+    "STD",
+    "PRG",
+    "SPL",
+    "CMP"
+  ],
+  "manifest_policy": {
+    "json_excludes": [
+      "MANIFEST.json",
+      "MANIFEST.sha256"
+    ],
+    "sha256_excludes": [
+      "MANIFEST.sha256"
+    ],
+    "sha256_covers_manifest_json": true,
+    "verify_before_package_execution": true
+  },
+  "canonical_entrypoint_execution": {
+    "invocation": "direct_executable",
+    "python_flags": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "utf8"
+    ],
+    "environment_policy": "fixed_minimal"
+  },
+  "target_stsf_version": "7.8.31"
+}

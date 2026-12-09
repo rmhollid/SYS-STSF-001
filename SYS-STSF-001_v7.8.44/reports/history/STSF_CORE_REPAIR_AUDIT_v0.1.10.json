@@ -1,0 +1,12 @@
+{
+  "audit_id": "STSF_CORE_REPAIR_AUDIT_v0.1.10",
+  "status": "PASS",
+  "changes": [
+    "Added std/PARENT_STANDARD_REGISTRY.json",
+    "Added PRG-STSF-CORE-001_v0.1.9.py with parent registry validation",
+    "Updated stsf.py to call PRG-STSF-CORE-001_v0.1.9.py",
+    "Updated read me.txt with v0.1.10 repair note",
+    "Added validation/STSF_PARENT_STANDARD_REGISTRY_v0.1.10.txt"
+  ],
+  "scope": "Parent-standard registry repair only"
+}

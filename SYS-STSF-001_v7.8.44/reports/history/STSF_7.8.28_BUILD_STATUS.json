@@ -1,0 +1,90 @@
+{
+  "conformance_claim": "NONE",
+  "governing_standard": {
+    "identifier": "STD-STSF-001",
+    "normalization": "STD-STSF-004 -> STD-STSF-001 only",
+    "path": "std/STD-STSF-001_v7.8.28_reconstructed_REVIEW.txt",
+    "version": "7.8.28"
+  },
+  "known_gaps": [
+    {
+      "detail": "Packaged STD-VALIDATE-001 v0.1.5 / PRG-VALIDATE-001 v0.1.26 targets STSF 7.8.23 and cannot certify 7.8.27.",
+      "id": "GAP-7827-001",
+      "state": "MISSING_RECONSTRUCTION",
+      "surface": "validator"
+    },
+    {
+      "detail": "STD-PRG-001 v0.3.1, STD-SPL-001 v0.4.0, and STD-CMP-001 v1.1.0 remain STSF 7.8.23-governed artifacts.",
+      "id": "GAP-7827-002",
+      "state": "MISSING_RECONSTRUCTION",
+      "surface": "governed STD documents"
+    },
+    {
+      "detail": "PRG-STSF-CORE-001 v0.1.28 still identifies STD-STSF-004 v7.8.23 and does not yet implement 7.8.27 per-function STD-reason traceability.",
+      "id": "GAP-7827-003",
+      "state": "MISSING_RECONSTRUCTION",
+      "surface": "STSF PRG"
+    },
+    {
+      "detail": "SPL-STSF-CORE-001 v0.2.14 remains compatible with STSF 7.8.23.",
+      "id": "GAP-7827-004",
+      "state": "MISSING_RECONSTRUCTION",
+      "surface": "STSF SPL binding"
+    },
+    {
+      "detail": "The root binding remains the v0.1.51 transition descriptor model; 7.8.27 inventory/role-binding reconstruction is still required.",
+      "id": "GAP-7827-005",
+      "state": "MISSING_RECONSTRUCTION",
+      "surface": "source-system binding"
+    },
+    {
+      "detail": "The six 7.8.27 canonical artifacts/* materialized surface files have not yet been generated for this build.",
+      "id": "GAP-7827-006",
+      "state": "MISSING",
+      "surface": "materialized integral surfaces"
+    },
+    {
+      "detail": "Two previously identified 7.8.27 text issues remain intentionally unrepaired: canonicalization input closure and the Section 8.10 reference to Section 6.8 rather than 7.3.",
+      "id": "GAP-7827-007",
+      "state": "KNOWN_STANDARD_ISSUES",
+      "surface": "selected STD text"
+    },
+    {
+      "detail": "Existing reports/current and validation/current evidence describes the carried-forward v0.1.50/v0.1.51 7.8.23 system and is not 7.8.27 certification evidence.",
+      "id": "GAP-7827-008",
+      "state": "STALE_FOR_TARGET",
+      "surface": "evidence"
+    },
+    {
+      "detail": "Carried-forward implementations are retained byte-for-byte except root identity surfaces; each must be reconstructed/revalidated before 7.8.27 conformance is claimed.",
+      "id": "GAP-7827-009",
+      "state": "REVALIDATION_REQUIRED",
+      "surface": "subordinate PRG/SPL/CMP implementations"
+    }
+  ],
+  "package": "SYS-STSF-001_v7.8.28",
+  "package_version": "7.8.28",
+  "present_core": {
+    "authority_containers": [
+      "std",
+      "prg",
+      "spl",
+      "cmp"
+    ],
+    "human_access_document": "read me.txt",
+    "kernel": "stsf.py",
+    "stsf_prg": "prg/PRG-STSF-CORE-001_v0.1.28.py",
+    "stsf_spl": "spl/SPL-STSF-CORE-001_v0.2.14.txt",
+    "validator": "tools/STD-VALIDATE-001_v0.1.5"
+  },
+  "release_claim": "REVIEW_BUILD_ONLY",
+  "source_baseline": {
+    "package": "SYS-STSF-001_v7.8.27",
+    "sha256": "ccc874b9238caae25a7c11b5f78ab16f212caa4304ab8927e109035d901cb0cb"
+  },
+  "status": "REVIEW_INCOMPLETE",
+  "change_scope": "PRINTABLE_PAGE_FORMAT_ONLY_IN_CORE_STD; PRG/SPL/CMP/VALIDATOR NOT RECONSTRUCTED",
+  "new_section": "10.14 PRINTABLE_PAGE_FORMAT",
+  "remaining_known_gaps_from_7_8_27": "All nine inherited v7.8.27 build-status gaps remain unresolved; none is asserted closed by this formatting-only reconstruction.",
+  "validation_limit": "No exact-version 7.8.28 validator exists in this package; original 7.8.27 core package validation failed before mutation."
+}

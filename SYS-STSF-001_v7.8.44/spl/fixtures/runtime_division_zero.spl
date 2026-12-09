@@ -1,0 +1,3 @@
+module runtime.division_zero;
+export { main };
+pure fn main() -> Int { return 1 / 0; }

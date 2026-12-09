@@ -1,0 +1,4 @@
+module invalid.forward;
+export { main };
+pure fn main() -> Int { return later(); }
+pure fn later() -> Int { return 1; }

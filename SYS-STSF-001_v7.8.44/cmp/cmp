@@ -1,0 +1,21 @@
+#!/usr/bin/env -S -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C LC_ALL=C python3 -I -S -B -X utf8
+"""Reference identity host adapter.
+
+This proves the byte-in, byte-out adapter boundary. Replace this file with the
+actual host CMP adapter while preserving stdin/stdout and exit semantics.
+"""
+from __future__ import annotations
+import sys
+
+if not sys.flags.isolated:
+    sys.stderr.write("ERR_STSF_PYTHON_ISOLATION: execute this package entrypoint directly; do not invoke it through python3.\n")
+    raise SystemExit(78)
+
+def main() -> int:
+    payload = sys.stdin.buffer.read()
+    sys.stdout.buffer.write(payload)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

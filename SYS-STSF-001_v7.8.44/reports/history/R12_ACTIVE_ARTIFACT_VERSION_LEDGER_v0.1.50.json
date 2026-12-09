@@ -1,0 +1,134 @@
+{
+  "package": "STSF_SOURCE_v0.1.50",
+  "generated_at": "2026-08-06",
+  "registry": "registry/PARENT_STANDARD_REGISTRY.json",
+  "authority_layer_order": [
+    "STD",
+    "PRG",
+    "SPL"
+  ],
+  "execution_surface_order": [
+    "STD",
+    "PRG",
+    "SPL",
+    "CMP"
+  ],
+  "artifacts": [
+    {
+      "family": "STSF",
+      "kind": "STD",
+      "path": "std/STD-STSF-004_v7.8.23_reconstructed.txt",
+      "sha256": "50a32c8e253150d10e10b98ba372d4b33126d2660be697bac7d87eae83817607"
+    },
+    {
+      "family": "STSF",
+      "kind": "PRG",
+      "path": "prg/PRG-STSF-CORE-001_v0.1.28.py",
+      "sha256": "a4a5ae80b8c53f8c9d852493e13dd5b70333bcdc314f517fbf26efc22128345e"
+    },
+    {
+      "family": "STSF",
+      "kind": "SPL",
+      "path": "spl/SPL-STSF-CORE-001_v0.2.14.txt",
+      "sha256": "38ceb30a0a6f68054b06e569429e78f3287cee2ad6a87f5ae911655255d284f5"
+    },
+    {
+      "family": "STSF",
+      "kind": "ENTRYPOINT",
+      "path": "stsf.py",
+      "sha256": "b8190813b74893dd528bf65e2a1dbdef62b7e3cc8e7f09824b83af5c7c4f3eca"
+    },
+    {
+      "family": "PRG",
+      "kind": "STD",
+      "path": "std/STD-PRG-001_v0.3.1.txt",
+      "sha256": "d6b5340d35ff5a2cbff85986080969d371002ce3d478a2ceed5f7ff164165c82"
+    },
+    {
+      "family": "PRG",
+      "kind": "PRG",
+      "path": "prg/PRG-PRG-001_v0.2.1.py",
+      "sha256": "de5867edebf45911da67c4591308a2e75c86335bbe01796b4c7c8cd56f2c227f"
+    },
+    {
+      "family": "PRG",
+      "kind": "SPL",
+      "path": "spl/SPL-PRG-001_v0.2.2.txt",
+      "sha256": "1097bf3463cbbf47d42c7bda32e9bd6420201116af1f7fc862435255f97708ab"
+    },
+    {
+      "family": "PRG",
+      "kind": "ENTRYPOINT",
+      "path": "prg.py",
+      "sha256": "6874366a69a292f710b7b16ced944df3501cadbe60038b282df5d91b8e1898ee"
+    },
+    {
+      "family": "SPL",
+      "kind": "STD",
+      "path": "std/STD-SPL-001_v0.4.0.txt",
+      "sha256": "5943d2156eb6b0c16d9124456fee0ef991c04bd71cd3073870bda6df1832b166"
+    },
+    {
+      "family": "SPL",
+      "kind": "PRG",
+      "path": "prg/PRG-SPL-001_v0.3.1.py",
+      "sha256": "5ca3c5f5e803794719e2c60b811b4711089a7d38b7e2ef6c62a856ead7ece480"
+    },
+    {
+      "family": "SPL",
+      "kind": "SPL",
+      "path": "spl/SPL-SPL-001_v0.3.1.txt",
+      "sha256": "ece6c117f59bcb40736a248f0e2fa2818a6310efb159aa252c221dc3c1b8ad8c"
+    },
+    {
+      "family": "SPL",
+      "kind": "ENTRYPOINT",
+      "path": "spl.py",
+      "sha256": "5eee09073cf141e1d54e2eb0139c308facefb9dd329d486a46c9ad4cf3b7e1b3"
+    },
+    {
+      "family": "CMP",
+      "kind": "STD",
+      "path": "std/STD-CMP-001_v1.1.0.txt",
+      "sha256": "1721b4c0b13534b27d5e51e33f22b49c1901e277186505d5856556762cc34f00"
+    },
+    {
+      "family": "CMP",
+      "kind": "PRG",
+      "path": "prg/PRG-CMP-001_v1.1.0.py",
+      "sha256": "e52ede08cb70a232c6eb630583156abb94012a3736aa4eff7a11ee54fd14ed91"
+    },
+    {
+      "family": "CMP",
+      "kind": "SPL",
+      "path": "spl/SPL-CMP-001_v1.1.0.txt",
+      "sha256": "06eb9e5707998585ade5c4bd4809ef72c3c9ee809f1713ed8e89cd35ad94257a"
+    },
+    {
+      "family": "CMP",
+      "kind": "ENTRYPOINT",
+      "path": "cmp.py",
+      "sha256": "58df16358f364b8daaadd1c172443182ab49da8a7c493e7b70f7b3b46825e355"
+    },
+    {
+      "family": "CMP",
+      "kind": "ADAPTER",
+      "path": "cmp/cmp",
+      "sha256": "1001c1348bf12def37a5bf314919109995df3309630c5a86bab81921e1d3dfb2"
+    }
+  ],
+  "nested_manifest_policy": {
+    "root_manifest_self_exclusion": "MANIFEST.sha256 only",
+    "nested_manifests": "included and hash-protected",
+    "registered_tool_manifests": "independently exact-coverage verified"
+  },
+  "included_tools": {
+    "STD-VALIDATE-001": {
+      "package_version": "0.1.5",
+      "runtime": "tools/STD-VALIDATE-001_v0.1.5/prg/PRG-VALIDATE-001_v0.1.26.py",
+      "manifest": "tools/STD-VALIDATE-001_v0.1.5/manifest/MANIFEST.sha256"
+    }
+  },
+  "status": "SEALED_BLUEPRINT_PRE_DVA",
+  "relative_path_policy": "one or more normalized path components; slash optional for a single component"
+}

@@ -1,0 +1,14 @@
+SYS-STSF-001 / VERSION 7.8.29 / REVIEW
+DATE: 2026-10-09
+BASELINE: SYS-STSF-001_v7.8.28_REVIEW_FORMATTING_ONLY.tar.gz
+SCOPE: R-01 core STD canonicalization parse input closure only.
+
+- Required normalized_document_text in SCHEMA_PARSE_DOCUMENT_OUTPUT.
+- Bound canonical bodies to the retained normalized document text.
+- Added deterministic acceptance/rejection and source-span checks.
+- Reused VAL-STSF-006 and VAL-STSF-024 without new validation IDs.
+- Preserved the canonical AST key set and hashing algorithm.
+- Updated exact-version self-hosting constants to 7.8.29.
+- Preserved Section 10.14 print layout unchanged.
+- Core runtime, validator, PRG and SPL remain unchanged (review only).
+- R-02 incorrect Section 8.10 cross-reference remains unresolved.

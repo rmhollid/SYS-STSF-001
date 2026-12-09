@@ -1,0 +1,15 @@
+STSF_SOURCE_v0.1.50 CHANGELOG
+
+SCOPE
+- Repair relative-path schemas so valid single-component relative paths are accepted without changing STSF authority version 7.8.23.
+
+CHANGES
+- Changed six artifact/canonical-path schema patterns from one-or-more separators to zero-or-more separators after the required first segment.
+- Explicitly defined that a normalized relative path may contain one or multiple path segments.
+- Preserved rejection of absolute paths, dot segments, empty segments, trailing separators, and backslashes.
+- Added validator runtime enforcement, self-test probes, focused regression, CTI review, and root validation gate.
+
+IMPLEMENTATION VERSIONS
+- PRG-STSF-CORE-001 v0.1.27 -> v0.1.28.
+- SPL-STSF-CORE-001 v0.2.13 -> v0.2.14.
+- PRG-VALIDATE-001 v0.1.25 -> v0.1.26.

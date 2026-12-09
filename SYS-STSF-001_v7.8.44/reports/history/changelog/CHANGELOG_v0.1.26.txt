@@ -1,0 +1,4 @@
+STSF_SOURCE_v0.1.26
+- Corrected the two target_stsf_version regular-expression literals in active STD-STSF-004 v7.8.23 from ^7\.8\.22$ to ^7\.8\.23$.
+- Classified the correction as clerical reconstruction errata: authority version, requirement meaning, and governed-document compatibility remain 7.8.23.
+- Incremented only the containing source-package version and refreshed package identity, manifest, ledger, audit, and validation records.

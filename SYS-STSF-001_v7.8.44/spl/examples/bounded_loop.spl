@@ -1,0 +1,12 @@
+module examples.bounded_loop;
+import spl.core.io { print_int };
+export { main };
+
+const VALUES: List[Int] = [1, 2, 3];
+
+effect fn main() -> Int {
+    bounded[3] for item in VALUES {
+        print_int(item);
+    }
+    return 3;
+}

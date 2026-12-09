@@ -1,0 +1,19 @@
+STSF_SOURCE_v0.1.24 RELEASE AUDIT
+STATUS: PASS
+CTI_STATUS: CTI_EXTERNAL_UNAVAILABLE
+
+APPROVED MUTATIONS APPLIED
+- registry/PARENT_STANDARD_REGISTRY.json restored as the single canonical family registry.
+- Active separated registries removed.
+- Foundational order retained as STD -> PRG -> SPL -> CMP.
+- COMPUTE family normalized to STD-CMP-001_v1.0.0, PRG-CMP-001_v1.0.0, and SPL-CMP-001_v1.0.0.
+- CMP surfaces normalized to cmp.py, cmp/cmp, cmp cmp, and cmp(...).
+- Blind byte-in/byte-out behavior and the three-field receipt contract retained.
+
+VALIDATION
+- Active STD documents: PASS
+- Active PRG bindings: PASS
+- Active SPL bindings: PASS
+- CMP runtime vectors: PASS
+- Parent registry structure: PASS
+- Obsolete active naming check: PASS

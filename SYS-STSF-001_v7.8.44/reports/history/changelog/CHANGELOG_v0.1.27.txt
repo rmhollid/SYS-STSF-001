@@ -1,0 +1,6 @@
+STSF_SOURCE_v0.1.27
+- Repaired archival-mode version classification in active STD-STSF-004 v7.8.23.
+- exact_version_status now records version relationship independently from archival_status.
+- archival_mode now determines ARCHIVAL_ONLY and forces NON_COMPLIANT without converting an exact or legacy version relationship into MISMATCHED_VERSION.
+- Retained STSF authority version 7.8.23 and incremented only the containing source-package version.
+- Incremented the included validator implementation from PRG-VALIDATE-001_v0.1.5.py to PRG-VALIDATE-001_v0.1.6.py while retaining STD-VALIDATE-001 package authority version 0.1.5.

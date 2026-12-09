@@ -1,0 +1,23 @@
+STSF_SOURCE_v0.1.38 RELEASE AUDIT
+STATUS: VALIDATED_PACKAGE_CONTENT
+DVA_STATUS: EXTERNAL_DVA_AUDIT_REQUIRED_AND_SUPPLIED_WITH_RELEASE
+
+GOVERNING AUTHORITY
+- STD-STSF-004 remains authority version 7.8.23 with STATUS REVIEW.
+- No governing-standard requirement changed in this repair.
+
+VALIDATION FOUNDATION REPAIR 1
+- IFACE_VALIDATE_DOCUMENT emits exactly SCHEMA_VALIDATE_DOCUMENT_OUTPUT.
+- IFACE_CANONICALIZE_DOCUMENT emits only declared canonicalization fields and no unrequested byte-sequence hex.
+- IFACE_GENERATE_CURRENT_STATE_ARTIFACTS retains its exact closed output.
+- IFACE_VALIDATE_SOURCE_SYSTEM emits exactly one source_system_result wrapper.
+- Source-system defects conform exactly to SCHEMA_DEFECT_RECORD.
+- CLI process exit status is derived separately and is not inserted into governed interface objects.
+- Included validator runtime is PRG-VALIDATE-001_v0.1.15.py.
+
+SCOPE CONTROL
+- STSF authority version changed: no.
+- Active PRG, SPL, and CMP family authority documents changed: no.
+- Included validator authority remains 0.1.5.
+- Remaining refreshed validation-foundation blockers are not claimed repaired.
+- Archive hash and native DVA evidence are external release artifacts to avoid self-reference.

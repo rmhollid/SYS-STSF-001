@@ -1,0 +1,26 @@
+SPL RECONSTRUCTION LIMITS
+IDENTIFIER: SPL-RECONSTRUCTION-LIMITS-001
+VERSION: 0.1.0
+
+IMPLEMENTED
+- complete bounded language reference
+- deterministic lexer/parser
+- source-order namespace validation
+- static type/effect/state validation
+- bounded-loop proof validation
+- canonical JSON IR
+- tree-walking runtime
+- ModuleState and HostRegistry
+- common functions
+- CLI, examples, fixtures, and tests
+
+NOT IMPLEMENTED
+- unrecovered historical compiler source
+- self-hosted SPL compiler
+- optimizer, bytecode, native backend
+- package registry or remote imports
+- language-model generator/training system
+- graphical workbench
+- concurrency or asynchronous runtime
+
+These omissions are explicit and fail closed. They do not exist as hidden or placeholder execution claims.

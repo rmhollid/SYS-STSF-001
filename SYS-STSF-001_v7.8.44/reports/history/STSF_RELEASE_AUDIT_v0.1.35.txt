@@ -1,0 +1,24 @@
+STSF_SOURCE_v0.1.35 RELEASE AUDIT
+STATUS: PASS_PENDING_FINAL_ARCHIVE_VERIFICATION
+CTI_STATUS: VALIDATED_DECISION_SUPPORT_ONLY
+
+GOVERNING AUTHORITY
+- STD-STSF-004 remains authority version 7.8.23 with STATUS REVIEW.
+- This reconstruction repairs only the repeated minimal-root omission of SPL.
+
+TENTH DEFECT REPAIR
+- The Minimal Operator Root definition names std, prg, and spl.
+- The normative filesystem example contains the spl language path.
+- IFACE-STSF-906 names STD/PRG/SPL binding checks.
+- VAL-STSF-018, Section 10.11, Section 11.6, and Section 14 all require or display spl consistently.
+- The included validator runtime already enforced spl and remains PRG-VALIDATE-001_v0.1.12.
+
+SCOPE CONTROL
+- Active PRG, SPL, and CMP family standards and runtimes changed: 0.
+- Included validator authority remains 0.1.5 and runtime remains 0.1.12.
+- CTI supplied validated decision support and no mutation authority.
+- DVA alone shall mutate the verified baseline archive.
+
+PUBLICATION CONDITION
+- DVA inspect, plan, apply, and independent verify shall PASS.
+- The DVA-produced archive shall pass manifest, native package, regression, exact-scope, and residue verification.

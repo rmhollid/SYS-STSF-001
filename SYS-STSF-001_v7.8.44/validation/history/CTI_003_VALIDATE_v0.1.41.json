@@ -1,0 +1,15 @@
+{
+  "failures": [],
+  "non_claims": [
+    "source-shape validation is not full STSF semantic compliance",
+    "STSF.py/stsf.py wrapper is prohibited in CTI-003 bundle"
+  ],
+  "required_root_items": [
+    "README.txt",
+    "std/",
+    "prg/",
+    "spl/"
+  ],
+  "section_status": "PASS",
+  "shape_valid": true
+}

@@ -1,0 +1,22 @@
+STSF_SOURCE_v0.1.26 RELEASE AUDIT
+STATUS: PASS_PENDING_FINAL_ARCHIVE_VERIFICATION
+CTI_STATUS: NOT_REQUIRED_FOR_EXACT_CLERICAL_CORRECTION
+
+GOVERNING AUTHORITY
+- STD-STSF-004 remains authority version 7.8.23 with STATUS REVIEW.
+- No authority rule, interface intent, compatibility target, or lifecycle status changed.
+
+APPROVED ERRATA
+- SCHEMA_VALIDATE_DOCUMENT_INPUT target_stsf_version pattern corrected from ^7\.8\.22$ to ^7\.8\.23$.
+- SCHEMA_VERSION_STATUS_INPUT target_stsf_version pattern corrected from ^7\.8\.22$ to ^7\.8\.23$.
+- The corrections align each schema with its existing prose and document metadata.
+
+SCOPE CONTROL
+- Active governing-standard semantic changes: 0.
+- Active governing-standard clerical replacements: 2.
+- Subordinate STD, PRG, SPL, and CMP authority versions changed: 0.
+- Bundled independent-tool authority changed: 0.
+
+PUBLICATION CONDITION
+- DVA inspect, plan, apply, and independent verify shall PASS.
+- The DVA-produced archive shall pass manifest, native package, exact-literal, and residue verification.

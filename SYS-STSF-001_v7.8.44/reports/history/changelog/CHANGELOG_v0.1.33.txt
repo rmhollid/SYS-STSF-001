@@ -1,0 +1,7 @@
+STSF_SOURCE_v0.1.33
+- Repaired the eighth identified governing-standard defect without changing STSF authority version 7.8.23.
+- Replaced pre-decoded document-string inputs with canonical RFC 4648 Base64 transport for exact candidate bytes.
+- Required strict UTF-8 decoding inside parse, validation, and source-system logical interfaces before normalization or semantic inspection.
+- Added VAL-STSF-024 and exact byte-boundary regression coverage.
+- Incremented the included validator implementation from PRG-VALIDATE-001_v0.1.11.py to PRG-VALIDATE-001_v0.1.12.py while retaining STD-VALIDATE-001 authority version 0.1.5.
+- Preserved the ninth identified profile-model contradiction for separate repair.

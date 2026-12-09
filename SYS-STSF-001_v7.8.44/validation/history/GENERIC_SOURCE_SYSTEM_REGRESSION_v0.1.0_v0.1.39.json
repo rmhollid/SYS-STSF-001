@@ -1,0 +1,32 @@
+{
+  "package": "STSF_SOURCE_v0.1.39",
+  "test": "generic_source_system_adapter",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "core_valid",
+      "ok": true
+    },
+    {
+      "name": "core_compliant",
+      "ok": true
+    },
+    {
+      "name": "validator_package_valid",
+      "ok": true
+    },
+    {
+      "name": "generic_no_identity_constants",
+      "ok": true
+    },
+    {
+      "name": "unknown_top_level_rejected",
+      "ok": true
+    },
+    {
+      "name": "missing_descriptor_rejected",
+      "ok": true
+    }
+  ],
+  "check_count": 6
+}

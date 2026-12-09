@@ -1,0 +1,85 @@
+{
+  "package": "STSF_SOURCE_v0.1.29",
+  "generated_at": "2026-08-05",
+  "status": "PASS",
+  "cti_status": "NOT_INVOKED_DETERMINISTIC_REPAIR",
+  "evidence_phase": "PRE_FINAL_SEAL_SOURCE_STATE",
+  "self_reference_note": "This record is manifest-covered. Final sealed-archive validation is emitted as external independent evidence after DVA application.",
+  "results": [
+    {
+      "gate": "MANIFEST_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "ROOT_SAFETY",
+      "status": "PASS"
+    },
+    {
+      "gate": "PARENT_REGISTRY_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "PRG_STATIC_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "STD_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "PRG_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "SPL_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "CMP_RUNTIME_TESTS",
+      "status": "PASS"
+    },
+    {
+      "gate": "CORE_SECURITY_TESTS",
+      "status": "PASS"
+    },
+    {
+      "gate": "NORMALIZATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "RESIDUE",
+      "status": "PASS"
+    },
+    {
+      "gate": "VALIDATOR_SELF_TEST",
+      "status": "PASS",
+      "probe_count": 22
+    },
+    {
+      "gate": "CANONICAL_SOURCE_HASH_VALID_GENERATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "CANONICAL_SOURCE_HASH_MISMATCH_REJECTION",
+      "status": "PASS"
+    },
+    {
+      "gate": "CANONICAL_SOURCE_HASH_PRECEDENCE",
+      "status": "PASS"
+    }
+  ],
+  "native_gate_count": 11,
+  "native_gate_names": [
+    "MANIFEST_VALIDATION",
+    "ROOT_SAFETY",
+    "PARENT_REGISTRY_VALIDATION",
+    "PRG_STATIC_VALIDATION",
+    "STD_VALIDATION",
+    "PRG_VALIDATION",
+    "SPL_VALIDATION",
+    "CMP_RUNTIME_TESTS",
+    "CORE_SECURITY_TESTS",
+    "NORMALIZATION",
+    "RESIDUE"
+  ]
+}

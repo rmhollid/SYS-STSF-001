@@ -1,0 +1,18 @@
+SYS-STSF-001 / VERSION 7.8.33 / REVIEW_INCOMPLETE
+DATE: 2026-11-29
+BASELINE: v7.8.32 R08 / F02
+SCOPE: R09 / F03 stage 1, native document-core migration only.
+
+- Port the actual document engine into stsf.py, not a subprocess wrapper.
+- Preserve legacy 7.8.23 parsing/canonicalization/hashing/validation behavior.
+- Add read-only validate-document and canonical kernel adapters.
+- Default CLI document target explicitly to governing STSF 7.8.31.
+- Route STD/SPL document checks to the native kernel.
+- Require structured conformance, exact version, active status and valid
+  hashing for PASS, correcting exit-zero/VALID-only acceptance.
+- Preserve the separate validator byte-for-byte as a comparison reference
+  and source-system/self-test provider pending later migration/retirement.
+- Preserve core STD 7.8.31 and all non-operator PRG/SPL/CMP implementation
+  bytes. Register no new conformance claim over legacy function records.
+
+LIMITS: F03 is partial. F04-F09 remain open. No certification claim.

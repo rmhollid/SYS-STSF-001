@@ -1,0 +1,4 @@
+module invalid.wildcard;
+import spl.core.math { * };
+export { main };
+pure fn main() -> Int { return 0; }

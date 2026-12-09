@@ -1,0 +1,6 @@
+module runtime.validation_failure;
+export { main };
+pure fn main(value: Int) -> Int {
+    validate { require value >= 0; }
+    return value;
+}

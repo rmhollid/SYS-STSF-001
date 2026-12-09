@@ -1,0 +1,28 @@
+STSF_SOURCE_v0.1.40 CHANGELOG
+DATE: 2026-08-05
+SCOPE: reconstructed SPL in-house programming-language subsystem
+
+ADDED
+- Complete reconstructed SPL core language reference.
+- Lexical, grammar, type/semantic, and error references.
+- User guide, compiler/runtime guide, and troubleshooting guide.
+- Canonical common-function catalog and stage-0 implementations.
+- Deterministic lexer, parser, semantic analyzer, type/effect checker, compiler, canonical IR emitter, and reference interpreter.
+- ModuleState and HostRegistry runtime boundaries.
+- Canonical IR and runtime-binding reconstruction profiles.
+- Accepted, rejected, runtime-error, and golden-IR conformance fixtures.
+- Examples and native conformance/unit-test runners.
+- SPL CLI commands: check, compile, run, run-ir, reference, common-functions, and self-test.
+
+CHANGED
+- SPL parent standard: STD-SPL-001 v0.3.1 -> v0.4.0.
+- SPL program: PRG-SPL-001 v0.2.2 -> v0.3.0.
+- SPL active binding: SPL-SPL-001 v0.2.2 -> v0.3.0.
+- STSF root program: PRG-STSF-CORE-001 v0.1.17 -> v0.1.18.
+- STSF root SPL binding: SPL-STSF-CORE-001 v0.2.3 -> v0.2.4.
+
+AUTHORITY AND LIMITS
+- STSF governing authority remains STD-STSF-004 v7.8.23.
+- Reconstructed SPL material is explicitly marked reconstructed.
+- The Python implementation is stage-0; no self-hosting completion claim is made.
+- Later unrecovered SPL v0.7.x drafts are not represented as accepted authority.

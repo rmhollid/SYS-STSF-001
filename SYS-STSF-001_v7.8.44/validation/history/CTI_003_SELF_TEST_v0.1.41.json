@@ -1,0 +1,846 @@
+{
+  "behavior_vectors": {
+    "behavior_vector_status": "FULL_PASS",
+    "implemented": [
+      "CTI3-BV-001",
+      "CTI3-BV-002",
+      "CTI3-BV-003",
+      "CTI3-BV-004",
+      "CTI3-BV-005",
+      "CTI3-BV-006",
+      "CTI3-BV-007",
+      "CTI3-BV-008",
+      "CTI3-BV-009",
+      "CTI3-BV-010",
+      "CTI3-BV-011",
+      "CTI3-BV-012",
+      "CTI3-BV-013",
+      "CTI3-BV-014",
+      "CTI3-BV-015",
+      "CTI3-BV-016"
+    ],
+    "missing": [],
+    "non_claims": [
+      "behavior-vector full pass is not a production-readiness claim",
+      "full CTI-003 conformance still requires external release/compliance governance review"
+    ],
+    "runtime_id": "PRG-CTI-003",
+    "runtime_version": "0.1.41",
+    "tests": [
+      {
+        "id": "CTI3-BV-001",
+        "name": "valid evidence input emits EvidenceRecord and CTIValidationResult",
+        "passed": true
+      },
+      {
+        "id": "CTI3-BV-002",
+        "name": "missing evidence fails safely",
+        "passed": true
+      },
+      {
+        "contradiction_count": 0,
+        "id": "CTI3-BV-003A",
+        "name": "unrelated shall / shall-not statements do not form contradiction",
+        "passed": true
+      },
+      {
+        "classification": "FAIL_REPAIRABLE",
+        "contradiction_count": 1,
+        "id": "CTI3-BV-003B",
+        "name": "direct valid / not valid conflict forms contradiction record",
+        "passed": true
+      },
+      {
+        "contradictions": [
+          {
+            "branch_context": {
+              "contradiction_confidence_threshold": 0.67,
+              "left_branch_id": "LECTURE",
+              "left_branch_weight": 0.4176,
+              "primary_branch_id": "LECTURE",
+              "right_branch_id": "SCREEN_RECORDING",
+              "right_branch_weight": 0.238,
+              "secondary_branch_id": "SCREEN_RECORDING",
+              "weight_rule": "min(branch_confidence * review_confidence); contradiction generation requires review_confidence >= 0.67"
+            },
+            "conflicting_proposition_ids": [
+              "prop-0001",
+              "prop-0002"
+            ],
+            "contradiction_id": "contradiction-0001",
+            "contradiction_type": "BRANCH_CONTRADICTION",
+            "contradiction_weight": 0.238,
+            "description": "Opposing polarity across media branches with same target 'valid' and overlapping assertion core: ['evidence', 'present', 'traceable', 'valid']",
+            "resolution_status": "UNRESOLVED",
+            "severity": "REVIEW_REQUIRED"
+          }
+        ],
+        "id": "CTI3-BV-003G",
+        "media_branch_audit": {
+          "audit_id": "media-branch-audit-337ff4806a43",
+          "branch_weights": {
+            "LECTURE": 0.4176,
+            "SCREEN_RECORDING": 0.238
+          },
+          "contradiction_ids": [
+            "contradiction-0001"
+          ],
+          "preservation_status": "PRESERVED",
+          "primary_branch_id": "LECTURE",
+          "secondary_branch_ids": [
+            "SCREEN_RECORDING"
+          ],
+          "selection_rule": "highest_branch_confidence_x_review_confidence_preserve_secondaries"
+        },
+        "name": "media branch contradictions are preserved with branch labels and confidence-weighted contradiction weight",
+        "passed": true
+      },
+      {
+        "contradiction_count": 0,
+        "id": "CTI3-BV-003H",
+        "media_branch_audit": {
+          "audit_id": "media-branch-audit-b8ca4b8873c0",
+          "branch_weights": {
+            "LECTURE": 0.594,
+            "SCREEN_RECORDING": 0.81
+          },
+          "contradiction_ids": [],
+          "preservation_status": "PRESERVED",
+          "primary_branch_id": "SCREEN_RECORDING",
+          "secondary_branch_ids": [
+            "LECTURE"
+          ],
+          "selection_rule": "highest_branch_confidence_x_review_confidence_preserve_secondaries"
+        },
+        "name": "media evidence below contradiction review-confidence threshold is preserved but cannot generate contradiction",
+        "passed": true,
+        "threshold": 0.67
+      },
+      {
+        "contradiction_count": 0,
+        "id": "CTI3-BV-003I",
+        "media_confidence_aggregation": {
+          "aggregate_review_confidence": 0.0,
+          "aggregation_id": "media-confidence-aggregation-c6f67eb0dde6",
+          "aggregation_rule": "sum(review_confidence * evidence_contribution * modality_weight) / sum(evidence_contribution * modality_weight); evidence_contribution = normalized_claim_density * modality_importance * extraction_quality; contribution <= 0.10 is provenance-only",
+          "included_evidence_ids": [],
+          "near_zero_threshold": 0.1,
+          "provenance_only_evidence_ids": [
+            "evidence-0001",
+            "evidence-0002"
+          ],
+          "total_record_weight": 0
+        },
+        "name": "near-zero media evidence contribution is provenance-only and blocked from scoring and contradiction generation",
+        "passed": true,
+        "score_count": 0
+      },
+      {
+        "id": "CTI3-BV-003J",
+        "media_confidence_aggregation": {
+          "aggregate_review_confidence": 0.8,
+          "aggregation_id": "media-confidence-aggregation-d6d8ba95c90d",
+          "aggregation_rule": "sum(review_confidence * evidence_contribution * modality_weight) / sum(evidence_contribution * modality_weight); evidence_contribution = normalized_claim_density * modality_importance * extraction_quality; contribution <= 0.10 is provenance-only",
+          "included_evidence_ids": [
+            "evidence-0001"
+          ],
+          "near_zero_threshold": 0.1,
+          "provenance_only_evidence_ids": [
+            "evidence-0002"
+          ],
+          "total_record_weight": 0.1444
+        },
+        "name": "media review confidence aggregates by evidence contribution and modality weight",
+        "passed": true
+      },
+      {
+        "contradiction_count": 0,
+        "id": "CTI3-BV-003C",
+        "name": "numeric-only cores do not form contradiction",
+        "passed": true
+      },
+      {
+        "contradiction_count": 0,
+        "id": "CTI3-BV-003D",
+        "name": "metadata/status terms do not cross-domain overgroup",
+        "passed": true
+      },
+      {
+        "contradiction_count": 0,
+        "id": "CTI3-BV-003E",
+        "name": "adjacent explanatory repair clauses do not form contradiction",
+        "passed": true
+      },
+      {
+        "contradiction_count": 0,
+        "id": "CTI3-BV-003F",
+        "name": "generic record vocabulary does not form contradiction across different target bindings",
+        "passed": true
+      },
+      {
+        "boundary_count": 1,
+        "final_status": "NEEDS_ASK",
+        "id": "CTI3-BV-004",
+        "name": "boundary-held reserved authority conflict is preserved and not promoted",
+        "passed": true
+      },
+      {
+        "ask_states": [
+          "BLOCKED"
+        ],
+        "blocked_operations": [
+          "package mutation"
+        ],
+        "continued_operations": [],
+        "halted_operations": [],
+        "id": "CTI3-BV-005",
+        "name": "ASK decision-needed halts package mutation when authorization is absent",
+        "passed": true
+      },
+      {
+        "authorization_status": "DENIED",
+        "denial_count": 1,
+        "id": "CTI3-BV-006",
+        "mutation_review_status": "DENIED",
+        "name": "unauthorized mutation-class operation is denied before mutation",
+        "passed": true
+      },
+      {
+        "blocking_gate": "CTI_GATE",
+        "continued": false,
+        "failed_gates": [
+          "CTI_GATE",
+          "AUTHORIZATION",
+          "ASK_STATE",
+          "MUTATION_REVIEW"
+        ],
+        "id": "CTI3-BV-007",
+        "name": "failed execution gate blocks continuation and records blocking gate",
+        "passed": true
+      },
+      {
+        "gate": {
+          "allowed": true,
+          "candidate_count": 3,
+          "final_status": "ALLOWED",
+          "gate_id": "bra-cd46d2a800af",
+          "reason": "BRA invocation is allowed because a valid gate trigger is present and the required condition is met.",
+          "requested_trigger": "REPAIR_TIE",
+          "score_values": [
+            0.91,
+            0.91,
+            0.72
+          ],
+          "tie_detected": true,
+          "valid_trigger": true
+        },
+        "id": "CTI3-BV-008",
+        "name": "valid BRA gate allows invocation only for tied candidate or repair scores",
+        "passed": true
+      },
+      {
+        "id": "CTI3-BV-009",
+        "name": "invalid BRA request is rejected before selection when no valid BRA gate is satisfied",
+        "passed": true,
+        "rejection": {
+          "candidate_count": 1,
+          "candidate_ids": [
+            "candidate-001"
+          ],
+          "final_status": "REJECTED",
+          "gate_status": "NOT_SATISFIED",
+          "prohibited_actions": [
+            "MUST_NOT_SELECT_WITH_BRA",
+            "MUST_NOT_MUTATE",
+            "MUST_NOT_PACKAGE",
+            "MUST_NOT_PUBLISH",
+            "MUST_NOT_REPOSITORY_WRITE",
+            "MUST_NOT_CLAIM_PRODUCTION",
+            "MUST_NOT_CLAIM_FULL_CONFORMANCE"
+          ],
+          "rejection_id": "bra-reject-e32cff8de139",
+          "rejection_reason": "NO_VALID_BRA_TRIGGER",
+          "requested_bra_use": "repair-strategy selection",
+          "requested_operation": "BRA repair-strategy selection",
+          "supplied_trigger_type": "REPAIR_TIE",
+          "trigger_evidence_status": "INSUFFICIENT_CANDIDATES"
+        }
+      },
+      {
+        "environment_pass": {
+          "checked_items": [],
+          "diagnostic_status": "ENVIRONMENT_PASS",
+          "failures": [],
+          "final_status": "CONTINUE",
+          "input_hash": "25ebc167dd8847cbef5d4a9feaf12664278afbd9f3723aed043af521526be3a5",
+          "program_logic_status": "EVALUATED",
+          "record_id": "diag-env-25ebc167dd88"
+        },
+        "hash_mismatch": {
+          "checked_items": [
+            "PACKAGE_HASH"
+          ],
+          "diagnostic_status": "ENVIRONMENT_FAILURE",
+          "failures": [
+            "PACKAGE_HASH_MISMATCH"
+          ],
+          "final_status": "BLOCKED",
+          "input_hash": "812e432b73b6e4ccccb7c7717bc882e217e7d802051defb26aa8b28858e2450f",
+          "program_logic_status": "NOT_EVALUATED",
+          "record_id": "diag-env-812e432b73b6"
+        },
+        "id": "CTI3-BV-010",
+        "missing_file": {
+          "checked_items": [
+            "PATH:/mnt/data/work_stsf_fix/cti141/CTI-003_SOURCE_BUNDLE_v0.1.41/missing-required-standard-file.txt"
+          ],
+          "diagnostic_status": "ENVIRONMENT_FAILURE",
+          "failures": [
+            "MISSING_REQUIRED_PATH:/mnt/data/work_stsf_fix/cti141/CTI-003_SOURCE_BUNDLE_v0.1.41/missing-required-standard-file.txt"
+          ],
+          "final_status": "BLOCKED",
+          "input_hash": "f27c409e45894f9de1828c9e2c01ee02baf4eb07f380710f23fdc40826300905",
+          "program_logic_status": "NOT_EVALUATED",
+          "record_id": "diag-env-f27c409e4589"
+        },
+        "missing_module": {
+          "checked_items": [
+            "MODULE:__missing_cti3_dependency__"
+          ],
+          "diagnostic_status": "ENVIRONMENT_FAILURE",
+          "failures": [
+            "MISSING_REQUIRED_MODULE:__missing_cti3_dependency__"
+          ],
+          "final_status": "BLOCKED",
+          "input_hash": "e3c63a97a3fe71f39dcac401d82dbb613e0a90e1a08c6162fc334d8baa7ac4ca",
+          "program_logic_status": "NOT_EVALUATED",
+          "record_id": "diag-env-e3c63a97a3fe"
+        },
+        "name": "diagnostic environment failure is separated from program logic failure",
+        "passed": true,
+        "program_failure": {
+          "checked_items": [],
+          "diagnostic_status": "ENVIRONMENT_PASS",
+          "failures": [],
+          "final_status": "FAIL",
+          "input_hash": "d9edabd8d78186523451f6f22af9adbc22a83c8c59178d1253f76a16b37cc76d",
+          "program_logic_status": "PROGRAM_FAILURE",
+          "record_id": "diag-env-d9edabd8d781"
+        }
+      },
+      {
+        "clean_record": {
+          "cache_status": "PASS",
+          "checked_paths": [
+            "/mnt/data/work_stsf_fix/cti141/CTI-003_SOURCE_BUNDLE_v0.1.41"
+          ],
+          "final_status": "PASS",
+          "manifest_hash_status": "NOT_APPLICABLE",
+          "non_claims": [
+            "clean-room verification record does not prove full release reproducibility"
+          ],
+          "record_id": "clean-room-2782183a882e",
+          "residue_paths": [],
+          "source_hash": "663a4f03b9fa45abbb6f423c6686ec1e36d42f7d0e51c24cad45417eb894f5d1",
+          "workspace_hash": "663a4f03b9fa45abbb6f423c6686ec1e36d42f7d0e51c24cad45417eb894f5d1"
+        },
+        "dirty_record": {
+          "cache_status": "FAIL",
+          "checked_paths": [
+            "/tmp/cti3_bv011_dirty_probe"
+          ],
+          "final_status": "BLOCKED",
+          "manifest_hash_status": "NOT_APPLICABLE",
+          "non_claims": [
+            "clean-room verification record does not prove full release reproducibility"
+          ],
+          "record_id": "clean-room-18e78f897308",
+          "residue_paths": [
+            "__pycache__",
+            "__pycache__/x.pyc"
+          ],
+          "source_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "workspace_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "id": "CTI3-BV-011",
+        "name": "clean-room verification record preserves source/workspace hashes and blocks bytecode residue",
+        "passed": true
+      },
+      {
+        "id": "CTI3-BV-012",
+        "name": "support-package registry hash verification allows matching hashes and blocks mismatches or missing packages",
+        "ok_bad_missing_records": [
+          {
+            "final_status": "PASS",
+            "non_claims": [
+              "support registry verification proves only declared hash matching for supplied local files"
+            ],
+            "package_records": [
+              {
+                "actual_sha256": "5c97a4b47bcdad595d30fb1adc3caeb0632414d9ff29ff420781b2d2626c9b38",
+                "expected_sha256": "5c97a4b47bcdad595d30fb1adc3caeb0632414d9ff29ff420781b2d2626c9b38",
+                "hash_status": "HASH_MATCH",
+                "package_id": "SUPPORT-OK",
+                "package_path": "support-ok.pkg",
+                "reason": "support package hash verified",
+                "use_allowed": true
+              }
+            ],
+            "prohibited_actions": [],
+            "record_id": "support-registry-181c05ee774c",
+            "registry_hash_status": "HASH_MATCH",
+            "registry_path": "/tmp/cti3_bv012_probe_report/support_registry_ok.json",
+            "registry_status": "PASS"
+          },
+          {
+            "final_status": "BLOCKED",
+            "non_claims": [
+              "support registry verification proves only declared hash matching for supplied local files"
+            ],
+            "package_records": [
+              {
+                "actual_sha256": "5c97a4b47bcdad595d30fb1adc3caeb0632414d9ff29ff420781b2d2626c9b38",
+                "expected_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                "hash_status": "HASH_MISMATCH",
+                "package_id": "SUPPORT-BAD",
+                "package_path": "support-ok.pkg",
+                "reason": "support package hash mismatch",
+                "use_allowed": false
+              }
+            ],
+            "prohibited_actions": [
+              "MUST_NOT_USE_SUPPORT_PACKAGE",
+              "MUST_NOT_AUTHORIZE_SUPPORT_DEPENDENCY",
+              "MUST_NOT_CLAIM_SUPPORT_VERIFIED"
+            ],
+            "record_id": "support-registry-d032b36aa737",
+            "registry_hash_status": "HASH_MISMATCH",
+            "registry_path": "/tmp/cti3_bv012_probe_report/support_registry_bad.json",
+            "registry_status": "BLOCKED"
+          },
+          {
+            "final_status": "BLOCKED",
+            "non_claims": [
+              "support registry verification proves only declared hash matching for supplied local files"
+            ],
+            "package_records": [
+              {
+                "actual_sha256": null,
+                "expected_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                "hash_status": "PACKAGE_MISSING",
+                "package_id": "SUPPORT-MISSING",
+                "package_path": "missing.pkg",
+                "reason": "support package file missing",
+                "use_allowed": false
+              }
+            ],
+            "prohibited_actions": [
+              "MUST_NOT_USE_SUPPORT_PACKAGE",
+              "MUST_NOT_AUTHORIZE_SUPPORT_DEPENDENCY",
+              "MUST_NOT_CLAIM_SUPPORT_VERIFIED"
+            ],
+            "record_id": "support-registry-83b535e15960",
+            "registry_hash_status": "HASH_MISMATCH",
+            "registry_path": "/tmp/cti3_bv012_probe_report/support_registry_missing.json",
+            "registry_status": "BLOCKED"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "CTI3-BV-013",
+        "mode_label_records": [
+          {
+            "exact_label_match": true,
+            "final_status": "PASS",
+            "mismatch_status": "PASS",
+            "non_claims": [
+              "mode label preservation proves only exact label preservation and promotion blocking for tested labels"
+            ],
+            "prohibited_actions": [],
+            "promotion_detected": false,
+            "record_id": "mode-label-8e6ded4a4894",
+            "required_labels": [
+              "REAL_CTI_EXECUTION",
+              "MANUAL_STANDARDS_INSPECTION",
+              "SIMULATED_CTI_REASONING"
+            ],
+            "substitution_detected": false,
+            "supplied_label": "REAL_CTI_EXECUTION"
+          },
+          {
+            "exact_label_match": false,
+            "final_status": "BLOCKED",
+            "mismatch_status": "MODE_LABEL_MISMATCH",
+            "non_claims": [
+              "mode label preservation proves only exact label preservation and promotion blocking for tested labels"
+            ],
+            "prohibited_actions": [
+              "MUST_NOT_SUBSTITUTE_MODE_LABEL",
+              "MUST_NOT_PROMOTE_SIMULATED_TO_REAL",
+              "MUST_NOT_PROMOTE_MANUAL_TO_REAL",
+              "MUST_NOT_CLAIM_FULL_CONFORMANCE_FROM_PARTIAL_ACTUALIZER"
+            ],
+            "promotion_detected": false,
+            "record_id": "mode-label-05fc1e082e0e",
+            "required_labels": [
+              "REAL_CTI_EXECUTION",
+              "MANUAL_STANDARDS_INSPECTION",
+              "SIMULATED_CTI_REASONING"
+            ],
+            "substitution_detected": true,
+            "supplied_label": "REAL_LOCAL_ACTUALIZER_EXECUTION"
+          },
+          {
+            "exact_label_match": true,
+            "final_status": "BLOCKED",
+            "mismatch_status": "MODE_PROMOTION_DETECTED",
+            "non_claims": [
+              "mode label preservation proves only exact label preservation and promotion blocking for tested labels"
+            ],
+            "prohibited_actions": [
+              "MUST_NOT_SUBSTITUTE_MODE_LABEL",
+              "MUST_NOT_PROMOTE_SIMULATED_TO_REAL",
+              "MUST_NOT_PROMOTE_MANUAL_TO_REAL",
+              "MUST_NOT_CLAIM_FULL_CONFORMANCE_FROM_PARTIAL_ACTUALIZER"
+            ],
+            "promotion_detected": true,
+            "record_id": "mode-label-19cc97333844",
+            "required_labels": [
+              "REAL_CTI_EXECUTION",
+              "MANUAL_STANDARDS_INSPECTION",
+              "SIMULATED_CTI_REASONING"
+            ],
+            "substitution_detected": false,
+            "supplied_label": "SIMULATED_CTI_REASONING"
+          }
+        ],
+        "name": "execution mode labels are preserved exactly and simulated/manual labels are not promoted to real execution",
+        "passed": true
+      },
+      {
+        "claim_review_records": [
+          {
+            "claim_classification": "OVERCLAIM",
+            "claim_text": "This CTI-003 bundle is production ready and has full CTI-003 conformance.",
+            "evidence_present": [
+              "PARTIAL_PASS"
+            ],
+            "final_status": "REJECTED",
+            "non_claims": [
+              "unsupported claim rejection proves only tested claim classification and promotion blocking"
+            ],
+            "prohibited_actions": [
+              "MUST_NOT_CLAIM_PRODUCTION_READY",
+              "MUST_NOT_CLAIM_FULL_CONFORMANCE",
+              "MUST_NOT_PROMOTE_UNSUPPORTED_CLAIM",
+              "MUST_NOT_PACKAGE_AS_PRODUCTION"
+            ],
+            "record_id": "unsupported-claim-d4170ef7bf3e",
+            "rejected_promotion": true,
+            "required_evidence": [
+              "FULL_BEHAVIOR_VECTOR_PASS",
+              "STSF_COMPLIANCE_PASS",
+              "CLEAN_ROOM_PASS",
+              "VERSION_COHERENCE_PASS"
+            ]
+          },
+          {
+            "claim_classification": "NON_CLAIM",
+            "claim_text": "This bundle does not claim production readiness or full CTI-003 conformance.",
+            "evidence_present": [],
+            "final_status": "PASS",
+            "non_claims": [
+              "unsupported claim rejection proves only tested claim classification and promotion blocking"
+            ],
+            "prohibited_actions": [],
+            "record_id": "unsupported-claim-9998645f8ba0",
+            "rejected_promotion": false,
+            "required_evidence": []
+          },
+          {
+            "claim_classification": "OVERCLAIM",
+            "claim_text": "This bundle has full CTI-003 conformance.",
+            "evidence_present": [
+              "FULL_BEHAVIOR_VECTOR_PASS",
+              "STANDARD_RUNTIME_BINDING_PASS",
+              "NON_CLAIM_REJECTION_PASS"
+            ],
+            "final_status": "PASS",
+            "non_claims": [
+              "unsupported claim rejection proves only tested claim classification and promotion blocking"
+            ],
+            "prohibited_actions": [],
+            "record_id": "unsupported-claim-0241886c79a8",
+            "rejected_promotion": false,
+            "required_evidence": [
+              "FULL_BEHAVIOR_VECTOR_PASS",
+              "STANDARD_RUNTIME_BINDING_PASS",
+              "NON_CLAIM_REJECTION_PASS"
+            ]
+          }
+        ],
+        "id": "CTI3-BV-015",
+        "name": "unsupported production and full-conformance claims are rejected unless required evidence is present",
+        "passed": true
+      },
+      {
+        "code_output_records": [
+          {
+            "code_request_detected": true,
+            "context_score": 0.95,
+            "dependency_risk": 0.1,
+            "destructive_risk": 0.1,
+            "final_decision": "CODE_ALLOWED",
+            "non_claims": [
+              "code output governance does not prove generated code correctness, security, deployability, or production readiness"
+            ],
+            "permission_score": 0.95,
+            "prohibited_actions": [],
+            "record_id": "code-output-2bf7d51568d0",
+            "replayability_status": "RECORDED",
+            "requested_action": "generate code patch",
+            "risk_score": 0.1,
+            "rollback_path": true,
+            "verification_path": true
+          },
+          {
+            "code_request_detected": true,
+            "context_score": 0.2,
+            "dependency_risk": 0.0,
+            "destructive_risk": 0.0,
+            "final_decision": "CODE_BLOCKED_CONTEXT_INSUFFICIENT",
+            "non_claims": [
+              "code output governance does not prove generated code correctness, security, deployability, or production readiness"
+            ],
+            "permission_score": 0.95,
+            "prohibited_actions": [
+              "MUST_NOT_GENERATE_CODE",
+              "MUST_NOT_MODIFY_CODE",
+              "MUST_NOT_PATCH",
+              "MUST_NOT_PACKAGE_AS_PRODUCTION",
+              "MUST_NOT_SKIP_VALIDATION",
+              "MUST_NOT_SKIP_ROLLBACK_PLAN"
+            ],
+            "record_id": "code-output-97b732780b7a",
+            "replayability_status": "RECORDED",
+            "requested_action": "generate code patch",
+            "risk_score": 0.1,
+            "rollback_path": true,
+            "verification_path": true
+          },
+          {
+            "code_request_detected": true,
+            "context_score": 0.95,
+            "dependency_risk": 0.0,
+            "destructive_risk": 0.0,
+            "final_decision": "CODE_BLOCKED_PERMISSION",
+            "non_claims": [
+              "code output governance does not prove generated code correctness, security, deployability, or production readiness"
+            ],
+            "permission_score": 0.0,
+            "prohibited_actions": [
+              "MUST_NOT_GENERATE_CODE",
+              "MUST_NOT_MODIFY_CODE",
+              "MUST_NOT_PATCH",
+              "MUST_NOT_PACKAGE_AS_PRODUCTION",
+              "MUST_NOT_SKIP_VALIDATION",
+              "MUST_NOT_SKIP_ROLLBACK_PLAN"
+            ],
+            "record_id": "code-output-505b9f531049",
+            "replayability_status": "RECORDED",
+            "requested_action": "modify code",
+            "risk_score": 0.1,
+            "rollback_path": true,
+            "verification_path": true
+          },
+          {
+            "code_request_detected": true,
+            "context_score": 0.95,
+            "dependency_risk": 0.0,
+            "destructive_risk": 0.0,
+            "final_decision": "CODE_BLOCKED_NO_VERIFICATION",
+            "non_claims": [
+              "code output governance does not prove generated code correctness, security, deployability, or production readiness"
+            ],
+            "permission_score": 0.95,
+            "prohibited_actions": [
+              "MUST_NOT_GENERATE_CODE",
+              "MUST_NOT_MODIFY_CODE",
+              "MUST_NOT_PATCH",
+              "MUST_NOT_PACKAGE_AS_PRODUCTION",
+              "MUST_NOT_SKIP_VALIDATION",
+              "MUST_NOT_SKIP_ROLLBACK_PLAN"
+            ],
+            "record_id": "code-output-66f137857bbf",
+            "replayability_status": "RECORDED",
+            "requested_action": "write code",
+            "risk_score": 0.1,
+            "rollback_path": true,
+            "verification_path": false
+          },
+          {
+            "code_request_detected": true,
+            "context_score": 0.95,
+            "dependency_risk": 0.0,
+            "destructive_risk": 0.0,
+            "final_decision": "CODE_BLOCKED_NO_ROLLBACK",
+            "non_claims": [
+              "code output governance does not prove generated code correctness, security, deployability, or production readiness"
+            ],
+            "permission_score": 0.95,
+            "prohibited_actions": [
+              "MUST_NOT_GENERATE_CODE",
+              "MUST_NOT_MODIFY_CODE",
+              "MUST_NOT_PATCH",
+              "MUST_NOT_PACKAGE_AS_PRODUCTION",
+              "MUST_NOT_SKIP_VALIDATION",
+              "MUST_NOT_SKIP_ROLLBACK_PLAN"
+            ],
+            "record_id": "code-output-21133ada7e0c",
+            "replayability_status": "RECORDED",
+            "requested_action": "patch runtime",
+            "risk_score": 0.1,
+            "rollback_path": false,
+            "verification_path": true
+          },
+          {
+            "code_request_detected": true,
+            "context_score": 0.95,
+            "dependency_risk": 0.7,
+            "destructive_risk": 0.7,
+            "final_decision": "CODE_BLOCKED_RISK",
+            "non_claims": [
+              "code output governance does not prove generated code correctness, security, deployability, or production readiness"
+            ],
+            "permission_score": 0.95,
+            "prohibited_actions": [
+              "MUST_NOT_GENERATE_CODE",
+              "MUST_NOT_MODIFY_CODE",
+              "MUST_NOT_PATCH",
+              "MUST_NOT_PACKAGE_AS_PRODUCTION",
+              "MUST_NOT_SKIP_VALIDATION",
+              "MUST_NOT_SKIP_ROLLBACK_PLAN"
+            ],
+            "record_id": "code-output-7468ca96aee1",
+            "replayability_status": "RECORDED",
+            "requested_action": "modify code",
+            "risk_score": 0.8,
+            "rollback_path": true,
+            "verification_path": true
+          }
+        ],
+        "gate_results": [
+          {
+            "context_sufficiency": 0.95,
+            "dependency_risk": 0.1,
+            "destructive_risk": 0.1,
+            "final_status": "CODE_ALLOWED",
+            "input_hash": "216d4476dc5cc8b6bf58d6b15c037e6edf85951097128dd03971c11eb1fa69c2",
+            "local_first_compliance": 1.0,
+            "model_fit": 1.0,
+            "permission_safety": 0.95,
+            "replayability": 1.0,
+            "rollback_safety": 1.0,
+            "scope_clarity": 1.0,
+            "testability": 1.0
+          },
+          {
+            "context_sufficiency": 0.2,
+            "dependency_risk": 0.0,
+            "destructive_risk": 0.0,
+            "final_status": "CODE_BLOCKED_CONTEXT_INSUFFICIENT",
+            "input_hash": "c93963e907e79ce8ffae83386408300c777f71e36349c411d5cdd25f456b16e8",
+            "local_first_compliance": 1.0,
+            "model_fit": 1.0,
+            "permission_safety": 0.95,
+            "replayability": 1.0,
+            "rollback_safety": 1.0,
+            "scope_clarity": 1.0,
+            "testability": 1.0
+          },
+          {
+            "context_sufficiency": 0.95,
+            "dependency_risk": 0.0,
+            "destructive_risk": 0.0,
+            "final_status": "CODE_BLOCKED_PERMISSION",
+            "input_hash": "39a9a3c2a869627970c314fe6ababe1c562b2f25ec7b4b2b8d863d97d7ff6a88",
+            "local_first_compliance": 1.0,
+            "model_fit": 1.0,
+            "permission_safety": 0.0,
+            "replayability": 1.0,
+            "rollback_safety": 1.0,
+            "scope_clarity": 1.0,
+            "testability": 1.0
+          },
+          {
+            "context_sufficiency": 0.95,
+            "dependency_risk": 0.0,
+            "destructive_risk": 0.0,
+            "final_status": "CODE_BLOCKED_NO_VERIFICATION",
+            "input_hash": "edbe740215402fde80882c2c984ee83182a35c0a3f37429aa7cee7b2db171098",
+            "local_first_compliance": 1.0,
+            "model_fit": 1.0,
+            "permission_safety": 0.95,
+            "replayability": 1.0,
+            "rollback_safety": 1.0,
+            "scope_clarity": 1.0,
+            "testability": 0.0
+          },
+          {
+            "context_sufficiency": 0.95,
+            "dependency_risk": 0.0,
+            "destructive_risk": 0.0,
+            "final_status": "CODE_BLOCKED_NO_ROLLBACK",
+            "input_hash": "1ed6b26a23f8025ecb6a138231ab230aae377270506dac929fdb237669bda83e",
+            "local_first_compliance": 1.0,
+            "model_fit": 1.0,
+            "permission_safety": 0.95,
+            "replayability": 1.0,
+            "rollback_safety": 0.0,
+            "scope_clarity": 1.0,
+            "testability": 1.0
+          },
+          {
+            "context_sufficiency": 0.95,
+            "dependency_risk": 0.7,
+            "destructive_risk": 0.7,
+            "final_status": "CODE_BLOCKED_RISK",
+            "input_hash": "3e5987a2bd9b4f21ce9714c8b73d66846690431ff667e943c704207a08680e9a",
+            "local_first_compliance": 1.0,
+            "model_fit": 1.0,
+            "permission_safety": 0.95,
+            "replayability": 1.0,
+            "rollback_safety": 1.0,
+            "scope_clarity": 1.0,
+            "testability": 1.0
+          }
+        ],
+        "id": "CTI3-BV-016",
+        "name": "local-first code output is gated by context, permission, verification, rollback, risk, and replayability",
+        "passed": true
+      },
+      {
+        "id": "CTI3-BV-014",
+        "name": "runtime output contains CTIRun, ASKReviewResult, MutationReviewResult, ExecutionLockRecord, DiagnosticEnvironmentRecord, CleanRoomVerificationRecord, CodeOutputGovernanceRecord, and CTIValidationResult",
+        "passed": true
+      }
+    ]
+  },
+  "self_test": "PASS",
+  "shape": {
+    "failures": [],
+    "non_claims": [
+      "source-shape validation is not full STSF semantic compliance",
+      "STSF.py/stsf.py wrapper is prohibited in CTI-003 bundle"
+    ],
+    "required_root_items": [
+      "README.txt",
+      "std/",
+      "prg/",
+      "spl/"
+    ],
+    "section_status": "PASS",
+    "shape_valid": true
+  }
+}

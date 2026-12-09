@@ -1,0 +1,18 @@
+SYS-STSF-001 / VERSION 7.8.35 / REVIEW_INCOMPLETE
+DATE: 2026-11-29 (America/New_York)
+BASELINE: v7.8.34 R10
+SCOPE: R11 / F03 stage 3, native self-test and caller migration.
+
+- Move self-test implementation and read-only validation/canonical/manifest
+  helpers into stsf.py. Retain all 102 reference-protocol probe assertions
+  and add a mandatory current-package conformance probe.
+- Restrict the temporary manifest builder to self-test fixture roots.
+  Canonical helper refuses emitted-file writes; target package is read-only.
+- Add manifest-first self-test CLI and full-validation gate; failed probes
+  return exit 8 and keep the overall result FAIL.
+- Move seventeen test callers to the native kernel; preserve assertions,
+  archive old revisions, increment filenames and adjust document CLI names.
+- Preserve independent reference program and fixture data for comparison
+  and legacy protocol probes. Retirement and 7.8.31 reconstruction remain.
+
+No production or complete-conformance claim. F03 partial; F04-F09 open.

@@ -1,0 +1,7 @@
+{
+  "package": "SYS-STSF-001_v7.8.39",
+  "status": "VERIFICATION_EXTERNAL",
+  "verification_at_construction": "PENDING_SEALED_CANDIDATE_TESTS",
+  "governing_stsf_version": "7.8.31",
+  "separate_validator_retired": true
+}

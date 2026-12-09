@@ -1,0 +1,16 @@
+SYS-STSF-001_v0.1.51 CHANGELOG
+
+SCOPE
+- Correct the source-system package identity from STSF_SOURCE_v0.1.50 to SYS-STSF-001_v0.1.51.
+
+CHANGES
+- Renamed the package root to SYS-STSF-001_v0.1.51.
+- Updated active package identity bindings, operator entrypoints, registries, root profile, and package-identity regression fixtures.
+- Preserved STD, PRG, SPL authority versions and content unchanged.
+- Preserved v0.1.50 release evidence and changelog as historical evidence.
+- No STSF authority semantics were changed.
+
+AUTHORITY
+- STD-STSF-004 remains v7.8.23.
+- PRG-STSF-CORE-001 remains v0.1.28.
+- SPL-STSF-CORE-001 remains v0.2.14.

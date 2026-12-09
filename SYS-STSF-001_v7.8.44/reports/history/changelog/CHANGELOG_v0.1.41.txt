@@ -1,0 +1,17 @@
+STSF_SOURCE_v0.1.41 CHANGELOG
+DATE: 2026-08-05
+SCOPE: bundled STD-VALIDATE-001 document conformance repair
+
+CORRECTED
+- Removed undeclared title fields from REQ-VALIDATE-011 and REQ-VALIDATE-012 in the validator standard and valid fixture.
+- Corrected both requirement failure codes to the required ERR_STSF_ namespace in the validator STD, SPL, and fixture.
+- Added a validator self-test requiring its own source-system package, parent STD, and SPL document to be COMPLIANT.
+
+CHANGED
+- Validator runtime: PRG-VALIDATE-001 v0.1.16 -> v0.1.17.
+- STSF root program: PRG-STSF-CORE-001 v0.1.18 -> v0.1.19.
+- STSF root SPL binding: SPL-STSF-CORE-001 v0.2.4 -> v0.2.5.
+
+UNCHANGED AUTHORITY
+- STD-STSF-004 remains v7.8.23.
+- STD-VALIDATE-001 and SPL-VALIDATE-001 remain v0.1.5 because the repair corrects malformed record instances without changing intended requirements.

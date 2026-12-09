@@ -1,0 +1,4 @@
+module invalid.pure_effect;
+import spl.core.io { print };
+export { main };
+pure fn main() -> Unit { print("bad"); return (); }

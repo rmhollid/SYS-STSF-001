@@ -1,0 +1,10 @@
+STSF_PARENT_STANDARD_REGISTRY_v0.1.10
+STATUS: ADDED
+PATH: std/PARENT_STANDARD_REGISTRY.json
+CHECKS:
+- STSF family registered.
+- PRG family registered.
+- SPL family registered.
+- CMP family registered.
+- Root entrypoints registered.
+- Package-relative file bindings required.

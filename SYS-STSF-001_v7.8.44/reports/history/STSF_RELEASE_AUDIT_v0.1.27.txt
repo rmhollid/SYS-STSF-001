@@ -1,0 +1,24 @@
+STSF_SOURCE_v0.1.27 RELEASE AUDIT
+STATUS: PASS_PENDING_FINAL_ARCHIVE_VERIFICATION
+CTI_STATUS: VALIDATED_DECISION_SUPPORT_ONLY
+
+GOVERNING AUTHORITY
+- STD-STSF-004 remains authority version 7.8.23 with STATUS REVIEW.
+- This repair resolves one internal contradiction without changing the target STSF version.
+
+SECOND DEFECT REPAIR
+- exact_version_status is a version-relationship result.
+- archival_status is a separate evaluation-context result.
+- archival_mode no longer prevents EXACT_VERSION, LEGACY, or MISMATCHED_VERSION classification.
+- archival_mode still yields ARCHIVAL_ONLY and prevents COMPLIANT output.
+- VAL-STSF-004 no longer treats archival evaluation itself as a version-compatibility failure.
+
+SCOPE CONTROL
+- Active governing standard repaired: 1 file.
+- Active subordinate STD, PRG, SPL, and CMP authority files changed: 0.
+- Included validator package authority version remains 0.1.5; its bound PRG implementation increments to 0.1.6 for this conformance repair.
+- CTI selected or authorized no mutation; DVA alone performs archive mutation.
+
+PUBLICATION CONDITION
+- DVA inspect, plan, apply, and independent verify shall PASS.
+- The DVA-produced archive shall pass manifest, native package, exact-scope, and residue verification.

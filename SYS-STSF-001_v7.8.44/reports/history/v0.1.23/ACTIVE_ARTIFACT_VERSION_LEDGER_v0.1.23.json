@@ -1,0 +1,89 @@
+{
+  "package": "STSF_SOURCE_v0.1.23",
+  "artifacts": [
+    {
+      "identifier": "STD-STSF-004",
+      "version": "7.8.23",
+      "path": "std/STD-STSF-004_v7.8.23_reconstructed.txt",
+      "content_hash": "844588e42555bfc3288b6249ad3967c3cf4f0db3497cd5452cc0133bd2bf1112",
+      "active": true
+    },
+    {
+      "identifier": "PRG-STSF-CORE-001",
+      "version": "0.1.14",
+      "path": "prg/PRG-STSF-CORE-001_v0.1.14.py",
+      "content_hash": "ac174752cff9fb7a8b08c6ed1bf2c7ddf240fab71d1c49bcfe45d81d8ea55e03",
+      "active": true
+    },
+    {
+      "identifier": "SPL-STSF-CORE-001",
+      "version": "0.2.1",
+      "path": "spl/SPL-STSF-CORE-001_v0.2.1.txt",
+      "content_hash": "4253a494f586782334d0064feae473b85310638a9c794715dc70485755cf07d8",
+      "active": true
+    },
+    {
+      "identifier": "STD-PRG-001",
+      "version": "0.3.0",
+      "path": "std/STD-PRG-001_v0.3.0.txt",
+      "content_hash": "364d054ac0b1a845a468aad80f8d1fbb2ac5ab3fdf552f81a534e4c53ba47c1b",
+      "active": true
+    },
+    {
+      "identifier": "PRG-PRG-001",
+      "version": "0.2.0",
+      "path": "prg/PRG-PRG-001_v0.2.0.py",
+      "content_hash": "9f16fc1ae446e4942e101c343ddd71d2695c0ce23b99d37f316d9c03606bbe0d",
+      "active": true
+    },
+    {
+      "identifier": "SPL-PRG-001",
+      "version": "0.2.1",
+      "path": "spl/SPL-PRG-001_v0.2.1.txt",
+      "content_hash": "64b99c43fcd1d6b71b83569ee9f19382c90ae04a1af70d67c4b9755b8b931cc6",
+      "active": true
+    },
+    {
+      "identifier": "STD-SPL-001",
+      "version": "0.2.1",
+      "path": "std/STD-SPL-001_v0.2.1.txt",
+      "content_hash": "9fa564134c0393fa781651b376e5f18c35c271b0514b2aa3642e639a17ddccea",
+      "active": true
+    },
+    {
+      "identifier": "PRG-SPL-001",
+      "version": "0.2.0",
+      "path": "prg/PRG-SPL-001_v0.2.0.py",
+      "content_hash": "7a3ae68ee3462a321fadbf22727a4673aa31ae3ed6c8ddee24defb53715b6791",
+      "active": true
+    },
+    {
+      "identifier": "SPL-SPL-001",
+      "version": "0.2.1",
+      "path": "spl/SPL-SPL-001_v0.2.1.txt",
+      "content_hash": "ccfc3cca91521b784cac785578c740b95a569827b5d52167ed8162de7fd93e51",
+      "active": true
+    },
+    {
+      "identifier": "STD-COMPUTE-001",
+      "version": "1.0.0",
+      "path": "std/STD-COMPUTE-001_v1.0.0.txt",
+      "content_hash": "2fe5cb51ffac6d33049e697b219abb132ac1c1ddbe356bd7eec509ad4014ce4e",
+      "active": true
+    },
+    {
+      "identifier": "PRG-COMPUTE-001",
+      "version": "0.1.0",
+      "path": "prg/PRG-COMPUTE-001_v0.1.0.py",
+      "content_hash": "2d19af8588a5d3ee1d49cd60ee8b3fbc33f8f8742891333e69f61ab64577c696",
+      "active": true
+    },
+    {
+      "identifier": "SPL-COMPUTE-PYTHON-001",
+      "version": "0.1.0",
+      "path": "spl/SPL-COMPUTE-PYTHON-001_v0.1.0.txt",
+      "content_hash": "8b89e85620178e5f3be1ee185329db6d14fb9a165d5e3924990ebff300676cff",
+      "active": true
+    }
+  ]
+}

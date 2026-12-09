@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "SPL-IR-SCHEMA-001_v0.1.0",
+  "title": "SPL Canonical IR v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "compiler", "language", "ir_profile", "source", "module", "ast", "analysis", "ir_sha256"],
+  "properties": {
+    "schema": {"const": "SPL_CANONICAL_IR/v1"},
+    "compiler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identifier", "version"],
+      "properties": {"identifier": {"const": "prg-comp-001"}, "version": {"type": "string", "minLength": 1}}
+    },
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identifier", "profile"],
+      "properties": {"identifier": {"const": "SPL"}, "profile": {"const": "SPL_CORE_1.0_RECONSTRUCTED"}}
+    },
+    "ir_profile": {"const": "PRG-IR-PROFILE-001_v0.1.0-reconstructed"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "sha256", "byte_length"],
+      "properties": {
+        "name": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "byte_length": {"type": "integer", "minimum": 0}
+      }
+    },
+    "module": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"},
+    "ast": {"type": "object"},
+    "analysis": {"type": "object"},
+    "ir_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}
