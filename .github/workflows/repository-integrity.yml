@@ -102,6 +102,10 @@ jobs:
 
           packages = []
           for root in Path(".").glob("SYS-STSF-001_v*"):
+              if root.is_file() and not root.is_symlink() and (
+                  root.name.endswith(".tar.gz") or root.name.endswith(".tar.gz.sha256")
+              ):
+                  continue
               match = re.fullmatch(r"SYS-STSF-001_v([0-9]+)\.([0-9]+)\.([0-9]+)", root.name)
               require(match is not None and root.is_dir() and not root.is_symlink(),
                       f"Invalid versioned package: {root}")
