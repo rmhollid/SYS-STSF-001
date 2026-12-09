@@ -1,0 +1,4 @@
+module invalid.pure_state;
+export { main };
+state counter: Int = 0;
+pure fn main() -> Int { return counter; }

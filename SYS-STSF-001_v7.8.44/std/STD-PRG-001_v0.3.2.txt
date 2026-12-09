@@ -1,0 +1,312 @@
+# 1. DOCUMENT_METADATA
+NAME: "STSF_PROGRAM_LAYER_PARENT_STANDARD"
+CATEGORY: "STSF_CORE_PARENT_STANDARD"
+IDENTIFIER: "STD-PRG-001"
+VERSION: "0.3.2"
+STATUS: "DRAFT"
+AUTHOR: "Robert Michael Holliday"
+AUTHORITATIVE_BODY: "STSF_GOVERNANCE_AUTHORITY"
+LAST_UPDATED: "2026-08-04"
+COMPATIBILITY: "STSF==7.8.31"
+
+# 2. PURPOSE_SCOPE
+STD-PRG-001 defines the PRG layer of a self-contained and self-hosting STSF system.
+
+The PRG layer converts approved STD authority into explicit program and function mappings. It defines what callable behavior exists, which standard authorizes that behavior, what inputs and outputs are permitted, how failures are reported, and how every callable surface remains traceable to its governing standard.
+
+This standard governs:
+- PRG file identity and placement;
+- STD-to-PRG traceability;
+- function and command declaration;
+- input, output, state, and side-effect boundaries;
+- deterministic execution requirements;
+- validation and audit requirements;
+- self-hosting PRG behavior;
+- dependency and authority limits;
+- versioning and compatibility.
+
+It does not define the implementation language. SPL defines the approved language and runtime binding used to express PRG behavior.
+
+# 3. DEFINITIONS
+PRG: The program/function mapping layer directly governed by STD authority.
+
+PRG_FILE: A versioned program artifact stored under prg/ whose identity begins with PRG- and whose behavior is authorized by one or more STD artifacts.
+
+PRG_FUNCTION: A named callable operation declared by a PRG_FILE.
+
+PRG_COMMAND: An operator-facing invocation that resolves to one or more PRG_FUNCTION operations.
+
+STD_AUTHORITY_REFERENCE: The exact identifier and version of the STD artifact that authorizes a PRG_FILE or PRG_FUNCTION.
+
+FUNCTION_CONTRACT: The declared inputs, outputs, preconditions, postconditions, side effects, failure states, and authority reference for a PRG_FUNCTION.
+
+SIDE_EFFECT: Any file mutation, process launch, state change, package change, registry change, external communication, or other observable change caused by execution.
+
+PURE_FUNCTION: A PRG_FUNCTION that does not mutate external state and returns the same output for the same valid input under the same declared version.
+
+MUTATING_FUNCTION: A PRG_FUNCTION that performs one or more declared side effects.
+
+SELF_HOSTING_FUNCTION: A PRG_FUNCTION that inspects, validates, reports on, packages, or repairs the containing STSF system under governed authority.
+
+ACTIVE_BINDING: The single PRG_FILE version selected by the parent-standard registry for a standard family.
+
+# 4. SYSTEM_OVERVIEW
+The STSF authority chain is:
+
+STD -> PRG -> SPL
+
+STD defines what is true, allowed, required, and prohibited.
+PRG translates that authority into named callable behavior.
+SPL defines the language/runtime form used to implement or execute the PRG behavior.
+CMP is a governed, non-authority execution surface that may expose callable components only under the complete STD, PRG, and SPL authority chain.
+
+PRG is therefore not an independent source of authority. A PRG artifact may narrow behavior to make execution safer or more deterministic, but it must not broaden, contradict, or replace its parent STD authority.
+
+A conforming self-hosting STSF root includes prg.py as the operator-facing PRG layer entrypoint and prg/ as the canonical PRG artifact directory.
+
+# 5. ARCHITECTURE
+The PRG layer is governed by STD-STSF-004 and resides in the canonical `prg/` directory. The root operator entrypoint is `prg.py`. These are structural rules, not metadata fields.
+
+## 5.1 REQUIRED PRG ARTIFACT FIELDS
+Each active PRG_FILE shall declare, directly or through a machine-readable companion record:
+- IDENTIFIER;
+- VERSION;
+- STATUS;
+- IMPLEMENTS_STD or equivalent STD_AUTHORITY_REFERENCE;
+- declared callable functions or commands;
+- input and output boundaries;
+- side-effect classification;
+- validation entrypoint or validation mapping;
+- failure behavior;
+- compatibility requirements.
+
+## 5.2 AUTHORITY BINDING
+Each PRG_FILE shall reference at least one governing STD artifact by exact identifier and version.
+
+A PRG_FILE shall not claim authority beyond the referenced STD scope.
+
+When multiple standards govern one PRG_FILE, the file shall identify the primary parent and all additional dependencies.
+
+## 5.3 FILE PLACEMENT AND NAMING
+Active PRG files shall reside under prg/.
+
+The canonical filename form is:
+PRG-<FAMILY_OR_FUNCTION>-<SERIES>_v<MAJOR>.<MINOR>.<PATCH>.<extension>
+
+Superseded active bindings shall be removed from prg/ and retained only under the approved archive policy.
+
+The parent-standard registry shall identify exactly one ACTIVE_BINDING for each registered PRG family.
+
+## 5.4 FUNCTION CONTRACTS
+Every externally callable PRG_FUNCTION shall have a FUNCTION_CONTRACT.
+
+The contract shall state:
+- accepted input shape;
+- output shape;
+- preconditions;
+- postconditions;
+- side effects;
+- failure states;
+- deterministic or non-deterministic classification;
+- authority reference.
+
+## 5.5 MUTATION CONTROL
+A MUTATING_FUNCTION shall:
+- declare every intended mutation target;
+- validate authority before mutation;
+- fail closed when authority or required state is missing;
+- preserve or create audit evidence;
+- update affected manifests, registries, checksums, and reports when required;
+- verify the resulting state before reporting completion.
+
+## 5.6 SELF-HOSTING CONTROL
+PRG may contain SELF_HOSTING_FUNCTION operations for inspection, validation, packaging, reporting, and governed repair.
+
+A self-hosting operation shall not treat its own successful execution as proof of conformance. Conformance requires independent validation evidence from the applicable validation surface.
+
+Before a validation surface imports, compiles through an executable loader, or executes any active PRG binding, it shall verify the complete package manifest. Manifest failure shall halt validation before package code execution.
+
+PRG execution shall resolve the requested family and operation through the single active parent-standard registry. Arbitrary filesystem paths, unregistered bindings, archived bindings, and operations outside the binding contract shall be rejected.
+
+# 6. INTERFACE_DEFINITIONS
+The root prg.py entrypoint shall support at minimum:
+- describe: identify the PRG layer and active bindings;
+- list: enumerate active PRG artifacts;
+- validate: verify required PRG family presence and basic registry alignment.
+
+A complete PRG parent implementation should additionally support:
+- inspect <binding>;
+- trace <function>;
+- contract <function>;
+- status;
+- version.
+
+Required conceptual interfaces are:
+- prg.list_bindings;
+- prg.resolve_active_binding;
+- prg.read_contract;
+- prg.trace_to_std;
+- prg.validate_binding;
+- prg.validate_layer;
+- prg.report_failure.
+
+# 7. DATA_MODELS
+PRG_BINDING_RECORD shall include:
+- prg_id;
+- prg_version;
+- status;
+- file_path;
+- parent_std_refs;
+- spl_binding_ref when applicable;
+- callable_ids;
+- active_state;
+- validation_status.
+
+PRG_FUNCTION_RECORD shall include:
+- function_id;
+- prg_binding_ref;
+- authority_ref;
+- input_schema_ref or input_description;
+- output_schema_ref or output_description;
+- side_effect_class;
+- deterministic_state;
+- failure_states;
+- validation_ref.
+
+PRG_EXECUTION_RECORD shall include:
+- execution_id;
+- function_id;
+- input_digest when applicable;
+- start_time;
+- completion_time;
+- result_state;
+- mutation_targets;
+- evidence_refs;
+- failure_code when applicable.
+
+PRG_VALIDATION_RECORD shall include:
+- validation_id;
+- binding_ref;
+- authority_resolution_state;
+- contract_validation_state;
+- execution_validation_state;
+- residue_check_state;
+- final_status.
+
+# 8. ALGORITHMIC_FORMALISM
+For each requested PRG operation:
+
+1. Resolve the requested PRG_FUNCTION or PRG_COMMAND.
+2. Resolve its ACTIVE_BINDING.
+3. Resolve and verify all STD_AUTHORITY_REFERENCE values.
+4. Load the FUNCTION_CONTRACT.
+5. Validate inputs and preconditions.
+6. Classify the operation as pure or mutating.
+7. For mutating behavior, verify mutation authority and target boundaries.
+8. Execute through the approved SPL/runtime binding.
+9. Capture outputs, failures, and declared side effects.
+10. Verify postconditions and resulting state.
+11. Produce or update required audit evidence.
+12. Return success only when execution and verification both pass.
+
+If authority, contract, binding, dependency, input, or state resolution fails, execution shall stop before the unresolved boundary.
+
+# 9. DEPENDENCIES
+STD-PRG-001 depends on:
+- STD-STSF-001_v7.8.31 as the parent formatting and governance standard;
+- the active parent-standard registry;
+- MANIFEST.json and MANIFEST.sha256 for package integrity;
+- the active SPL parent standard for language/runtime binding;
+- the applicable validation program or validation surface.
+
+PRG artifacts may declare additional dependencies, but all dependencies shall be explicit, package-relative where local, and compatible with self-contained operation unless the governing STD expressly permits otherwise.
+
+# 10. CONSTRAINTS
+PRG shall not:
+- invent or modify STD authority during execution;
+- hide callable behavior outside declared functions or commands;
+- perform undeclared mutations;
+- depend on undeclared network access or external state;
+- claim validation merely because a function ran without error;
+- keep multiple active bindings for the same registered family;
+- generate untracked source-tree residue during governed validation;
+- report a repair complete before post-mutation verification passes.
+
+PRG should remain understandable to a human operator of average or below-average technical ability through clear names, bounded functions, direct failure messages, and traceable authority references.
+
+# 11. FAILURE_MODES
+Required PRG failure states include:
+- PRG_BINDING_MISSING;
+- PRG_BINDING_AMBIGUOUS;
+- PRG_STD_AUTHORITY_MISSING;
+- PRG_STD_AUTHORITY_MISMATCH;
+- PRG_CONTRACT_MISSING;
+- PRG_INPUT_INVALID;
+- PRG_PRECONDITION_FAILED;
+- PRG_MUTATION_UNAUTHORIZED;
+- PRG_RUNTIME_BINDING_MISSING;
+- PRG_EXECUTION_FAILED;
+- PRG_POSTCONDITION_FAILED;
+- PRG_VALIDATION_FAILED;
+- PRG_UNDECLARED_SIDE_EFFECT;
+- PRG_RUNTIME_RESIDUE_DETECTED.
+
+Failures shall be explicit, attributable to the failing function or binding, and shall not be represented as successful completion.
+
+# 12. SECURITY_CONSIDERATIONS
+PRG is an execution-enabling layer and therefore a primary authority-boundary surface.
+
+A conforming implementation shall:
+- reject path traversal outside approved roots;
+- avoid executing unregistered or ambiguous bindings;
+- verify package integrity before loading executable package material;
+- validate mutation targets before writes;
+- avoid implicit shell interpolation of untrusted input;
+- fail closed on missing authority or validation evidence;
+- preserve operator attribution and auditability;
+- prevent stale or archived PRG files from being resolved as active;
+- avoid generating credentials, secrets, or private content in reports.
+
+# 13. VALIDATION_CRITERIA
+A PRG layer conforms to this draft when:
+- prg/ exists;
+- prg.py exists and its validate command passes;
+- every registered PRG family has exactly one active binding;
+- every active binding resolves to an existing PRG_FILE;
+- every active PRG_FILE identifies its governing STD authority;
+- every externally callable function has a defined contract or equivalent declaration;
+- mutation behavior is declared and bounded;
+- archived bindings are not resolved as active;
+- package manifests and checksums pass;
+- governed validation leaves no undeclared residue;
+- validation evidence records PASS or explicit failure states;
+- manifest failure blocks active binding import and execution;
+- arbitrary or unregistered execution paths are rejected.
+
+Passing these criteria establishes structural and behavioral conformance to this draft. It does not by itself promote the standard or implementation to production status.
+
+# 14. IMPLEMENTATION_GUIDELINES
+Keep PRG functions small, named by purpose, and independently testable.
+
+Prefer explicit data structures over hidden global state.
+
+Separate inspection, planning, mutation, and verification functions so repair paths remain auditable.
+
+Use exact standard identifiers and versions rather than informal references.
+
+Keep archived bindings outside prg/ and ensure registries point only to active files.
+
+Disable bytecode or other generated residue during governed source-tree validation, or direct generated artifacts to an explicitly disposable location.
+
+Use one clear operator-facing failure message followed by machine-readable evidence where practical.
+
+# 15. VERSIONING_POLICY
+v0.1.0: Seed placeholder defining PRG as the mapping layer below STD authority.
+
+v0.2.0: Expands the parent standard into a complete draft covering authority binding, function contracts, interfaces, data models, mutation control, self-hosting behavior, validation, failure modes, security, and versioning.
+
+v0.3.1: Corrects CMP terminology so STD, PRG, and SPL remain the three authority layers; requires manifest-first validation and registry-bound execution.
+
+Patch versions may clarify wording or correct non-semantic defects.
+Minor versions may add backward-compatible fields, interfaces, validation rules, or failure states.
+Major versions are required for incompatible changes to authority order, active-binding semantics, mutation control, or required contract structure.

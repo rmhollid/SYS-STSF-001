@@ -1,0 +1,61 @@
+{
+  "package": "STSF_SOURCE_v0.1.41",
+  "operation": "stsf.validate",
+  "status": "PASS",
+  "gates": [
+    {
+      "gate": "MANIFEST_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "ROOT_SAFETY",
+      "status": "PASS"
+    },
+    {
+      "gate": "PARENT_REGISTRY_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "PRG_STATIC_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "STD_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "PRG_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "SPL_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "CMP_RUNTIME_TESTS",
+      "status": "PASS"
+    },
+    {
+      "gate": "CORE_SECURITY_TESTS",
+      "status": "PASS"
+    },
+    {
+      "gate": "NORMALIZATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "RESIDUE",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "validator_self_test_status": "PASS",
+  "validator_self_test_probes": 61,
+  "validator_source_system": "VALID_AND_COMPLIANT",
+  "generic_source_system_regression_checks": 6,
+  "spl_conformance_checks": {
+    "passed": 24,
+    "total": 24
+  },
+  "dva_status": "EXTERNAL_DVA_AUDIT_REQUIRED_BEFORE_PUBLICATION"
+}

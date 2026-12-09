@@ -1,0 +1,60 @@
+SPL COMPILER AND RUNTIME GUIDE
+IDENTIFIER: SPL-COMPILER-RUNTIME-GUIDE-001
+VERSION: 0.1.1
+
+IMPLEMENTATION ROOT
+prg/spl_core/
+
+MODULES
+- errors.py: deterministic source/runtime error classes
+- lexer.py: strict tokenizer
+- parser.py: recursive-descent parser and canonical AST builder
+- semantic.py: name, type, effect, state, validation, and bound checker
+- compiler.py: source checking and canonical IR emission
+- stdlib.py: common-function catalog and stage-0 implementations
+- runtime.py: ModuleState, HostRegistry, interpreter, and result normalization
+
+PUBLIC PRG SURFACE
+prg/PRG-SPL-001_v0.3.3.py exposes:
+- check_source
+- compile_source
+- compile_file
+- load_ir
+- run_source
+- run_ir
+- language_self_test
+
+CANONICAL IR
+Schema: SPL_CANONICAL_IR/v1
+Profile: PRG-IR-PROFILE-001_v0.1.0-reconstructed
+
+IR is JSON encoded as UTF-8 with sorted keys and no insignificant whitespace. `ir_sha256` binds the canonical object before that field is added.
+
+COMPILATION IS PURE
+Lexing, parsing, semantic analysis, and IR emission do not execute source, call host functions, or change ModuleState.
+
+RUNTIME
+The runtime accepts canonical IR or compiles source first. It initializes one module, then calls one named entry function.
+
+ModuleState contains only declared state bindings.
+HostRegistry contains only caller-registered external verified bindings.
+Common-function imports are resolved from the package catalog.
+
+PYTHON LIBRARY EXAMPLE
+
+from prg.spl_core.compiler import compile_source
+from prg.spl_core.runtime import HostRegistry, run_ir
+
+ir = compile_source(source, "module.spl")
+host = HostRegistry()
+host.register("host_write", lambda text: None)
+result = run_ir(ir, entry="main", arguments=[], host_registry=host)
+
+SECURITY BOUNDARY
+The runtime is not a general Python escape surface. SPL source cannot import Python, access files, open sockets, invoke subprocesses, or call host code except through explicit common functions and HostRegistry.
+
+CONFORMANCE
+Run:
+./spl/tests/run_conformance.py
+
+The runner verifies accepted fixtures, rejected fixtures, deterministic IR, runtime vectors, common-function catalog agreement, and reference inventory.

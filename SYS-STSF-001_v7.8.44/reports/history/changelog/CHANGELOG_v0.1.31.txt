@@ -1,0 +1,6 @@
+STSF_SOURCE_v0.1.31
+- Repaired the sixth identified governing-standard defect without changing STSF authority version 7.8.23.
+- Defined byte-exact canonical JSON object ordering, string escaping, Unicode scalar-value handling, integer rendering, and prohibited numeric types.
+- Prohibited Unicode normalization, isolated surrogates, floating-point values, byte-order marks, and alternate Unicode escape forms in canonical output.
+- Incremented the included validator implementation from PRG-VALIDATE-001_v0.1.9.py to PRG-VALIDATE-001_v0.1.10.py while retaining STD-VALIDATE-001 authority version 0.1.5.
+- Added canonical serialization regression probes and preserved the seventh identified grammar defect for separate repair.

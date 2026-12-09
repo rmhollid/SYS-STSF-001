@@ -1,0 +1,18 @@
+STSF_SOURCE_v0.1.40 RELEASE AUDIT
+SCOPE: reconstructed SPL in-house programming-language subsystem
+STATUS: SEALED_BLUEPRINT_REQUIRES_EXTERNAL_DVA_VERIFICATION
+GOVERNING_STSF_VERSION: 7.8.23 unchanged
+CORE_PACKAGE_VERSION: 0.1.40
+SPL_PARENT_STANDARD: STD-SPL-001_v0.4.0
+SPL_PROGRAM: PRG-SPL-001_v0.3.1.py
+SPL_BINDING: SPL-SPL-001_v0.3.1.txt
+SPL_PROFILE: SPL_CORE_1.0_RECONSTRUCTED
+REFERENCE_INVENTORY: PASS
+SPL_CONFORMANCE: 24/24 checks; 6/6 accepted; 10/10 rejected; 3/3 runtime failures
+SPL_CLI: check, compile, run, run-ir, reference, common-functions, self-test PASS
+CORE_NATIVE_GATES: 11/11 PASS
+GENERIC_SOURCE_SYSTEM: CORE VALID / COMPLIANT
+CTI_STATUS: VALIDATED; mutation_authorized=false; execution_authorized=false
+SELF_HOSTING_STATUS: NOT_STARTED
+DVA_STATUS: PUBLICATION REQUIRES NATIVE INSPECT, PLAN, APPLY, AUDIT, AND VERIFY EVIDENCE
+REMAINING_CORE_BLOCKERS: inherited import-environment closure; nested manifest protection; validator package document conformance; source-system SPL-compliance rule; remaining governing-standard defects.

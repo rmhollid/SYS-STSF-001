@@ -1,0 +1,75 @@
+SPL GRAMMAR REFERENCE
+IDENTIFIER: SPL-GRAMMAR-REFERENCE-001
+VERSION: 0.1.0
+GOVERNED_BY: std/STD-SPL-001_v0.4.0.txt
+
+Notation: postfix * means zero or more; + means one or more; ? means optional.
+
+source_unit := module_decl import_decl* export_decl* declaration* EOF
+module_decl := "module" qualified_ident ";"
+qualified_ident := IDENT ("." IDENT)*
+import_decl := "import" qualified_ident "{" ident_list "}" ";"
+export_decl := "export" "{" ident_list "}" ";"
+ident_list := IDENT ("," IDENT)*
+
+declaration := type_alias | record_decl | enum_decl | state_decl | const_decl | function_decl | validation_decl
+type_alias := "type" IDENT "=" type_ref ";"
+record_decl := "record" IDENT "{" field_list? "}"
+field_list := field ("," field)*
+field := IDENT ":" type_ref
+enum_decl := "enum" IDENT "{" ident_list "}"
+state_decl := "state" IDENT ":" type_ref "=" expr ";"
+const_decl := "const" IDENT ":" type_ref "=" expr ";"
+function_decl := function_kind "fn" IDENT "(" param_list? ")" "->" type_ref function_terminal
+function_kind := "pure" | "effect"
+param_list := param ("," param)*
+param := IDENT ":" type_ref
+function_terminal := block | "external" "verified"
+validation_decl := "validate" IDENT validation_body
+
+type_ref := "Int" | "Bool" | "String" | "Unit" | IDENT | "List" "[" type_ref "]" | "Option" "[" type_ref "]"
+
+block := "{" block_item* "}"
+block_item := local_const | let_stmt | assign_stmt | return_stmt | reject_stmt | if_stmt | bounded_for_stmt | validation_stmt | expr_stmt | block
+local_const := "const" IDENT ":" type_ref "=" expr ";"
+let_stmt := "let" IDENT (":" type_ref)? "=" expr ";"
+assign_stmt := IDENT "=" expr ";"
+return_stmt := "return" expr ";"
+reject_stmt := "reject" expr ";"
+if_stmt := "if" expr block ("else" block)?
+bounded_for_stmt := "bounded" "[" expr "]" "for" IDENT "in" expr block
+validation_stmt := "validate" validation_body
+validation_body := "{" validation_clause+ "}"
+validation_clause := "require" expr ";" | "ensure" expr ";"
+expr_stmt := expr ";"
+
+expr := if_expr | match_expr | logic_or
+if_expr := "if" expr "then" expr "else" expr
+match_expr := "match" expr "{" match_case+ "}"
+match_case := "case" pattern "=>" expr ";"
+pattern := "None" | "Some" "(" IDENT ")" | IDENT
+logic_or := logic_and ("||" logic_and)*
+logic_and := equality ("&&" equality)*
+equality := comparison (("==" | "!=") comparison)*
+comparison := additive (("<" | "<=" | ">" | ">=") additive)*
+additive := multiplicative (("+" | "-") multiplicative)*
+multiplicative := unary (("*" | "/") unary)*
+unary := ("-" | "!") unary | postfix
+postfix := primary (call_suffix | field_suffix | index_suffix)*
+call_suffix := "(" argument_list? ")"
+field_suffix := "." IDENT
+index_suffix := "[" expr "]"
+argument_list := expr ("," expr)*
+primary := INT | STRING | "true" | "false" | "None" | "Some" "(" expr ")" | unit | IDENT | record_init | list_literal | "(" expr ")"
+unit := "(" ")"
+record_init := IDENT "{" field_init_list? "}"
+field_init_list := field_init ("," field_init)*
+field_init := IDENT ":" expr
+list_literal := "[" argument_list? "]"
+
+Disambiguation:
+- `if expr then` begins an if expression.
+- `if expr {` begins an if statement.
+- IDENT followed immediately by `{` in expression position is record initialization.
+- IDENT followed immediately by `=` in statement position is state assignment.
+- Any source admitting more than one parse under this grammar is rejected.

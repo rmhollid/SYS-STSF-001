@@ -1,0 +1,50 @@
+{
+  "version": "0.2.0",
+  "vectors": [
+    {
+      "id": "V1",
+      "purpose": "binary identity round trip",
+      "expected": "PASS"
+    },
+    {
+      "id": "V2",
+      "purpose": "input hash mismatch blocks adapter",
+      "expected": "PASS"
+    },
+    {
+      "id": "V3",
+      "purpose": "semantic job id rejected",
+      "expected": "PASS"
+    },
+    {
+      "id": "V4",
+      "purpose": "adapter inherited environment is removed",
+      "expected": "PASS"
+    },
+    {
+      "id": "V5",
+      "purpose": "adapter symbolic link is rejected",
+      "expected": "PASS"
+    },
+    {
+      "id": "V6",
+      "purpose": "output inside installation root is rejected",
+      "expected": "PASS"
+    },
+    {
+      "id": "V7",
+      "purpose": "adapter timeout preserves prior output",
+      "expected": "PASS"
+    },
+    {
+      "id": "V8",
+      "purpose": "adapter output limit preserves prior output",
+      "expected": "PASS"
+    },
+    {
+      "id": "V9",
+      "purpose": "PRG-CMP exports only cmp",
+      "expected": "PASS"
+    }
+  ]
+}

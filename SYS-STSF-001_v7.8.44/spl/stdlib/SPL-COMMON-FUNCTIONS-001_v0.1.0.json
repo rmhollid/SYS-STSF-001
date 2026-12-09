@@ -1,0 +1,206 @@
+{
+  "modules": [
+    {
+      "functions": [
+        {
+          "description": "Write one text line to standard output.",
+          "effect": "effect",
+          "name": "print",
+          "parameters": [
+            "String"
+          ],
+          "return_type": "Unit"
+        },
+        {
+          "description": "Write one integer line to standard output.",
+          "effect": "effect",
+          "name": "print_int",
+          "parameters": [
+            "Int"
+          ],
+          "return_type": "Unit"
+        }
+      ],
+      "module": "spl.core.io"
+    },
+    {
+      "functions": [
+        {
+          "description": "Return a new list with one appended item.",
+          "effect": "pure",
+          "name": "append",
+          "parameters": [
+            "List[T]",
+            "T"
+          ],
+          "return_type": "List[T]"
+        },
+        {
+          "description": "First element as Option.",
+          "effect": "pure",
+          "name": "first",
+          "parameters": [
+            "List[T]"
+          ],
+          "return_type": "Option[T]"
+        },
+        {
+          "description": "Test whether a list is empty.",
+          "effect": "pure",
+          "name": "is_empty",
+          "parameters": [
+            "List[T]"
+          ],
+          "return_type": "Bool"
+        },
+        {
+          "description": "List element count.",
+          "effect": "pure",
+          "name": "length",
+          "parameters": [
+            "List[T]"
+          ],
+          "return_type": "Int"
+        }
+      ],
+      "module": "spl.core.list"
+    },
+    {
+      "functions": [
+        {
+          "description": "Absolute integer value.",
+          "effect": "pure",
+          "name": "abs",
+          "parameters": [
+            "Int"
+          ],
+          "return_type": "Int"
+        },
+        {
+          "description": "Clamp an integer to inclusive bounds.",
+          "effect": "pure",
+          "name": "clamp",
+          "parameters": [
+            "Int",
+            "Int",
+            "Int"
+          ],
+          "return_type": "Int"
+        },
+        {
+          "description": "Larger integer.",
+          "effect": "pure",
+          "name": "max",
+          "parameters": [
+            "Int",
+            "Int"
+          ],
+          "return_type": "Int"
+        },
+        {
+          "description": "Smaller integer.",
+          "effect": "pure",
+          "name": "min",
+          "parameters": [
+            "Int",
+            "Int"
+          ],
+          "return_type": "Int"
+        }
+      ],
+      "module": "spl.core.math"
+    },
+    {
+      "functions": [
+        {
+          "description": "Test whether an option is Some.",
+          "effect": "pure",
+          "name": "is_some",
+          "parameters": [
+            "Option[T]"
+          ],
+          "return_type": "Bool"
+        },
+        {
+          "description": "Return contained value or fallback.",
+          "effect": "pure",
+          "name": "unwrap_or",
+          "parameters": [
+            "Option[T]",
+            "T"
+          ],
+          "return_type": "T"
+        }
+      ],
+      "module": "spl.core.option"
+    },
+    {
+      "functions": [
+        {
+          "description": "Concatenate two strings.",
+          "effect": "pure",
+          "name": "concat",
+          "parameters": [
+            "String",
+            "String"
+          ],
+          "return_type": "String"
+        },
+        {
+          "description": "Test substring presence.",
+          "effect": "pure",
+          "name": "contains",
+          "parameters": [
+            "String",
+            "String"
+          ],
+          "return_type": "Bool"
+        },
+        {
+          "description": "Unicode scalar sequence length.",
+          "effect": "pure",
+          "name": "length",
+          "parameters": [
+            "String"
+          ],
+          "return_type": "Int"
+        },
+        {
+          "description": "Test prefix presence.",
+          "effect": "pure",
+          "name": "starts_with",
+          "parameters": [
+            "String",
+            "String"
+          ],
+          "return_type": "Bool"
+        }
+      ],
+      "module": "spl.core.string"
+    },
+    {
+      "functions": [
+        {
+          "description": "True when every Boolean is true.",
+          "effect": "pure",
+          "name": "all",
+          "parameters": [
+            "List[Bool]"
+          ],
+          "return_type": "Bool"
+        },
+        {
+          "description": "True when any Boolean is true.",
+          "effect": "pure",
+          "name": "any",
+          "parameters": [
+            "List[Bool]"
+          ],
+          "return_type": "Bool"
+        }
+      ],
+      "module": "spl.core.validation"
+    }
+  ],
+  "schema": "SPL_COMMON_FUNCTION_CATALOG/v1"
+}

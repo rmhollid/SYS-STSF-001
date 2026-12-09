@@ -1,0 +1,8 @@
+{
+  "package": "SYS-STSF-001_v7.8.37",
+  "status": "VERIFICATION_EXTERNAL",
+  "verification_at_construction": "PENDING_SEALED_CANDIDATE_TESTS",
+  "governing_stsf_version": "7.8.31",
+  "separate_validator_retired": true,
+  "evidence_policy": "Native validation outputs are emitted externally and bound to final archive SHA-256."
+}

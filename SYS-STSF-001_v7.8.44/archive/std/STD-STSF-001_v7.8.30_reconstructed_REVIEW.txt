@@ -1,0 +1,3383 @@
+# 1. DOCUMENT_METADATA
+NAME: "SIMPLIFIED_TECHNICAL_STANDARD_FORMATTING"
+CATEGORY: "CORE_STANDARD"
+IDENTIFIER: "STD-STSF-001"
+VERSION: "7.8.30"
+STATUS: "REVIEW"
+AUTHOR: "Robert Michael Holliday"
+AUTHORITATIVE_BODY: "STSF_GOVERNANCE_AUTHORITY"
+LAST_UPDATED: "2026-10-09"
+COMPATIBILITY: "STSF==7.8.30"
+PROFILE_CLAIMS: ["STSF_BASE_PROFILE","STSF_CODEBASE_PROFILE"]
+CANONICAL_SOURCE_SYSTEM_ROOT_MODEL: "MINIMAL_OPERATOR_ROOT"
+CANONICAL_AUTHORITY_CONTAINERS: ["std","prg","spl","cmp"]
+CANONICAL_OPERATOR_ENTRYPOINT_PATTERN: "^[A-Za-z0-9._-]+\\.py$"
+CANONICAL_HUMAN_ACCESS_DOCUMENT: "read me.txt"
+CANONICAL_MATERIALIZED_SURFACE_PATHS: ["artifacts/spec.ast.json","artifacts/requirements.index.json","artifacts/interfaces.index.json","artifacts/artifact-manifest.json","artifacts/validation-rules.index.json","artifacts/traceability.json"]
+
+# 2. PURPOSE_SCOPE
+This specification defines Simplified Technical Standard Formatting as a deterministic, self-hosting, machine-parseable, human-readable, intrinsic-document standard for technical standards, program-construction descriptions, and language-governed source systems.
+
+This specification governs:
+
+- technical standard document structure
+- metadata extraction
+- top-level and subsection recognition
+- intrinsic machine-operable record declaration
+- canonical parsing
+- canonical section normalization
+- intrinsic Canonical AST JSON production
+- canonical document hashing
+- current document validation
+- defect reporting
+- exact-version classification
+- archival-status classification
+- materialized integral surface generation for codebase-profile documents
+
+This specification does not govern lifecycle provenance, lineage continuity, reconstruction ancestry, repository-history integrity, or governance-event processing for already-identified document states. Those surfaces are governed by `STD-STSF-GOV-001`.
+
+A document claiming conformance to this specification SHALL:
+
+- contain exactly the fifteen top-level sections defined by this specification
+- contain those sections exactly once each
+- emit those sections in the exact top-level order defined by this specification
+- satisfy the metadata, grammar, normalization, canonicalization, hashing, validation, and versioning rules of this specification
+- be evaluated only against this exact STSF version for conformance purposes
+
+Section 14 is non-normative guidance only.
+
+All other sections are normative.
+
+This specification forbids backward compatibility.
+
+Prior-version conformance does not imply current-version conformance.
+
+Any normative change to STSF SHALL require governed documents to be fully reconstructed into the new STSF version before current-version conformance may be claimed.
+
+# 3. DEFINITIONS
+STSF
+Simplified Technical Standard Formatting as defined by this specification.
+
+Governed Document
+A technical standard that claims conformance to this exact STSF version.
+
+Conformance
+The state in which a document satisfies all mandatory rules of this exact STSF version.
+
+Compliance Classification
+The conformance-facing result field whose allowed values are `COMPLIANT` and `NON_COMPLIANT`.
+
+Validity Classification
+The structural-and-semantic result field whose allowed values are `VALID` and `INVALID`.
+
+Exact Version Status
+The version-relationship result field whose allowed values are `EXACT_VERSION`, `LEGACY`, and `MISMATCHED_VERSION`.
+
+Archival Status
+The evaluation-context result field whose allowed values are `ACTIVE_EVALUATION` and `ARCHIVAL_ONLY`.
+
+Canonicalization
+The deterministic transformation of an accepted document into the intrinsic Canonical AST JSON representation defined by this specification.
+
+Canonical AST JSON
+The unique intrinsic canonical JSON object produced from a validly parsed document under this specification.
+
+Canonical Section Entry
+One canonical object describing exactly one top-level section, including its section_name, section_ordinal, normalized_body, and canonical subsection entries.
+
+Canonical Subsection Entry
+One canonical object describing exactly one subsection, including its label, title, and normalized body text.
+
+Canonical Byte Sequence
+The exact UTF-8 byte sequence of the Canonical AST JSON after canonical JSON serialization under this specification.
+
+Canonical Byte Sequence Field Representation
+The lowercase hexadecimal textual encoding of the Canonical Byte Sequence used in schema surfaces that require textual transport.
+
+Canonical Hash
+The lowercase hexadecimal SHA-256 digest of the Canonical Byte Sequence.
+
+Intrinsic Document Content
+The emitted metadata, normalized section content, and intrinsic machine-operable records of a governed document. Evaluation inputs and governance evidence are not part of intrinsic document content.
+
+Defect
+A deterministic validation finding emitted under this specification.
+
+Defect Severity
+One of `CRITICAL`, `MAJOR`, `MINOR`, or `INFORMATIONAL`.
+
+Profile
+A named document-conformance classification defined by this specification: `STSF_BASE_PROFILE` or `STSF_CODEBASE_PROFILE`. Source-system package layout is validated separately and is not a third profile.
+
+Machine-Operable Record
+A closed record instance that follows one of the schemas defined in Section 7 and can be extracted deterministically for tooling use.
+
+Top-Level Section
+A heading line that begins with `# `, appears in document-body scanning context, and matches exactly one permitted top-level heading literal from this specification.
+
+Subsection Header
+A heading line that begins with `## ` and carries a deterministic hierarchical label within one top-level section.
+
+Canonical Location Path
+A deterministic path string identifying a location within the parsed document, its intrinsic canonical AST, or its current validation surface.
+
+Evaluation Inputs
+Inputs supplied to validation interfaces that are not emitted document metadata, including target version and archival mode.
+
+Current-State Artifact
+A deterministic machine-operable artifact payload derived from intrinsic canonical content of a governed document and represented by exact bytes plus integrity metadata.
+
+Sidecar
+A derivative materialized integral surface whose artifact_type is `sidecar`.
+
+Core Layer
+One of the three foundational STSF layers: STD, PRG, or SPL.
+
+STD Layer
+The top STSF layer. The STD layer describes block content, standard authority, validation meaning, constraints, records, schemas, interfaces, conformance surfaces, and parent-standard containment.
+
+PRG Layer
+The middle STSF layer. The PRG layer describes the program, registers its functions, binds each to its STD-defined reason, governs source selection and function assembly, and supports program construction under PRG core.
+
+SPL Layer
+The bottom STSF layer. The SPL layer describes the programming language used to make STSF program material, including syntax, grammar, semantics, expressions, functions, and language conformance.
+
+Block Content
+A standard-described unit of meaning, rule, function, interface, record, schema, validator behavior, artifact surface, manifest surface, traceability surface, report surface, or other standard-governed element.
+
+Building Block
+A standard-described part, surface, rule, function, record, interface, or constraint that may participate in an STSF system.
+
+Programming Function
+A PRG-described use of standard-described block content in source material or program construction.
+
+Minimal Operator Root
+The top-level filesystem view of an STSF source system, containing the runnable program kernel, the human-readable `read me.txt`, and the four required `std`, `prg`, `spl`, and `cmp` containers. Machine-readable container values use normalized package-relative paths. The slash-prefixed and slash-suffixed versions are explanatory display notation only.
+
+Parent Standard
+The standard that first defines a block, surface, function, rule, or authority-bearing element.
+
+Integral Surface
+A schema, artifact, validator, vector, traceability record, manifest, report, validation rule, interface, record, failure mode, or canonicalization surface whose authority is contained in the parent standard or PRG source that defines it.
+
+External Materialization
+The optional writing of a generated integral-surface payload as a separate file without granting the emitted surface independent authority. External materialization is distinct from payload generation and requires an explicitly declared side-effecting caller or adapter.
+
+Runnable Entrypoint
+The canonical executable program kernel in the source root. It is governed directly by the package parent standard and SHALL NOT define independent standard authority. Its architectural role is language agnostic; for this version, CANONICAL_OPERATOR_ENTRYPOINT_PATTERN binds the current Python implementation.
+
+# 4. SYSTEM_OVERVIEW
+STSF defines a deterministic intrinsic-document system with the following processing phases:
+
+1. UTF-8 decode
+2. line-ending normalization
+3. scanning-context determination
+4. top-level section recognition
+5. metadata extraction
+6. subsection recognition
+7. intrinsic record extraction
+8. structural validation
+9. semantic validation
+10. exact-version classification
+11. archival-status classification
+12. intrinsic canonical AST construction
+13. canonical JSON serialization
+14. canonical byte-sequence derivation
+15. canonical hashing
+16. final validation-result emission
+
+Materialized integral surface payload generation is a separate optional interface operation and is not part of `IFACE_VALIDATE_DOCUMENT`. Writing generated payloads to a filesystem or other external sink is external materialization and is outside that side-effect-free interface.
+
+The fundamental design principle of STSF is semantic placement determinism.
+
+Each class of meaning SHALL have a canonical home:
+
+- document identity and lifecycle-independent metadata in Section 1
+- scope and governing interpretation in Section 2
+- semantic vocabulary in Section 3
+- system role and processing model in Sections 4 and 5
+- input and output surfaces in Section 6
+- closed intrinsic record and schema models in Section 7
+- parsing and intrinsic canonicalization algorithms in Section 8
+- dependency declarations in Section 9
+- invariants and prohibitions in Section 10
+- named failures in Section 11
+- integrity and security controls in Section 12
+- pass/fail rules in Section 13
+- non-normative implementation guidance in Section 14
+- version-local conformance and cross-standard handoff in Section 15
+
+This specification is self-hosting.
+
+The standard itself SHALL conform to the format it defines.
+
+For this governing standard, IDENTIFIER SHALL equal `STD-STSF-001`, VERSION SHALL equal `7.8.30`, and COMPATIBILITY SHALL equal `STSF==7.8.30`.
+
+If any rule of this specification would classify the standard document itself as invalid, that rule application SHALL be treated as a specification defect that must be corrected before the status `PRODUCTION_READY` may be claimed.
+
+Until independent current-version validation succeeds for this reconstructed text, the lifecycle status SHOULD remain `REVIEW`.
+
+The STSF construction model contains three foundational layers:
+
+1. STD, the top layer, describes block content and authority.
+2. PRG, the middle layer, describes/registers every program function, each traced to its reason in STD, and governs valid assemblies.
+3. SPL, the bottom layer, describes the programming language used to make all program material.
+
+The runnable program kernel is the actual executable governed directly by STD and described/function-registered through PRG. The implementation language is version-local; SPL language authority does not silently replace the current Python kernel.
+
+The construction view is:
+
+SPL describes the programming-language material.
+STD describes the building-block content.
+PRG describes/registers the program functions and their STD-reason mappings and assembly.
+The runnable program kernel executes behavior authorized directly by the parent standard.
+
+The authority view is:
+
+STD governs.
+PRG assembles under STD authority.
+SPL expresses program material under language rules.
+The runnable program executes only behavior traceable to PRG and STD.
+
+# 5. ARCHITECTURE
+## 5.1 CANONICAL_TOP_LEVEL_SECTION_SET
+The exact canonical top-level headings SHALL be:
+
+1. `# 1. DOCUMENT_METADATA`
+2. `# 2. PURPOSE_SCOPE`
+3. `# 3. DEFINITIONS`
+4. `# 4. SYSTEM_OVERVIEW`
+5. `# 5. ARCHITECTURE`
+6. `# 6. INTERFACE_DEFINITIONS`
+7. `# 7. DATA_MODELS`
+8. `# 8. ALGORITHMIC_FORMALISM`
+9. `# 9. DEPENDENCIES`
+10. `# 10. CONSTRAINTS`
+11. `# 11. FAILURE_MODES`
+12. `# 12. SECURITY_CONSIDERATIONS`
+13. `# 13. VALIDATION_CRITERIA`
+14. `# 14. IMPLEMENTATION_GUIDELINES`
+15. `# 15. VERSIONING_POLICY`
+
+No other line may be treated as a top-level section heading.
+
+## 5.2 PROFILE_MODEL
+This specification defines exactly two document-conformance profiles.
+
+`STSF_BASE_PROFILE` SHALL include deterministic structure, metadata, parsing, intrinsic canonicalization, hashing, defect reporting, version-local conformance, and current evaluation output.
+
+`STSF_CODEBASE_PROFILE` SHALL include everything in `STSF_BASE_PROFILE` plus machine-readable requirement, interface, artifact, traceability, and validation-rule records and their deterministic materialized integral surfaces.
+
+`STSF_CODEBASE_PROFILE` is a strict superset of `STSF_BASE_PROFILE`. A document claiming it SHALL satisfy all corresponding record and materialized-integral-surface rules.
+
+If `PROFILE_CLAIMS` is absent, the effective profile set SHALL be exactly `["STSF_BASE_PROFILE"]`. Claiming `STSF_CODEBASE_PROFILE` SHALL also claim `STSF_BASE_PROFILE`.
+
+A filesystem source-system package is validated through `IFACE_VALIDATE_SOURCE_SYSTEM` separately from document-profile classification. No package-layout claim is a third document profile.
+
+## 5.3 NORMATIVE_INTERPRETATION_MODEL
+Sections 1 through 13 and Section 15 are normative.
+
+Section 14 is non-normative and SHALL NOT change validation outcomes.
+
+Examples, if present, are informative unless they are explicitly marked as normative records or normative test vectors.
+
+## 5.4 PROCESSING_AUTHORITIES
+The sole authorities for document interpretation under this specification are:
+
+- the emitted document text
+- the deterministic parsing and normalization rules in Section 8
+- the closed intrinsic record models in Section 7
+- the validation criteria in Section 13
+- the versioning policy in Section 15
+
+No undeclared external prose, hidden runtime setting, locale-dependent behavior, or conversation context may alter interpretation.
+
+## 5.5 CROSS_STANDARD_HANDOFF
+Lifecycle provenance, lineage continuity, reconstruction ancestry, and repository-governance requirements for STSF-governed document states are governed by `STD-STSF-GOV-001` and SHALL NOT be treated as intrinsic canonical-identity surfaces under this specification.
+
+## 5.6 CORE_LAYER_MODEL
+An STSF system SHALL distinguish three foundational layers:
+
+- STD layer
+- PRG layer
+- SPL layer
+
+The STD layer SHALL be the top authority layer and SHALL describe block content, validation meaning, records, schemas, interfaces, constraints, and conformance surfaces.
+
+The PRG layer SHALL be the middle program-construction layer and SHALL describe parent-standard-defined block content as programming functions, function assemblies, source selection, source binding, compile preparation, and runnable program construction.
+
+The SPL layer SHALL remain the independently governed in-house programming-language layer for syntax, grammar, semantics, expressions, symbols, functions, blocks, modules, and language conformance. Its existence SHALL NOT imply that this version already executes an SPL kernel.
+
+The STD layer SHALL NOT be replaced by PRG or SPL behavior.
+
+The PRG layer SHALL NOT create block-content authority, redefine STD authority, or redefine SPL language semantics.
+
+The SPL layer SHALL NOT redefine STD conformance authority or PRG assembly authority.
+
+PRG MAY define program-specific function assemblies only when every registered function traces individually to its corresponding STD-defined reason or requirement.
+
+## 5.7 MINIMAL_OPERATOR_ROOT_MODEL
+Source-system package validation is distinct from intrinsic governed-document validation. A standalone governed document SHALL NOT be required to expose a filesystem root.
+
+An STSF source-system package SHALL expose a minimal operator-access root containing:
+
+- exactly one declared canonical runnable program kernel
+- `read me.txt`, the non-authoritative human access document
+- `std/`, holding the primary STD and any governed standards required by the package
+- `prg/`, holding the governed PRG description, complete program-function registry, and source material
+- `spl/`, reserved for its independently governed language/compiler/libraries/source material
+- `cmp/`, holding the mandatory compute adapter/path governed by its applicable standard
+
+The path values SHALL be normalized `std`, `prg`, `spl`, and `cmp` in machine-readable records. Explanatory root-relative forms MAY include slashes.
+
+The runnable kernel SHALL match `CANONICAL_OPERATOR_ENTRYPOINT_PATTERN` when supplied; this version's `.py` pattern binds the temporary implementation, not the language-agnostic architectural role.
+
+No independent root folders for schemas, artifacts, validators, vectors, traceability, manifests, or reports are mandated by STSF merely because those integral surfaces exist. A parent STD MAY explicitly materialize them as subordinate surfaces.
+
+The root is for operator access. STD governs program reasons, PRG describes and registers program functions, the kernel executes the program, SPL governs its own language material, and CMP supplies the governed compute path. No root file or adapter creates independent STD authority.
+
+## 5.8 INTEGRAL_SURFACE_MODEL
+Schemas, artifacts, validators, vectors, traceability records, manifests, reports, validation rules, interfaces, records, failure modes, and canonicalization surfaces SHALL be treated as integral standard-defined or PRG-defined surfaces.
+
+An integral surface SHALL NOT become independent authority by existing as a file, folder, generated output, report, or runtime artifact.
+
+External materialization of an integral surface MAY occur only when the parent standard or PRG source defines the materialization rule, output meaning, validation treatment, and authority limit.
+
+A materialized integral surface SHALL remain subordinate to the parent standard or PRG source that defined it.
+
+No folder name alone SHALL create STSF authority.
+
+## 5.9 PRG_SOURCE_AUTHORITY_MODEL
+PRG material SHALL describe the governed program and register every program function according to its applicable PRG core rules.
+
+Each registered function SHALL trace to its corresponding reason, requirement, or permitted behavior defined by the primary STD. A function class alone SHALL NOT substitute for per-function traceability.
+
+PRG material SHALL identify its primary STD and the declared program kernel in a deterministic form. PRG MAY bind multiple package-local source files; no singular-file limit is imposed by this STD.
+
+The runnable program kernel SHALL execute behavior authorized directly by its primary STD. PRG describes and registers the program under that authority but SHALL NOT mediate, replace, or independently create STD authority. PRG grammar, registry, contracts, and construction details remain governed by PRG core.
+
+## 5.10 SPL_LANGUAGE_MATERIAL_MODEL
+The SPL layer SHALL define the programming language used to make STSF program material.
+
+SPL language authority SHALL include syntax, grammar, semantics, expressions, symbols, functions, blocks, modules, and language conformance.
+
+This specification defines the architectural role of the SPL layer.
+
+Accepted SPL syntax, grammar, semantics, compiler behavior, IR binding, and runtime binding SHALL be governed by the applicable SPL and PRG standards.
+
+Recognition of the SPL layer in STD core SHALL NOT by itself confer accepted SPL runtime validation or activation eligibility.
+
+SPL SHALL NOT replace STD authority or PRG assembly authority.
+
+# 6. INTERFACE_DEFINITIONS
+## 6.1 GENERAL_INTERFACE_RULES
+Every logical interface defined by this specification SHALL be deterministic.
+
+Every interface SHALL specify:
+
+- interface_id
+- purpose
+- input schema reference
+- output schema reference
+- error schema reference
+- determinism_class
+- idempotency
+- side_effect_class
+
+The determinism class for all interfaces in this specification SHALL be `deterministic`.
+
+The side-effect class for all interfaces in this specification SHALL be `none` unless explicitly stated otherwise.
+
+## 6.2 IFACE_PARSE_DOCUMENT
+interface_id: `IFACE-STSF-001`
+purpose: parse one candidate document into a structured representation
+input_schema_ref: `SCHEMA_PARSE_DOCUMENT_INPUT`
+output_schema_ref: `SCHEMA_PARSE_DOCUMENT_OUTPUT`
+error_schema_ref: `SCHEMA_DEFECT_RECORD`
+determinism_class: `deterministic`
+idempotency: `idempotent`
+side_effect_class: `none`
+
+Rules:
+
+- input SHALL include `document_bytes_base64`, containing the exact candidate-document byte sequence under canonical RFC 4648 Base64 encoding
+- the interface SHALL decode `document_bytes_base64` to bytes and then decode those bytes using strict UTF-8 before line-ending normalization
+- Base64 or UTF-8 decoding failure SHALL emit one CRITICAL defect under `VAL-STSF-024`, set `structural_acceptance_status` to `STRUCTURALLY_REJECTED`, and stop further parsing
+- output SHALL contain normalized_document_text, parsed metadata evidence, parsed section inventory, extracted record candidates, structural_acceptance_status, and preliminary defect list
+- normalized_document_text SHALL preserve the complete decoded document text under the exact Section 8.1 line-ending and final-LF normalization rules
+- on Base64 or UTF-8 decoding failure, normalized_document_text SHALL be the empty string and parsing SHALL stop with STRUCTURALLY_REJECTED under VAL-STSF-024
+- structural_acceptance_status SHALL be derived deterministically from structural validation over the parsed document state
+- parsing SHALL use the exact rules of Section 8
+
+## 6.3 IFACE_CANONICALIZE_DOCUMENT
+interface_id: `IFACE-STSF-002`
+purpose: convert one accepted parsed document to intrinsic Canonical AST JSON, Canonical Byte Sequence, and Canonical Hash
+input_schema_ref: `SCHEMA_CANONICALIZE_DOCUMENT_INPUT`
+output_schema_ref: `SCHEMA_CANONICALIZE_DOCUMENT_OUTPUT`
+error_schema_ref: `SCHEMA_DEFECT_RECORD`
+determinism_class: `deterministic`
+idempotency: `idempotent`
+side_effect_class: `none`
+
+Rules:
+
+- canonicalization SHALL be permitted only for structurally accepted input
+- all canonical section and subsection bodies SHALL derive only from parsed_document.normalized_document_text, its consistent section inventory, and the existing Section 8 normalization rules
+- canonicalization SHALL NOT read a hidden document source, accept a second document-text argument, or replace the declared parsed_document text from ambient state
+- a missing, mismatched, or inconsistent accepted parse-output text or inventory SHALL prevent canonical hashing and SHALL be rejected under VAL-STSF-006
+- output SHALL include canonical_hash and one canonical content evidence surface
+- canonical content evidence SHALL be one or more of canonical_ast_json, canonical_ast_path, canonical_ast_digest, or canonical_stream_descriptor; at least one evidence field SHALL be emitted when canonical hashing succeeds
+- input `canonical_evidence_mode` SHALL be either `standard` or `audit`
+- canonical_byte_sequence_hex SHALL be omitted when `canonical_evidence_mode` is `standard` and SHALL be emitted when `canonical_evidence_mode` is `audit`
+- canonicalization SHALL permit streaming canonical JSON serialization directly into the SHA-256 hasher without retaining the full canonical byte sequence in memory
+- no evaluation-derived field SHALL appear in intrinsic canonical identity
+
+## 6.4 IFACE_VALIDATE_DOCUMENT
+interface_id: `IFACE-STSF-003`
+purpose: validate one candidate document against this specification
+input_schema_ref: `SCHEMA_VALIDATE_DOCUMENT_INPUT`
+output_schema_ref: `SCHEMA_VALIDATE_DOCUMENT_OUTPUT`
+error_schema_ref: `SCHEMA_DEFECT_RECORD`
+determinism_class: `deterministic`
+idempotency: `idempotent`
+side_effect_class: `none`
+
+Rules:
+
+- validation input SHALL include `document_bytes_base64`, `target_stsf_version`, and `archival_mode`
+- validation SHALL decode canonical RFC 4648 Base64 to the exact candidate bytes and then apply strict UTF-8 decoding before structural or semantic evaluation
+- Base64 or UTF-8 decoding failure SHALL emit one CRITICAL defect under `VAL-STSF-024`, set `structural_acceptance_status` to `STRUCTURALLY_REJECTED`, set `hash_computation_status` to `NOT_ATTEMPTED`, and stop further conformance evaluation
+- validation SHALL perform structural and semantic validation in the order defined in Section 8
+- version and archival classification SHALL use explicit evaluation input together with emitted document metadata as follows:
+  - `target_stsf_version` determines the version-relationship classification
+  - `archival_mode` determines the archival-status classification and compliance eligibility
+  - emitted document compatibility metadata is derived from the candidate document
+- output SHALL include `validation_output_mode` and exactly one of `validation_result` or `validation_summary_result`
+- `validation_result` SHALL be emitted only for `standard` and `audit` output modes and SHALL include complete ordered defect records
+- `validation_summary_result` SHALL be emitted only for `summary` output mode and SHALL include deterministic defect counts and location evidence instead of complete defect records
+- if the emitted result object's `structural_acceptance_status` is `STRUCTURALLY_REJECTED`, validation SHALL skip intrinsic canonical AST construction, canonical JSON serialization, canonical byte-sequence derivation, and canonical hashing, and the emitted result object's `hash_computation_status` SHALL be `NOT_ATTEMPTED`
+- if the emitted result object's `hash_computation_status` is `SUCCEEDED`, the emitted result object SHALL include `canonical_hash`
+- if validation output mode is `audit` and hash computation succeeds, `validation_result` MAY include `canonical_byte_sequence_hex`; if validation output mode is `standard`, `validation_result` SHALL NOT include `canonical_byte_sequence_hex`; if validation output mode is `summary`, the output SHALL use `validation_summary_result`
+
+## 6.5 IFACE_CLASSIFY_VERSION_STATUS
+interface_id: `IFACE-STSF-004`
+purpose: classify one document’s STSF version relationship using explicit evaluation-target input
+input_schema_ref: `SCHEMA_VERSION_STATUS_INPUT`
+output_schema_ref: `SCHEMA_VERSION_STATUS_OUTPUT`
+error_schema_ref: `SCHEMA_DEFECT_RECORD`
+determinism_class: `deterministic`
+idempotency: `idempotent`
+side_effect_class: `none`
+
+Rules:
+
+- version-status classification SHALL derive `exact_version_status` independently from `target_stsf_version` and emitted `compatibility` metadata
+- version-status classification SHALL derive `archival_status` independently from `archival_mode`
+- `identifier` and `version` MAY be supplied as additional emitted document metadata for richer mismatch diagnostics and governing-standard self-hosting checks
+- omission of `identifier` and `version` SHALL NOT prevent general version-status classification
+- for this governing standard specifically, self-hosting exact-version conformance additionally requires all of the following:
+  - `IDENTIFIER == STD-STSF-001`
+  - `VERSION == 7.8.30`
+- archival processing SHALL NOT confer current-version compliance
+
+## 6.6 IFACE_GENERATE_CURRENT_STATE_ARTIFACTS
+interface_id: `IFACE-STSF-005`
+purpose: generate deterministic materialized integral-surface payloads from one canonical accepted document without writing external state
+input_schema_ref: `SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_INPUT`
+output_schema_ref: `SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_OUTPUT`
+error_schema_ref: `SCHEMA_DEFECT_RECORD`
+determinism_class: `deterministic`
+idempotency: `idempotent`
+side_effect_class: `none`
+
+Rules:
+
+- materialized integral surface intrinsic eligibility SHALL be derived only from intrinsic canonical extracted records and intrinsic canonical metadata
+- input SHALL include `requested_artifact_ids` and exactly one canonical content source: `canonical_ast_json`, `canonical_ast_path`, or `canonical_stream_descriptor`
+- artifact generation SHALL NOT require embedding full canonical AST JSON when an equivalent validated canonical content source is supplied
+- `requested_artifact_ids` SHALL be unique within one interface input in the exact order supplied
+- `requested_artifact_ids` are external selection inputs and SHALL be evaluated against declared artifact records and intrinsic eligibility exactly as specified in Section 10.6
+- intrinsic eligibility SHALL be determined exactly as specified in Section 10.6
+- every requested artifact identifier SHALL be processed independently in the exact order supplied in `requested_artifact_ids`
+- every requested artifact identifier SHALL produce exactly one primary `request_results` entry for that request
+- failure of canonical source verification SHALL yield one rejected `request_results` entry for every requested artifact identifier, carrying that exact `requested_artifact_id` and one canonical defect object under `VAL-STSF-023`, before `VAL-STSF-016` or `VAL-STSF-017` is evaluated
+- a requested artifact identifier that does not resolve to one declared artifact record in intrinsic canonical content SHALL yield one rejected `request_results` entry carrying that exact `requested_artifact_id` and one canonical defect object under `VAL-STSF-016`, projected in output as specified by `SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_OUTPUT`
+- a requested artifact identifier whose intrinsic prerequisites are unsatisfied SHALL yield one rejected `request_results` entry carrying that exact `requested_artifact_id` and one canonical defect object under `VAL-STSF-017`, projected in output as specified by `SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_OUTPUT`
+- one rejected request SHALL NOT prevent processing of later requests
+- output SHALL include one `request_results` entry for each requested artifact identifier in the same order as `requested_artifact_ids`
+- output SHALL include `generated_artifacts` as the ordered success-only projection of `request_results`
+- output SHALL include `defects` as the ordered rejection-only defect projection of `request_results`
+- every generated artifact entry SHALL carry the exact artifact bytes encoded as Base64 together with their SHA-256 digest, byte length, media type, encoding, artifact identifier, and declared relative path
+- the generated bytes for `canonical_ast_json` SHALL be the Section 8.10 canonical JSON serialization of the complete supplied canonical AST
+- the generated bytes for each record-family source SHALL be the Section 8.10 canonical JSON serialization of one object whose sole key is the corresponding canonical record-family key and whose value is that complete canonical record-family array
+- invocation SHALL NOT create, replace, rename, or delete any file or external object
+- `path` SHALL identify only the declared destination for a later external-materialization operation
+- external materialization SHALL be performed only by a separately declared caller or adapter whose interface explicitly declares its side effects
+- generated artifact relative paths SHALL match Section 1 declarations when those declarations are present
+- no undeclared artifact SHALL be generated
+- invocation of this interface SHALL NOT by itself imply active evaluation or current-version compliance
+
+## 6.7 IFACE_VALIDATE_SOURCE_SYSTEM
+interface_id: `IFACE-STSF-006`
+purpose: validate one source-system package's primary STD, operator kernel declaration, PRG function traceability, and four required root containers without treating source files as a single PRG/SPL path
+input_schema_ref: `SCHEMA_VALIDATE_SOURCE_SYSTEM_INPUT`
+output_schema_ref: `SCHEMA_VALIDATE_SOURCE_SYSTEM_OUTPUT`
+error_schema_ref: `SCHEMA_DEFECT_RECORD`
+determinism_class: `deterministic`
+idempotency: `idempotent`
+side_effect_class: `none`
+
+Rules:
+
+- source-system validation SHALL remain distinct from intrinsic governed-document validation
+- the closed input SHALL contain a deterministic file inventory, four container path values, the unique kernel path, human access document, unique primary STD path, and exact bytes for each governing inventory entry selected for inspection
+- `IFACE_VALIDATE_SOURCE_SYSTEM` SHALL NOT dereference host paths or depend on a process working directory; the bounded host adapter MAY construct this complete input from a real package
+- validate the declared kernel's existence and uniqueness and its routing association with the primary STD; that declaration alone SHALL NOT be represented as proof of executable behavior or runtime conformance
+- PRG material SHALL independently identify the same primary STD and kernel and supply per-function STD-reason traceability; completeness of actual implemented functions remains subject to the applicable PRG core validation
+- use the existing file inventory to bind and hash-check each applicable governed STD, PRG, SPL, and CMP item; do not impose a singular PRG source or SPL language file
+- validate the primary STD and any supplied governing standard documents independently through `IFACE_VALIDATE_DOCUMENT` in the declared exact-version and archival context; do not infer SPL semantics or CMP functional behavior from their container presence
+- externally materialized integral surfaces SHALL resolve to parent STD or PRG authority
+- source-system defects SHALL appear only in the source-system result and SHALL NOT enter document canonical identity or intrinsic document defects
+
+# 7. DATA_MODELS
+## 7.1 GENERAL_MODEL_RULES
+All record models defined in this section are closed.
+
+No undeclared field SHALL be accepted in a conforming record instance.
+
+All field names are case-sensitive.
+
+All record identifiers SHALL be unique within their declared uniqueness scope.
+
+The schema keyword `item_field_constraint` is normative for array fields in this specification.
+
+For an array field using `item_field_constraint`, every item in that array SHALL contain the named field and that field SHALL equal the exact declared scalar value.
+
+`STATUS` is a lifecycle metadata field and SHALL NOT use `LEGACY`.
+
+## 7.2 SCHEMA_METADATA_RECORD
+schema_id: `SCHEMA_METADATA_RECORD`
+type: object
+required_fields:
+- NAME
+- CATEGORY
+- IDENTIFIER
+- VERSION
+- STATUS
+- AUTHOR
+- AUTHORITATIVE_BODY
+- LAST_UPDATED
+- COMPATIBILITY
+field_definitions:
+  NAME:
+    type: string
+    pattern: `^[A-Z0-9_]+$`
+  CATEGORY:
+    type: string
+    pattern: `^[A-Z0-9_]+$`
+  IDENTIFIER:
+    type: string
+    pattern: `^[A-Z0-9-]+$`
+  VERSION:
+    type: string
+    pattern: `^[0-9]+\.[0-9]+\.[0-9]+$`
+  STATUS:
+    type: string
+    enum: [`DRAFT`,`REVIEW`,`PRODUCTION_READY`,`SUPERSEDED`,`REVOKED`]
+  AUTHOR:
+    type: string
+    min_length: 1
+  AUTHORITATIVE_BODY:
+    type: string
+    min_length: 1
+  LAST_UPDATED:
+    type: string
+    pattern: `^[0-9]{4}-[0-9]{2}-[0-9]{2}$`
+  COMPATIBILITY:
+    type: string
+    pattern: `^STSF==[0-9]+\.[0-9]+\.[0-9]+$`
+  PROFILE_CLAIMS:
+    type: array<string>
+    item_enum: [`STSF_BASE_PROFILE`,`STSF_CODEBASE_PROFILE`]
+    uniqueness_scope: metadata_record
+  CANONICAL_SOURCE_SYSTEM_ROOT_MODEL:
+    type: string
+    enum: [`MINIMAL_OPERATOR_ROOT`]
+  CANONICAL_AUTHORITY_CONTAINERS:
+    type: array<string>
+    item_enum: [`std`,`prg`,`spl`,`cmp`]
+    uniqueness_scope: metadata_record
+  CANONICAL_OPERATOR_ENTRYPOINT_PATTERN:
+    type: string
+    min_length: 1
+  CANONICAL_HUMAN_ACCESS_DOCUMENT:
+    type: string
+    enum: [`read me.txt`]
+  CANONICAL_MATERIALIZED_SURFACE_PATHS:
+    type: array<string>
+    uniqueness_scope: metadata_record
+
+## 7.3 SCHEMA_DEFECT_RECORD
+schema_id: `SCHEMA_DEFECT_RECORD`
+type: object
+required_fields:
+- defect_id
+- rule_id
+- severity
+- location
+- message
+- expected
+- observed
+- error_code
+- remediation_class
+- auto_fix_allowed
+field_definitions:
+  defect_id:
+    type: string
+    pattern: `^DEFECT-[A-F0-9]{24}$`
+    uniqueness_scope: defect_output_array
+  rule_id:
+    type: string
+    pattern: `^VAL-STSF-[0-9]{3}$`
+  severity:
+    type: string
+    enum: [`CRITICAL`,`MAJOR`,`MINOR`,`INFORMATIONAL`]
+  location:
+    type: string
+    pattern: `^((/(document|metadata|section|subsection|record|ast)(/[A-Za-z0-9_.:-]+)*)|(/source_system(/[A-Za-z0-9_.: -]+)*))$`
+  message:
+    type: string
+    min_length: 1
+  expected:
+    type: string
+    min_length: 1
+  observed:
+    type: string
+    min_length: 1
+  error_code:
+    type: string
+    pattern: `^ERR_STSF_[A-Z0-9_]+$`
+  remediation_class:
+    type: string
+    enum: [`FORMAT_ONLY`,`STRUCTURAL`,`SEMANTIC`,`VERSIONING`,`SECURITY`,`MANUAL_REQUIRED`]
+  auto_fix_allowed:
+    type: boolean
+
+In this schema:
+- `defect_id` SHALL equal `DEFECT-` followed by the first 24 uppercase hexadecimal characters of `SHA-256` over the UTF-8 bytes of the canonical JSON serialization of the object `{`location`,`severity`,`rule_id`,`error_code`,`expected`,`observed`,`message`,`remediation_class`,`auto_fix_allowed`}` emitted with those exact keys in that exact order
+- the canonical JSON serialization used for `defect_id` derivation SHALL emit no insignificant whitespace and SHALL preserve each field value exactly as stored in the defect record
+- if two defects within one emitted defect array would yield the same `defect_id`, the emitter SHALL treat that condition as a specification defect in defect-emission logic
+- an implementation MAY use temporary internal defect identifiers during collection, sorting, or deduplication, but temporary identifiers SHALL NOT appear in any final interface output.
+- `location` SHALL support document-intrinsic locations and source-system validation locations.
+- source-system validation locations SHALL use the `/source_system` prefix and SHALL NOT alter intrinsic document canonical identity.
+- source-system path components MAY include spaces when representing human-access files such as `read me.txt`; such components SHALL be compared exactly as emitted in the validation input after source-system path normalization.
+
+## 7.4 SCHEMA_VALIDATION_RESULT
+schema_id: `SCHEMA_VALIDATION_RESULT`
+type: object
+required_fields:
+- structural_acceptance_status
+- validity_classification
+- compliance_classification
+- exact_version_status
+- archival_status
+- defects
+- hash_computation_status
+- validation_output_mode
+- canonical_evidence_mode
+field_definitions:
+  structural_acceptance_status:
+    type: string
+    enum: [`STRUCTURALLY_ACCEPTED`,`STRUCTURALLY_REJECTED`]
+  validity_classification:
+    type: string
+    enum: [`VALID`,`INVALID`]
+  compliance_classification:
+    type: string
+    enum: [`COMPLIANT`,`NON_COMPLIANT`]
+  exact_version_status:
+    type: string
+    enum: [`EXACT_VERSION`,`LEGACY`,`MISMATCHED_VERSION`]
+  archival_status:
+    type: string
+    enum: [`ACTIVE_EVALUATION`,`ARCHIVAL_ONLY`]
+  defects:
+    type: array
+    item_schema_ref: `SCHEMA_DEFECT_RECORD`
+  hash_computation_status:
+    type: string
+    enum: [`NOT_ATTEMPTED`,`SUCCEEDED`,`FAILED`]
+  validation_output_mode:
+    type: string
+    enum: [`standard`,`audit`]
+  canonical_evidence_mode:
+    type: string
+    enum: [`standard`,`audit`]
+  canonical_hash:
+    type: string
+    pattern: `^[a-f0-9]{64}$`
+  canonical_ast_digest:
+    type: string
+    pattern: `^[a-f0-9]{64}$`
+  canonical_ast_path:
+    type: string
+    pattern: `^(?!/)(?!\./)(?!.*(?:^|/)\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$`
+  canonical_stream_descriptor:
+    type: object
+    schema_ref: `SCHEMA_CANONICAL_STREAM_DESCRIPTOR`
+  canonical_byte_sequence_hex:
+    type: string
+    pattern: `^(?:[a-f0-9]{2})+$`
+
+In this schema:
+- `SCHEMA_VALIDATION_RESULT` SHALL be used only for `standard` and `audit` output modes.
+- `validation_output_mode` SHALL equal either `standard` or `audit` and SHALL identify the selected validation output mode used for this result.
+- `canonical_evidence_mode` SHALL equal `validation_output_mode`.
+- if `structural_acceptance_status` is `STRUCTURALLY_REJECTED`, `hash_computation_status` SHALL equal `NOT_ATTEMPTED`.
+- if `hash_computation_status` is `SUCCEEDED`, `canonical_hash` SHALL be present.
+- if `hash_computation_status` is `SUCCEEDED`, at least one of `canonical_ast_digest`, `canonical_ast_path`, `canonical_stream_descriptor`, or `canonical_byte_sequence_hex` SHALL be present as canonical evidence.
+- `canonical_ast_digest`, when emitted, SHALL equal the lowercase SHA-256 digest of the exact canonical UTF-8 byte stream and therefore SHALL equal `canonical_hash`.
+- `canonical_stream_descriptor`, when emitted, SHALL conform to `SCHEMA_CANONICAL_STREAM_DESCRIPTOR` and its `canonical_hash` SHALL equal this result's `canonical_hash`.
+- `canonical_byte_sequence_hex` SHALL be emitted only when `canonical_evidence_mode` is `audit`.
+- `canonical_byte_sequence_hex` SHALL contain a positive even number of lowercase hexadecimal characters; each adjacent pair SHALL encode exactly one byte.
+- if `hash_computation_status` is `FAILED`, `canonical_hash`, `canonical_ast_digest`, `canonical_ast_path`, `canonical_stream_descriptor`, and `canonical_byte_sequence_hex` SHALL NOT be present.
+- if `hash_computation_status` is `NOT_ATTEMPTED`, `canonical_hash`, `canonical_ast_digest`, `canonical_ast_path`, `canonical_stream_descriptor`, and `canonical_byte_sequence_hex` SHALL NOT be present.
+- if `structural_acceptance_status` is `STRUCTURALLY_REJECTED`, no canonical evidence field SHALL be present.
+
+## 7.4A SCHEMA_VALIDATION_SUMMARY_RESULT
+schema_id: `SCHEMA_VALIDATION_SUMMARY_RESULT`
+type: object
+required_fields:
+- structural_acceptance_status
+- validity_classification
+- compliance_classification
+- exact_version_status
+- archival_status
+- hash_computation_status
+- validation_output_mode
+- canonical_evidence_mode
+- defect_counts_by_severity
+- defect_location_evidence
+field_definitions:
+  structural_acceptance_status:
+    type: string
+    enum: [`STRUCTURALLY_ACCEPTED`,`STRUCTURALLY_REJECTED`]
+  validity_classification:
+    type: string
+    enum: [`VALID`,`INVALID`]
+  compliance_classification:
+    type: string
+    enum: [`COMPLIANT`,`NON_COMPLIANT`]
+  exact_version_status:
+    type: string
+    enum: [`EXACT_VERSION`,`LEGACY`,`MISMATCHED_VERSION`]
+  archival_status:
+    type: string
+    enum: [`ACTIVE_EVALUATION`,`ARCHIVAL_ONLY`]
+  hash_computation_status:
+    type: string
+    enum: [`NOT_ATTEMPTED`,`SUCCEEDED`,`FAILED`]
+  validation_output_mode:
+    type: string
+    enum: [`summary`]
+  canonical_evidence_mode:
+    type: string
+    enum: [`summary`]
+  defect_counts_by_severity:
+    type: object
+    schema_ref: `SCHEMA_DEFECT_SEVERITY_COUNTS`
+  defect_location_evidence:
+    type: array
+    item_schema_ref: `SCHEMA_DEFECT_LOCATION_SUMMARY_ENTRY`
+  canonical_hash:
+    type: string
+    pattern: `^[a-f0-9]{64}$`
+  canonical_ast_digest:
+    type: string
+    pattern: `^[a-f0-9]{64}$`
+
+In this schema:
+- `SCHEMA_VALIDATION_SUMMARY_RESULT` SHALL be used only for `summary` output mode.
+- summary output SHALL NOT emit the full `defects` array.
+- `validation_output_mode` SHALL equal `summary`.
+- `canonical_evidence_mode` SHALL equal `summary`.
+- if `hash_computation_status` is `SUCCEEDED`, `canonical_hash` SHALL be present.
+- if `hash_computation_status` is `SUCCEEDED`, `canonical_ast_digest` SHALL be present and SHALL equal `canonical_hash`.
+- if `hash_computation_status` is not `SUCCEEDED`, `canonical_hash` and `canonical_ast_digest` SHALL NOT be present.
+- summary output SHALL preserve enough defect location evidence to support deterministic triage without requiring full defect object materialization in the emitted result.
+- `defect_counts_by_severity` and `defect_location_evidence` SHALL be derived from the same final canonical defect array after canonical ordering and defect-identifier deduplication under Section 8.13.
+- `defect_location_evidence` SHALL contain exactly one entry for each distinct exact `location` string present in that final canonical defect array.
+- each summary entry `count` SHALL be an integer greater than or equal to one and SHALL equal the number of distinct canonical defect records carrying that exact location.
+- each summary entry `highest_severity` SHALL equal the severity having the lowest canonical severity weight among records at that exact location.
+- summary entries SHALL be ordered by ascending exact location string using Unicode scalar-value order.
+- summary location grouping SHALL NOT merge parent and child paths, case variants, Unicode-normalization variants, or any other non-identical location strings.
+- summary location evidence SHALL NOT be truncated, sampled, paginated, capped, or replaced by an omission marker.
+- when the final canonical defect array is empty, `defect_location_evidence` SHALL equal an empty array and all severity counts SHALL equal zero.
+
+## 7.4B SCHEMA_DEFECT_SEVERITY_COUNTS
+schema_id: `SCHEMA_DEFECT_SEVERITY_COUNTS`
+type: object
+required_fields:
+- CRITICAL
+- MAJOR
+- MINOR
+- INFORMATIONAL
+field_definitions:
+  CRITICAL:
+    type: integer
+    minimum: 0
+  MAJOR:
+    type: integer
+    minimum: 0
+  MINOR:
+    type: integer
+    minimum: 0
+  INFORMATIONAL:
+    type: integer
+    minimum: 0
+
+In this schema:
+- every severity count SHALL be an integer greater than or equal to zero
+
+## 7.4C SCHEMA_DEFECT_LOCATION_SUMMARY_ENTRY
+schema_id: `SCHEMA_DEFECT_LOCATION_SUMMARY_ENTRY`
+type: object
+required_fields:
+- location
+- highest_severity
+- count
+field_definitions:
+  location:
+    type: string
+    pattern: `^((/(document|metadata|section|subsection|record|ast)(/[A-Za-z0-9_.:-]+)*)|(/source_system(/[A-Za-z0-9_.: -]+)*))$`
+  highest_severity:
+    type: string
+    enum: [`CRITICAL`,`MAJOR`,`MINOR`,`INFORMATIONAL`]
+  count:
+    type: integer
+    minimum: 1
+
+In this schema:
+- `location` SHALL be the exact canonical location shared by every defect represented by the entry.
+- `count` SHALL be an integer greater than or equal to one, SHALL count distinct records in the final canonical defect array, and SHALL NOT count a duplicate defect identifier more than once.
+- `highest_severity` SHALL use the canonical severity weights of Section 8.13.
+- no undeclared truncation, continuation, omission, page, or sampling field is permitted.
+
+## 7.5 SCHEMA_CANONICAL_SUBSECTION_ENTRY
+schema_id: `SCHEMA_CANONICAL_SUBSECTION_ENTRY`
+type: object
+required_fields:
+- parent_section_name
+- subsection_label
+- subsection_title
+- normalized_body
+field_definitions:
+  parent_section_name:
+    type: string
+    pattern: `^[A-Z][A-Z0-9_]+$`
+  subsection_label:
+    type: string
+    min_length: 1
+  subsection_title:
+    type: string
+    min_length: 1
+  normalized_body:
+    type: string
+    min_length: 0
+
+## 7.6 SCHEMA_CANONICAL_SECTION_ENTRY
+schema_id: `SCHEMA_CANONICAL_SECTION_ENTRY`
+type: object
+required_fields:
+- section_name
+- section_ordinal
+- normalized_body
+- subsections
+field_definitions:
+  section_name:
+    type: string
+    pattern: `^[A-Z][A-Z0-9_]+$`
+  section_ordinal:
+    type: integer
+    minimum: 1
+  normalized_body:
+    type: string
+    min_length: 0
+  subsections:
+    type: array
+    item_schema_ref: `SCHEMA_CANONICAL_SUBSECTION_ENTRY`
+
+## 7.7 SCHEMA_REQUIREMENT_RECORD
+schema_id: `SCHEMA_REQUIREMENT_RECORD`
+type: object
+required_fields:
+- requirement_id
+- statement
+- priority
+- testability
+field_definitions:
+  requirement_id:
+    type: string
+    pattern: `^REQ-[A-Z0-9-]+$`
+    uniqueness_scope: document
+  statement:
+    type: string
+    min_length: 1
+  priority:
+    type: string
+    enum: [`CRITICAL`,`HIGH`,`MEDIUM`,`LOW`]
+  rationale:
+    type: string
+    min_length: 1
+  testability:
+    type: string
+    enum: [`EXACT`,`DETERMINISTIC`,`MANUAL_REVIEW`]
+  implementation_class:
+    type: string
+    min_length: 1
+  failure_code:
+    type: string
+    pattern: `^ERR_STSF_[A-Z0-9_]+$`
+
+## 7.8 SCHEMA_INTERFACE_RECORD
+schema_id: `SCHEMA_INTERFACE_RECORD`
+type: object
+required_fields:
+- interface_id
+- purpose
+- input_schema_ref
+- output_schema_ref
+- error_schema_ref
+- determinism_class
+- idempotency
+- side_effect_class
+field_definitions:
+  interface_id:
+    type: string
+    pattern: `^IFACE-STSF-[0-9]{3}$`
+    uniqueness_scope: document
+  purpose:
+    type: string
+    min_length: 1
+  input_schema_ref:
+    type: string
+    pattern: `^SCHEMA_[A-Z0-9_]+$`
+  output_schema_ref:
+    type: string
+    pattern: `^SCHEMA_[A-Z0-9_]+$`
+  error_schema_ref:
+    type: string
+    pattern: `^SCHEMA_[A-Z0-9_]+$`
+  determinism_class:
+    type: string
+    enum: [`deterministic`]
+  idempotency:
+    type: string
+    enum: [`idempotent`,`non_idempotent`]
+  side_effect_class:
+    type: string
+    enum: [`none`,`controlled`]
+
+## 7.9 SCHEMA_ARTIFACT_RECORD
+schema_id: `SCHEMA_ARTIFACT_RECORD`
+type: object
+required_fields:
+- artifact_id
+- artifact_type
+- required
+- path_pattern
+- generation_source
+field_definitions:
+  artifact_id:
+    type: string
+    pattern: `^ART-[A-Z0-9-]+$`
+    uniqueness_scope: document
+  artifact_type:
+    type: string
+    enum: [`canonical_ast`,`sidecar`,`schema`,`vector`,`traceability`,`report`,`source_spec`]
+  required:
+    type: boolean
+  path_pattern:
+    type: string
+    pattern: `^(?!/)(?!\./)(?!.*(?:^|/)\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$`
+  generation_source:
+    type: string
+    enum: [`canonical_ast_json`,`requirement_records`,`interface_records`,`artifact_records`,`validation_rule_records`,`traceability_records`]
+  validation_rule_ids:
+    type: array<string>
+    item_pattern: `^VAL-STSF-[0-9]{3}$`
+    uniqueness_scope: artifact_record
+
+In this schema:
+- artifact records identify materialized integral surfaces and SHALL NOT grant independent authority to materialized files
+- `canonical_ast` identifies the intrinsic canonical AST artifact
+- `sidecar` identifies a derivative machine-operable artifact generated from canonical intrinsic content
+- for artifact types `canonical_ast` and `sidecar`, `path_pattern` SHALL denote one exact relative artifact output path and SHALL NOT contain wildcard semantics
+- `generation_source` SHALL identify one closed intrinsic source family used to determine artifact prerequisites
+- closed `generation_source` prerequisite semantics SHALL be:
+  - `canonical_ast_json`: eligible only if the supplied canonical content source conforms to `SCHEMA_CANONICAL_AST_CONTAINER`
+  - `requirement_records`: eligible only if canonical intrinsic records contain one or more requirement records
+  - `interface_records`: eligible only if canonical intrinsic records contain one or more interface records
+  - `artifact_records`: eligible only if canonical intrinsic records contain one or more artifact records
+  - `validation_rule_records`: eligible only if canonical intrinsic records contain one or more validation-rule records
+  - `traceability_records`: eligible only if canonical intrinsic records contain one or more traceability records
+- closed generated-payload semantics SHALL be:
+  - `canonical_ast_json`: the complete canonical AST object
+  - `requirement_records`: one object containing only `requirements` mapped to the complete canonical requirements array
+  - `interface_records`: one object containing only `interfaces` mapped to the complete canonical interfaces array
+  - `artifact_records`: one object containing only `artifacts` mapped to the complete canonical artifacts array
+  - `validation_rule_records`: one object containing only `validation_rules` mapped to the complete canonical validation-rules array
+  - `traceability_records`: one object containing only `traceability` mapped to the complete canonical traceability array
+- each generated-payload object SHALL be serialized using Section 8.10 before Base64 encoding and digest calculation
+
+## 7.10 SCHEMA_TRACEABILITY_RECORD
+schema_id: `SCHEMA_TRACEABILITY_RECORD`
+type: object
+required_fields:
+- traceability_id
+- source_requirement_id
+- target_surface
+field_definitions:
+  traceability_id:
+    type: string
+    pattern: `^TRACE-[A-Z0-9-]+$`
+    uniqueness_scope: document
+  source_requirement_id:
+    type: string
+    pattern: `^REQ-[A-Z0-9-]+$`
+  target_surface:
+    type: string
+    min_length: 1
+  validation_rule_id:
+    type: string
+    pattern: `^VAL-STSF-[0-9]{3}$`
+  artifact_id:
+    type: string
+    pattern: `^ART-[A-Z0-9-]+$`
+
+## 7.11 SCHEMA_VALIDATION_RULE_RECORD
+schema_id: `SCHEMA_VALIDATION_RULE_RECORD`
+type: object
+required_fields:
+- rule_id
+- severity
+- assertion
+- failure_condition
+- error_code
+field_definitions:
+  rule_id:
+    type: string
+    pattern: `^VAL-STSF-[0-9]{3}$`
+    uniqueness_scope: document
+  severity:
+    type: string
+    enum: [`CRITICAL`,`MAJOR`,`MINOR`,`INFORMATIONAL`]
+  assertion:
+    type: string
+    min_length: 1
+  failure_condition:
+    type: string
+    min_length: 1
+  error_code:
+    type: string
+    pattern: `^ERR_STSF_[A-Z0-9_]+$`
+
+## 7.12 SCHEMA_SECTION_INVENTORY
+schema_id: `SCHEMA_SECTION_INVENTORY`
+type: object
+required_fields:
+- top_level_sections
+- subsection_headers
+field_definitions:
+  top_level_sections:
+    type: array
+    item_schema_ref: `SCHEMA_PARSED_TOP_LEVEL_SECTION_ENTRY`
+  subsection_headers:
+    type: array
+    item_schema_ref: `SCHEMA_PARSED_SUBSECTION_HEADER`
+
+## 7.13 SCHEMA_RECORD_CONTAINER
+schema_id: `SCHEMA_RECORD_CONTAINER`
+type: object
+required_fields:
+- requirements
+- interfaces
+- artifacts
+- traceability
+- validation_rules
+field_definitions:
+  requirements:
+    type: array
+    item_schema_ref: `SCHEMA_REQUIREMENT_RECORD`
+  interfaces:
+    type: array
+    item_schema_ref: `SCHEMA_INTERFACE_RECORD`
+  artifacts:
+    type: array
+    item_schema_ref: `SCHEMA_ARTIFACT_RECORD`
+  traceability:
+    type: array
+    item_schema_ref: `SCHEMA_TRACEABILITY_RECORD`
+  validation_rules:
+    type: array
+    item_schema_ref: `SCHEMA_VALIDATION_RULE_RECORD`
+
+## 7.14 SCHEMA_PARSE_DOCUMENT_INPUT
+schema_id: `SCHEMA_PARSE_DOCUMENT_INPUT`
+type: object
+required_fields:
+- document_bytes_base64
+field_definitions:
+  document_bytes_base64:
+    type: string
+    min_length: 4
+    pattern: `^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$`
+
+In this schema:
+- `document_bytes_base64` SHALL be the canonical RFC 4648 Base64 encoding of one non-empty candidate-document byte sequence
+- decoding and re-encoding the supplied value under RFC 4648 Base64 SHALL reproduce the supplied value exactly
+- the decoded byte sequence MAY contain invalid UTF-8 so that `IFACE_PARSE_DOCUMENT` can report that condition deterministically under `VAL-STSF-024`
+
+## 7.15 SCHEMA_PARSE_DOCUMENT_OUTPUT
+schema_id: `SCHEMA_PARSE_DOCUMENT_OUTPUT`
+type: object
+required_fields:
+- metadata
+- normalized_document_text
+- section_inventory
+- extracted_records
+- structural_acceptance_status
+- defects
+field_definitions:
+  metadata:
+    type: object
+    schema_ref: `SCHEMA_PARSED_METADATA_PARTIAL`
+  normalized_document_text:
+    type: string
+  section_inventory:
+    type: object
+    schema_ref: `SCHEMA_SECTION_INVENTORY`
+  extracted_records:
+    type: object
+    schema_ref: `SCHEMA_EXTRACTED_RECORD_CONTAINER_PARTIAL`
+  structural_acceptance_status:
+    type: string
+    enum: [`STRUCTURALLY_ACCEPTED`,`STRUCTURALLY_REJECTED`]
+  defects:
+    type: array
+    item_schema_ref: `SCHEMA_DEFECT_RECORD`
+
+In this schema:
+- `normalized_document_text` SHALL equal the complete strict-UTF-8 decoded candidate text after the exact Section 8.1 normalization and no other transformations
+- on invalid Base64 or UTF-8 input, `normalized_document_text` SHALL equal the empty string, `structural_acceptance_status` SHALL equal `STRUCTURALLY_REJECTED`, and only the VAL-STSF-024 decoding defect SHALL be emitted
+- the accepted parse output SHALL retain all document-body text and its line positions; metadata, section inventory, and record candidates SHALL refer only to that same text
+- a rejected parse output SHALL NOT be canonicalized, including when the text is nonempty for a structural rejection unrelated to decoding
+- `structural_acceptance_status` SHALL be derived only from structural validation over the parsed document state
+
+## 7.16 SCHEMA_CANONICAL_AST_CONTAINER
+schema_id: `SCHEMA_CANONICAL_AST_CONTAINER`
+type: object
+required_fields:
+- metadata
+- sections
+- records
+field_definitions:
+  metadata:
+    type: object
+    schema_ref: `SCHEMA_METADATA_RECORD`
+  sections:
+    type: array
+    item_schema_ref: `SCHEMA_CANONICAL_SECTION_ENTRY`
+  records:
+    type: object
+    schema_ref: `SCHEMA_RECORD_CONTAINER`
+
+## 7.17 SCHEMA_CANONICALIZE_DOCUMENT_INPUT
+schema_id: `SCHEMA_CANONICALIZE_DOCUMENT_INPUT`
+type: object
+required_fields:
+- parsed_document
+- structural_acceptance_status
+- canonical_evidence_mode
+field_definitions:
+  parsed_document:
+    type: object
+    schema_ref: `SCHEMA_PARSE_DOCUMENT_OUTPUT`
+  structural_acceptance_status:
+    type: string
+    enum: [`STRUCTURALLY_ACCEPTED`]
+  canonical_evidence_mode:
+    type: string
+    enum: [`standard`, `audit`]
+
+In this schema:
+- `parsed_document` SHALL be a parse output whose `structural_acceptance_status` is `STRUCTURALLY_ACCEPTED`
+- `parsed_document.normalized_document_text` SHALL be present and SHALL agree exactly with the metadata, section line inventory, subsection line positions, and extracted record candidate spans
+- missing or inconsistent normalized text and inventory SHALL be rejected under VAL-STSF-006 without emitting a canonical hash
+- canonicalization SHALL use no second or hidden document-body source outside `parsed_document`
+- `structural_acceptance_status` duplicates the required acceptance token at the interface boundary and SHALL equal `STRUCTURALLY_ACCEPTED`
+- `canonical_evidence_mode` SHALL explicitly request ordinary canonical evidence (`standard`) or complete canonical-byte audit evidence (`audit`)
+
+## 7.18 SCHEMA_CANONICALIZE_DOCUMENT_OUTPUT
+schema_id: `SCHEMA_CANONICALIZE_DOCUMENT_OUTPUT`
+type: object
+required_fields:
+- canonical_hash
+field_definitions:
+  canonical_ast_json:
+    type: object
+    schema_ref: `SCHEMA_CANONICAL_AST_CONTAINER`
+  canonical_ast_digest:
+    type: string
+    pattern: `^[a-f0-9]{64}$`
+  canonical_ast_path:
+    type: string
+    pattern: `^(?!/)(?!\./)(?!.*(?:^|/)\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$`
+  canonical_stream_descriptor:
+    type: object
+    schema_ref: `SCHEMA_CANONICAL_STREAM_DESCRIPTOR`
+  canonical_byte_sequence_hex:
+    type: string
+    pattern: `^(?:[a-f0-9]{2})+$`
+  canonical_hash:
+    type: string
+    pattern: `^[a-f0-9]{64}$`
+
+In this schema:
+- at least one of `canonical_ast_json`, `canonical_ast_digest`, `canonical_ast_path`, or `canonical_stream_descriptor` SHALL be present.
+- `canonical_ast_digest`, when emitted, SHALL equal the lowercase SHA-256 digest of the exact canonical UTF-8 byte stream and therefore SHALL equal `canonical_hash`.
+- `canonical_stream_descriptor`, when emitted, SHALL conform to `SCHEMA_CANONICAL_STREAM_DESCRIPTOR` and its `canonical_hash` SHALL equal `canonical_hash`.
+- `canonical_byte_sequence_hex` SHALL be present exactly when the corresponding input `canonical_evidence_mode` is `audit` and SHALL be absent when that mode is `standard`.
+- When present, `canonical_byte_sequence_hex` SHALL contain a positive even number of lowercase hexadecimal characters; each adjacent pair SHALL encode exactly one byte.
+- `canonical_hash` SHALL be computed over the same canonical UTF-8 byte stream regardless of which evidence surface is emitted.
+- temporary internal handles, process identifiers, or non-deterministic stream references SHALL NOT be emitted as canonical evidence.
+
+## 7.18A SCHEMA_CANONICAL_STREAM_DESCRIPTOR
+schema_id: `SCHEMA_CANONICAL_STREAM_DESCRIPTOR`
+type: object
+required_fields:
+- stream_id
+- content_type
+- source_form
+- hash_algorithm
+- canonical_hash
+field_definitions:
+  stream_id:
+    type: string
+    pattern: `^[A-Za-z0-9._:-]+$`
+  content_type:
+    type: string
+    enum: [`application/stsf-canonical-json; charset=utf-8`]
+  source_form:
+    type: string
+    enum: [`in_memory_stream`,`file_stream`,`process_stream`]
+  hash_algorithm:
+    type: string
+    enum: [`SHA-256`]
+  canonical_hash:
+    type: string
+    pattern: `^[a-f0-9]{64}$`
+  canonical_ast_path:
+    type: string
+    pattern: `^(?!/)(?!\./)(?!.*(?:^|/)\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$`
+  byte_length:
+    type: integer
+    minimum: 0
+
+In this schema:
+- `stream_id` SHALL be deterministic within the interface output or request context and SHALL NOT encode host-specific memory addresses, transient process identifiers, or wall-clock values.
+- `canonical_hash` SHALL be the lowercase SHA-256 digest of the exact canonical UTF-8 byte stream represented by the descriptor.
+- if `source_form` is `file_stream`, `canonical_ast_path` SHALL be present.
+- if `byte_length` is present, it SHALL be an integer greater than or equal to zero and SHALL equal the number of bytes in the exact canonical UTF-8 byte stream.
+
+## 7.19 SCHEMA_VALIDATE_DOCUMENT_INPUT
+schema_id: `SCHEMA_VALIDATE_DOCUMENT_INPUT`
+type: object
+required_fields:
+- document_bytes_base64
+- target_stsf_version
+- archival_mode
+field_definitions:
+  document_bytes_base64:
+    type: string
+    min_length: 4
+    pattern: `^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$`
+  target_stsf_version:
+    type: string
+    pattern: `^7\.8\.27$`
+  archival_mode:
+    type: boolean
+  validation_output_mode:
+    type: string
+    enum: [`summary`,`standard`,`audit`]
+
+In this schema:
+- `document_bytes_base64` contains the canonical RFC 4648 Base64 encoding of the exact emitted document bytes
+- the decoded bytes SHALL be non-empty and SHALL be decoded using strict UTF-8 inside `IFACE_VALIDATE_DOCUMENT`; invalid Base64 or invalid UTF-8 is representable at the interface boundary and SHALL be reported under `VAL-STSF-024`
+- `target_stsf_version` is evaluation input and is not emitted document metadata
+- `archival_mode` is evaluation input and is not emitted document metadata
+- `validation_output_mode` is evaluation input and SHALL default to `standard` when absent
+- `summary` mode SHALL emit classifications, defect counts by severity, canonical hash when available, and the complete deterministic distinct-location evidence defined by Sections 7.4A, 7.4C, and 8.13
+- `standard` mode SHALL emit the validation result without mandatory canonical byte-sequence hex
+- `audit` mode MAY emit full canonical byte-sequence hex and expanded parse/canonical evidence
+- for this STSF version, `target_stsf_version` SHALL equal `7.8.30`
+
+## 7.20 SCHEMA_VALIDATE_DOCUMENT_OUTPUT
+schema_id: `SCHEMA_VALIDATE_DOCUMENT_OUTPUT`
+type: object
+required_fields:
+- validation_output_mode
+field_definitions:
+  validation_output_mode:
+    type: string
+    enum: [`summary`,`standard`,`audit`]
+  validation_result:
+    type: object
+    schema_ref: `SCHEMA_VALIDATION_RESULT`
+  validation_summary_result:
+    type: object
+    schema_ref: `SCHEMA_VALIDATION_SUMMARY_RESULT`
+
+In this schema:
+- exactly one of `validation_result` or `validation_summary_result` SHALL be present.
+- if `validation_output_mode` is `summary`, `validation_summary_result` SHALL be present and `validation_result` SHALL NOT be present.
+- if `validation_output_mode` is `standard` or `audit`, `validation_result` SHALL be present and `validation_summary_result` SHALL NOT be present.
+- the emitted result object's own `validation_output_mode` SHALL equal the enclosing output `validation_output_mode`.
+- standard and audit output SHALL contain complete ordered defect records.
+- summary output SHALL contain deterministic defect counts and the complete ordered distinct-location summary derived from the final canonical defect array instead of full defect records.
+
+## 7.21 SCHEMA_VERSION_STATUS_INPUT
+schema_id: `SCHEMA_VERSION_STATUS_INPUT`
+type: object
+required_fields:
+- compatibility
+- target_stsf_version
+- archival_mode
+field_definitions:
+  identifier:
+    type: string
+  version:
+    type: string
+  compatibility:
+    type: string
+  target_stsf_version:
+    type: string
+    pattern: `^7\.8\.27$`
+  archival_mode:
+    type: boolean
+
+In this schema:
+- for this STSF version, `target_stsf_version` SHALL equal `7.8.30`
+
+## 7.22 SCHEMA_VERSION_STATUS_OUTPUT
+schema_id: `SCHEMA_VERSION_STATUS_OUTPUT`
+type: object
+required_fields:
+- exact_version_status
+- archival_status
+field_definitions:
+  exact_version_status:
+    type: string
+    enum: [`EXACT_VERSION`,`LEGACY`,`MISMATCHED_VERSION`]
+  archival_status:
+    type: string
+    enum: [`ACTIVE_EVALUATION`,`ARCHIVAL_ONLY`]
+
+## 7.23 SCHEMA_GENERATED_ARTIFACT_ENTRY
+schema_id: `SCHEMA_GENERATED_ARTIFACT_ENTRY`
+type: object
+required_fields:
+- artifact_id
+- path
+- media_type
+- encoding
+- content_base64
+- sha256
+- byte_length
+field_definitions:
+  artifact_id:
+    type: string
+    pattern: `^ART-[A-Z0-9-]+$`
+  path:
+    type: string
+    pattern: `^(?!/)(?!\./)(?!.*(?:^|/)\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$`
+  media_type:
+    type: string
+    enum: [`application/json`]
+  encoding:
+    type: string
+    enum: [`base64`]
+  content_base64:
+    type: string
+    pattern: `^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$`
+  sha256:
+    type: string
+    pattern: `^[a-f0-9]{64}$`
+  byte_length:
+    type: integer
+    minimum: 0
+
+In this schema:
+- `path` SHALL be one exact declared relative artifact destination path using forward-slash separators with no leading slash and no `.` or `..` path segments
+- `content_base64` SHALL decode under RFC 4648 Base64 to the exact generated artifact bytes
+- `byte_length` SHALL equal the number of decoded bytes
+- `sha256` SHALL equal the lowercase SHA-256 digest of the decoded bytes
+- `media_type` and `encoding` describe the returned payload and SHALL NOT imply that `path` has been written
+
+## 7.23A SCHEMA_CURRENT_STATE_ARTIFACT_REQUEST_RESULT_ENTRY
+schema_id: `SCHEMA_CURRENT_STATE_ARTIFACT_REQUEST_RESULT_ENTRY`
+type: object
+required_fields:
+- requested_artifact_id
+- outcome
+field_definitions:
+  requested_artifact_id:
+    type: string
+    pattern: `^ART-[A-Z0-9-]+$`
+  outcome:
+    type: string
+    enum: [`generated`,`rejected`]
+  generated_artifact:
+    type: object
+    schema_ref: `SCHEMA_GENERATED_ARTIFACT_ENTRY`
+  defect:
+    type: object
+    schema_ref: `SCHEMA_DEFECT_RECORD`
+
+In this schema:
+- if `outcome` is `generated`, `generated_artifact` SHALL be present and `defect` SHALL NOT be present
+- if `outcome` is `generated`, `generated_artifact.artifact_id` SHALL equal exactly `requested_artifact_id`
+- if `outcome` is `rejected`, `defect` SHALL be present and `generated_artifact` SHALL NOT be present
+- if `outcome` is `rejected`, `defect.rule_id` SHALL be one of `VAL-STSF-016`, `VAL-STSF-017`, or `VAL-STSF-023`
+- `VAL-STSF-016` SHALL be used only when `requested_artifact_id` is undeclared, unresolved, or ambiguous within intrinsic canonical content
+- `VAL-STSF-017` SHALL be used only when `requested_artifact_id` resolves to exactly one declared artifact record but the intrinsic prerequisites of that declared artifact are unsatisfied
+- `VAL-STSF-023` SHALL be used only when the supplied canonical source cannot be verified against `canonical_source_hash`; it SHALL be emitted once for each requested artifact before artifact-specific resolution or eligibility is evaluated
+- `requested_artifact_id` SHALL equal exactly the artifact identifier supplied at the corresponding ordinal position of `requested_artifact_ids`
+
+## 7.24 SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_INPUT
+schema_id: `SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_INPUT`
+type: object
+required_fields:
+- requested_artifact_ids
+- canonical_source_hash
+field_definitions:
+  canonical_ast_json:
+    type: object
+    schema_ref: `SCHEMA_CANONICAL_AST_CONTAINER`
+  canonical_ast_path:
+    type: string
+    pattern: `^(?!/)(?!\./)(?!.*(?:^|/)\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$`
+  canonical_stream_descriptor:
+    type: object
+    schema_ref: `SCHEMA_CANONICAL_STREAM_DESCRIPTOR`
+  canonical_source_hash:
+    type: string
+    pattern: `^[a-f0-9]{64}$`
+  requested_artifact_ids:
+    type: array<string>
+    item_pattern: `^ART-[A-Z0-9-]+$`
+    uniqueness_scope: generate_current_state_artifacts_input
+
+In this schema:
+- exactly one of `canonical_ast_json`, `canonical_ast_path`, or `canonical_stream_descriptor` SHALL be supplied.
+- `canonical_source_hash` SHALL be the lowercase SHA-256 digest of the exact canonical UTF-8 byte stream represented by the supplied canonical source.
+- if `canonical_ast_json` is supplied, the artifact generator SHALL canonicalize that object and verify that its computed canonical hash equals `canonical_source_hash` before generating artifacts.
+- if `canonical_ast_path` is supplied, the artifact generator SHALL read canonical UTF-8 bytes from that exact relative path and verify that the computed SHA-256 digest equals `canonical_source_hash` before generating artifacts.
+- if `canonical_stream_descriptor` is supplied, `canonical_stream_descriptor.canonical_hash` SHALL equal `canonical_source_hash`, and the artifact generator SHALL verify the supplied stream bytes against that hash before generating artifacts.
+- failure of canonical source verification SHALL reject every requested artifact with one deterministic defect under `VAL-STSF-023` before artifact-specific resolution or eligibility is evaluated.
+- `requested_artifact_ids` SHALL preserve caller-supplied order.
+- each `requested_artifact_id` SHALL appear at most once within one interface input.
+- artifact generators SHALL process the supplied canonical source incrementally when possible and SHALL NOT require full in-memory AST duplication when `canonical_ast_path` or `canonical_stream_descriptor` is supplied.
+
+## 7.25 SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_OUTPUT
+schema_id: `SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_OUTPUT`
+type: object
+required_fields:
+- request_results
+- generated_artifacts
+- defects
+field_definitions:
+  request_results:
+    type: array
+    item_schema_ref: `SCHEMA_CURRENT_STATE_ARTIFACT_REQUEST_RESULT_ENTRY`
+  generated_artifacts:
+    type: array
+    item_schema_ref: `SCHEMA_GENERATED_ARTIFACT_ENTRY`
+  defects:
+    type: array
+    item_schema_ref: `SCHEMA_DEFECT_RECORD`
+
+In this schema:
+- `request_results` SHALL preserve the full original order of `requested_artifact_ids`
+- each requested artifact identifier SHALL contribute exactly one `request_results` entry carrying that exact `requested_artifact_id`
+- `generated_artifacts` MAY include entries for both `canonical_ast` and `sidecar` artifact types when those artifact records are declared, requested, and intrinsically eligible
+- `generated_artifacts` SHALL equal the ordered generated-artifact projection of `request_results`
+- `defects` SHALL equal the ordered defect projection of `request_results`
+- a rejected request SHALL appear in `request_results` with `outcome == rejected` and its associated `defect` SHALL also appear exactly once in `defects`
+- a successful request SHALL appear in `request_results` with `outcome == generated` and SHALL also appear exactly once in `generated_artifacts`
+- each generated artifact entry SHALL contain a complete verifiable payload conforming to `SCHEMA_GENERATED_ARTIFACT_ENTRY`; path-only success entries are forbidden
+- this output schema describes returned values only and authorizes no filesystem or external-state mutation
+
+## 7.26 SCHEMA_PARSED_METADATA_PARTIAL
+schema_id: `SCHEMA_PARSED_METADATA_PARTIAL`
+type: object
+required_fields:
+- parsed_fields
+- duplicate_keys
+- malformed_keys
+- raw_lines
+field_definitions:
+  parsed_fields:
+    type: object
+  duplicate_keys:
+    type: array<string>
+    uniqueness_scope: parsed_metadata_partial
+  malformed_keys:
+    type: array<string>
+    uniqueness_scope: parsed_metadata_partial
+  raw_lines:
+    type: array<string>
+
+## 7.27 SCHEMA_PARSED_TOP_LEVEL_SECTION_ENTRY
+schema_id: `SCHEMA_PARSED_TOP_LEVEL_SECTION_ENTRY`
+type: object
+required_fields:
+- emitted_heading_literal
+- start_line
+- end_line
+- in_document_body_context
+- canonical_heading_match
+field_definitions:
+  emitted_heading_literal:
+    type: string
+    min_length: 1
+  recognized_section_name:
+    type: string
+    pattern: `^[A-Z][A-Z0-9_]+$`
+  section_ordinal:
+    type: integer
+    minimum: 1
+  start_line:
+    type: integer
+    minimum: 1
+  end_line:
+    type: integer
+    minimum: 1
+  in_document_body_context:
+    type: boolean
+  canonical_heading_match:
+    type: boolean
+
+In this schema:
+- if `canonical_heading_match` is `true`, `recognized_section_name` and `section_ordinal` SHALL both be present
+- if `canonical_heading_match` is `true`, `in_document_body_context` SHALL also be `true`
+- if `in_document_body_context` is `false`, `canonical_heading_match` SHALL be `false`
+- if `canonical_heading_match` is `false`, `section_ordinal` SHALL NOT be interpreted as authoritative canonical section identity
+- `section_ordinal`, `start_line`, and `end_line` SHALL be one-based positive integers
+- `end_line` SHALL be greater than or equal to `start_line`
+
+## 7.28 SCHEMA_PARSED_SUBSECTION_HEADER
+schema_id: `SCHEMA_PARSED_SUBSECTION_HEADER`
+type: object
+required_fields:
+- emitted_header_literal
+- start_line
+- belongs_to_recognized_section
+field_definitions:
+  emitted_header_literal:
+    type: string
+    min_length: 1
+  parent_section_name:
+    type: string
+    pattern: `^[A-Z][A-Z0-9_]+$`
+  subsection_label:
+    type: string
+    min_length: 1
+  subsection_title:
+    type: string
+    min_length: 1
+  start_line:
+    type: integer
+    minimum: 1
+  belongs_to_recognized_section:
+    type: boolean
+
+In this schema:
+- `start_line` SHALL be a one-based positive integer
+- if `belongs_to_recognized_section` is `true`, `parent_section_name`, `subsection_label`, and `subsection_title` SHALL all be present
+- if `subsection_label` is present, `subsection_title` SHALL also be present
+- if `belongs_to_recognized_section` is `false`, no subsection field present in the object SHALL be interpreted as authoritative canonical subsection identity
+
+## 7.29 SCHEMA_EXTRACTED_RECORD_CANDIDATE
+schema_id: `SCHEMA_EXTRACTED_RECORD_CANDIDATE`
+type: object
+required_fields:
+- record_family
+- wrapper_label
+- source_start_line
+- source_end_line
+- raw_field_map
+- schema_conformant
+field_definitions:
+  record_family:
+    type: string
+    enum: [`requirement_record`,`interface_record`,`artifact_record`,`traceability_record`,`validation_rule_record`]
+  wrapper_label:
+    type: string
+    min_length: 1
+  record_identifier:
+    type: string
+    min_length: 1
+  source_start_line:
+    type: integer
+    minimum: 1
+  source_end_line:
+    type: integer
+    minimum: 1
+  raw_field_map:
+    type: object
+  schema_conformant:
+    type: boolean
+
+In this schema:
+- `source_start_line` and `source_end_line` SHALL be one-based positive integers
+- `source_end_line` SHALL be greater than or equal to `source_start_line`
+
+## 7.30 SCHEMA_EXTRACTED_RECORD_CONTAINER_PARTIAL
+schema_id: `SCHEMA_EXTRACTED_RECORD_CONTAINER_PARTIAL`
+type: object
+required_fields:
+- requirements
+- interfaces
+- artifacts
+- traceability
+- validation_rules
+field_definitions:
+  requirements:
+    type: array
+    item_schema_ref: `SCHEMA_EXTRACTED_RECORD_CANDIDATE`
+    item_field_constraint:
+      record_family: `requirement_record`
+  interfaces:
+    type: array
+    item_schema_ref: `SCHEMA_EXTRACTED_RECORD_CANDIDATE`
+    item_field_constraint:
+      record_family: `interface_record`
+  artifacts:
+    type: array
+    item_schema_ref: `SCHEMA_EXTRACTED_RECORD_CANDIDATE`
+    item_field_constraint:
+      record_family: `artifact_record`
+  traceability:
+    type: array
+    item_schema_ref: `SCHEMA_EXTRACTED_RECORD_CANDIDATE`
+    item_field_constraint:
+      record_family: `traceability_record`
+  validation_rules:
+    type: array
+    item_schema_ref: `SCHEMA_EXTRACTED_RECORD_CANDIDATE`
+    item_field_constraint:
+      record_family: `validation_rule_record`
+
+## 7.30A SCHEMA_FILE_INVENTORY_ENTRY
+schema_id: `SCHEMA_FILE_INVENTORY_ENTRY`
+type: object
+required_fields:
+- path
+- file_role
+field_definitions:
+  path:
+    type: string
+    pattern: `^(?!/)(?!\./)(?!.*(?:^|/)\.{1,2}(?:/|$))[A-Za-z0-9._ -]+(?:/[A-Za-z0-9._ -]+)*$`
+  file_role:
+    type: string
+    enum: [`operator_entrypoint`,`human_access_document`,`std_authority`,`prg_source`,`spl_language`,`cmp_component`,`materialized_integral_surface`,`other`]
+  hash_algorithm:
+    type: string
+    enum: [`SHA-256`]
+  hash_value:
+    type: string
+    pattern: `^[a-f0-9]{64}$`
+  content_bytes_base64:
+    type: string
+    pattern: `^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$`
+  parent_authority:
+    type: string
+    min_length: 1
+
+In this schema:
+- paths SHALL be unique across the file inventory; every file SHALL have exactly one role.
+- exact bytes SHALL be supplied as `content_bytes_base64` for each governing document and PRG source entry whose contents are evaluated; a declared `hash_value` SHALL match those decoded bytes.
+- a kernel `parent_authority` claim MAY be present but SHALL NOT be made mandatory or mistaken for independent proof of runtime behavior.
+
+## 7.30B SCHEMA_VALIDATE_SOURCE_SYSTEM_INPUT
+schema_id: `SCHEMA_VALIDATE_SOURCE_SYSTEM_INPUT`
+type: object
+required_fields:
+- system_root_name
+- file_inventory
+- runnable_entrypoint
+- human_access_document
+- std_container
+- prg_container
+- spl_container
+- cmp_container
+- parent_standard_path
+- target_stsf_version
+- archival_mode
+field_definitions:
+  system_root_name:
+    type: string
+    min_length: 1
+  file_inventory:
+    type: array
+    item_schema_ref: `SCHEMA_FILE_INVENTORY_ENTRY`
+  runnable_entrypoint:
+    type: string
+    min_length: 1
+  human_access_document:
+    type: string
+    enum: [`read me.txt`]
+  std_container:
+    type: string
+    enum: [`std`]
+  prg_container:
+    type: string
+    enum: [`prg`]
+  spl_container:
+    type: string
+    enum: [`spl`]
+  cmp_container:
+    type: string
+    enum: [`cmp`]
+  parent_standard_path:
+    type: string
+    min_length: 1
+  target_stsf_version:
+    type: string
+    pattern: `^7\.8\.27$`
+  archival_mode:
+    type: boolean
+  materialized_integral_surface_paths:
+    type: array<string>
+    uniqueness_scope: validate_source_system_input
+
+In this schema:
+- the unique `parent_standard_path` SHALL name a `std_authority` entry under `std/`, and `runnable_entrypoint` and `human_access_document` SHALL each name exactly one role-matching inventory entry.
+- the four container values SHALL be present and each shall have at least one applicable inventory member under that directory; directory existence itself is verified by the filesystem adapter when used.
+- PRG and SPL are governed package-local inventories, not singular per-language file-path scalars. CMP is a required compute component inventory, not a newly defined language authority.
+- exact content is bound to the corresponding inventory entries before any semantic inspection; supplied digests SHALL be verified against decoded bytes.
+- every governing document inspected as text SHALL decode under strict UTF-8. Its document validation SHALL use the unmodified `target_stsf_version` and `archival_mode` values.
+- the unique root STD is the primary authority; supplementary governing STD entries may be independently validated without replacing it.
+- paths are logical package-relative identifiers and do not authorize filesystem access by this logical interface.
+- source-system validation inputs SHALL NOT enter intrinsic canonical document identity.
+
+## 7.30C SCHEMA_SOURCE_SYSTEM_VALIDATION_RESULT
+schema_id: `SCHEMA_SOURCE_SYSTEM_VALIDATION_RESULT`
+type: object
+required_fields:
+- source_system_validity_classification
+- source_system_compliance_classification
+- defects
+- parent_document_validation_result
+- governing_document_validation_results
+field_definitions:
+  source_system_validity_classification:
+    type: string
+    enum: [`VALID`,`INVALID`]
+  source_system_compliance_classification:
+    type: string
+    enum: [`COMPLIANT`,`NON_COMPLIANT`]
+  defects:
+    type: array
+    item_schema_ref: `SCHEMA_DEFECT_RECORD`
+  parent_document_validation_result:
+    type: object
+    schema_ref: `SCHEMA_VALIDATION_RESULT`
+  governing_document_validation_results:
+    type: array<object>
+
+In this schema:
+- each `governing_document_validation_results` entry SHALL bind a unique inventory path and its `SCHEMA_VALIDATION_RESULT`; no governing document may be silently omitted.
+- source-system defects SHALL affect only source-system validity/compliance, not embedded document validity/compliance.
+- source-system compliance SHALL be `COMPLIANT` only if source-system validity is `VALID`, defects are empty, `archival_mode` is false, the primary STD document is compliant, and all independently checked governing documents are compliant.
+- an embedded document that is valid but noncompliant SHALL make the source system noncompliant without manufacturing a duplicate source-system defect.
+- presence of a file, adapter or registry declaration SHALL NOT alone certify functional execution.
+
+## 7.30D SCHEMA_VALIDATE_SOURCE_SYSTEM_OUTPUT
+schema_id: `SCHEMA_VALIDATE_SOURCE_SYSTEM_OUTPUT`
+type: object
+required_fields:
+- source_system_result
+field_definitions:
+  source_system_result:
+    type: object
+    schema_ref: `SCHEMA_SOURCE_SYSTEM_VALIDATION_RESULT`
+
+In this schema:
+- source-system validation output SHALL be emitted only by `IFACE_VALIDATE_SOURCE_SYSTEM`.
+- source-system validation output SHALL NOT be substituted for `SCHEMA_VALIDATE_DOCUMENT_OUTPUT`.
+
+## 7.30E SCHEMA_SOURCE_SYSTEM_BINDING_DESCRIPTOR
+schema_id: `SCHEMA_SOURCE_SYSTEM_BINDING_DESCRIPTOR`
+type: object
+required_fields:
+- schema_id
+- schema_version
+- system_root_name
+- target_stsf_version
+- runnable_entrypoint
+- human_access_document
+- std_container
+- prg_container
+- spl_container
+- cmp_container
+- parent_standard_path
+- materialized_integral_surface_paths
+- allowed_top_level_entries
+field_definitions:
+  schema_id:
+    type: string
+    enum: [`STSF_SOURCE_SYSTEM_BINDING_DESCRIPTOR`]
+  schema_version:
+    type: string
+    enum: [`1.0.0`]
+  system_root_name:
+    type: string
+    min_length: 1
+  target_stsf_version:
+    type: string
+    pattern: `^7\.8\.27$`
+  runnable_entrypoint:
+    type: string
+    min_length: 1
+  human_access_document:
+    type: string
+    enum: [`read me.txt`]
+  std_container:
+    type: string
+    enum: [`std`]
+  prg_container:
+    type: string
+    enum: [`prg`]
+  spl_container:
+    type: string
+    enum: [`spl`]
+  cmp_container:
+    type: string
+    enum: [`cmp`]
+  parent_standard_path:
+    type: string
+    min_length: 1
+  materialized_integral_surface_paths:
+    type: array<string>
+    uniqueness_scope: source_system_binding_descriptor
+  allowed_top_level_entries:
+    type: array<string>
+    uniqueness_scope: source_system_binding_descriptor
+
+In this schema:
+- the descriptor SHALL be materialized as `SOURCE_SYSTEM_BINDING.json` at the package root whenever a filesystem-root adapter is offered;
+- it is non-authoritative routing metadata and SHALL NOT create, replace or widen STD/PRG/SPL/CMP authority;
+- its paths SHALL be normalized package-relative values;
+- `allowed_top_level_entries` SHALL match the permitted immediate root child-name set and include `SOURCE_SYSTEM_BINDING.json`;
+- the descriptor SHALL be integrity-protected by the package manifest before the adapter uses it;
+- the bounded adapter SHALL construct the complete file inventory by reading the declared four authority containers and operator files without assuming one PRG/SPL path;
+- the descriptor SHALL NOT enter intrinsic document identity.
+
+## 7.31 DECLARED_RECORD_INSTANCES
+This subsection contains the normative self-hosting record instances required for codebase-profile conformance.
+
+For this governing standard specifically, `validation_rule_record` instances SHALL contain exactly one record for every canonical validation rule identifier defined in Sections 13.2, 13.2A, and 13.2B. Each record SHALL use the same `severity` and `error_code` as its canonical rule definition. Missing, duplicate, undeclared, or mismatched validation-rule records SHALL violate `VAL-STSF-010`.
+
+For this governing standard specifically, every intrinsic record instance SHALL appear under the corresponding third-level family heading: `Requirement Records`, `Interface Records`, `Artifact Records`, `Traceability Records`, or `Validation Rule Records`. A record under a different family heading SHALL violate `VAL-STSF-010` and SHALL NOT enter intrinsic canonical record output.
+
+### Requirement Records
+
+requirement_record:
+  requirement_id: `REQ-STSF-CODEBASE-001`
+  statement: `A self-hosting STSF document claiming STSF_CODEBASE_PROFILE SHALL instantiate requirement, interface, artifact, traceability, and validation-rule records sufficient to support deterministic materialized integral surface generation.`
+  priority: `CRITICAL`
+  rationale: `Self-hosting codebase-profile conformance requires actual record instances for every intrinsic record family and complete materialized integral surface coverage.`
+  testability: `EXACT`
+  implementation_class: `record_extraction_and_profile_validation`
+  failure_code: `ERR_STSF_RECORD_SET`
+
+requirement_record:
+  requirement_id: `REQ-STSF-INPUT-001`
+  statement: `Document parsing and validation SHALL receive the exact candidate byte sequence through canonical RFC 4648 Base64 and SHALL apply strict UTF-8 decoding before normalization.`
+  priority: `CRITICAL`
+  rationale: `A byte-preserving logical interface is required to represent and deterministically reject invalid UTF-8 rather than hiding decoding outside the governed interface.`
+  testability: `EXACT`
+  implementation_class: `byte_boundary_and_utf8_validation`
+  failure_code: `ERR_STSF_DOCUMENT_BYTE_DECODING`
+
+requirement_record:
+  requirement_id: `REQ-STSF-CORE-LAYER-001`
+  statement: `A codebase-profile STSF document SHALL preserve STD/PRG/SPL role separation, the mandatory CMP source-system container, minimal operator roots, integral surfaces, and complete PRG function-to-STD-reason traceability.`
+  priority: `CRITICAL`
+  rationale: `The language-neutral STD governs reasons, PRG registers and traces all program functions, the kernel executes, SPL remains independent language authority, and CMP is the mandatory compute path; integral surfaces remain subordinate.`
+  testability: `DETERMINISTIC`
+  implementation_class: `core_layer_and_source_binding_validation`
+  failure_code: `ERR_STSF_LAYER_AUTHORITY`
+
+### Interface Records
+
+Interface identifiers in the range `IFACE-STSF-001` through `IFACE-STSF-099` identify logical interfaces defined by this specification.
+
+Interface identifiers in the range `IFACE-STSF-900` through `IFACE-STSF-999` identify self-hosting representation records emitted inside this governing standard.
+
+A self-hosting representation record SHALL represent a logical interface, but SHALL NOT replace, renumber, or override the logical interface identifier.
+
+For example, `IFACE-STSF-006` is the logical source-system validation interface, while `IFACE-STSF-906` is the self-hosting representation record for that interface.
+
+interface_record:
+  interface_id: `IFACE-STSF-901`
+  purpose: `Represent the self-hosting parse-and-extract surface for deterministic record extraction from this governing standard.`
+  input_schema_ref: `SCHEMA_PARSE_DOCUMENT_INPUT`
+  output_schema_ref: `SCHEMA_PARSE_DOCUMENT_OUTPUT`
+  error_schema_ref: `SCHEMA_DEFECT_RECORD`
+  determinism_class: `deterministic`
+  idempotency: `idempotent`
+  side_effect_class: `none`
+
+interface_record:
+  interface_id: `IFACE-STSF-902`
+  purpose: `Represent the self-hosting intrinsic canonicalization surface for this governing standard.`
+  input_schema_ref: `SCHEMA_CANONICALIZE_DOCUMENT_INPUT`
+  output_schema_ref: `SCHEMA_CANONICALIZE_DOCUMENT_OUTPUT`
+  error_schema_ref: `SCHEMA_DEFECT_RECORD`
+  determinism_class: `deterministic`
+  idempotency: `idempotent`
+  side_effect_class: `none`
+
+interface_record:
+  interface_id: `IFACE-STSF-903`
+  purpose: `Represent the self-hosting current validation surface for this governing standard.`
+  input_schema_ref: `SCHEMA_VALIDATE_DOCUMENT_INPUT`
+  output_schema_ref: `SCHEMA_VALIDATE_DOCUMENT_OUTPUT`
+  error_schema_ref: `SCHEMA_DEFECT_RECORD`
+  determinism_class: `deterministic`
+  idempotency: `idempotent`
+  side_effect_class: `none`
+
+interface_record:
+  interface_id: `IFACE-STSF-904`
+  purpose: `Represent the self-hosting version-status classification surface for this governing standard.`
+  input_schema_ref: `SCHEMA_VERSION_STATUS_INPUT`
+  output_schema_ref: `SCHEMA_VERSION_STATUS_OUTPUT`
+  error_schema_ref: `SCHEMA_DEFECT_RECORD`
+  determinism_class: `deterministic`
+  idempotency: `idempotent`
+  side_effect_class: `none`
+
+interface_record:
+  interface_id: `IFACE-STSF-905`
+  purpose: `Represent the self-hosting materialized integral surface-generation surface for this governing standard.`
+  input_schema_ref: `SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_INPUT`
+  output_schema_ref: `SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_OUTPUT`
+  error_schema_ref: `SCHEMA_DEFECT_RECORD`
+  determinism_class: `deterministic`
+  idempotency: `idempotent`
+  side_effect_class: `none`
+
+
+interface_record:
+  interface_id: `IFACE-STSF-906`
+  purpose: `Represent the self-hosting source-system package validation surface for the primary STD, actual operator kernel, PRG function inventory, and four required containers.`
+  input_schema_ref: `SCHEMA_VALIDATE_SOURCE_SYSTEM_INPUT`
+  output_schema_ref: `SCHEMA_VALIDATE_SOURCE_SYSTEM_OUTPUT`
+  error_schema_ref: `SCHEMA_DEFECT_RECORD`
+  determinism_class: `deterministic`
+  idempotency: `idempotent`
+  side_effect_class: `none`
+
+### Artifact Records
+
+artifact_record:
+  artifact_id: `ART-STSF-CURRENT-STATE-001`
+  artifact_type: `canonical_ast`
+  required: true
+  path_pattern: `artifacts/spec.ast.json`
+  generation_source: `canonical_ast_json`
+  validation_rule_ids: [`VAL-STSF-010`,`VAL-STSF-011`]
+
+artifact_record:
+  artifact_id: `ART-STSF-CURRENT-STATE-002`
+  artifact_type: `sidecar`
+  required: true
+  path_pattern: `artifacts/requirements.index.json`
+  generation_source: `requirement_records`
+  validation_rule_ids: [`VAL-STSF-010`,`VAL-STSF-011`]
+
+artifact_record:
+  artifact_id: `ART-STSF-CURRENT-STATE-003`
+  artifact_type: `sidecar`
+  required: true
+  path_pattern: `artifacts/interfaces.index.json`
+  generation_source: `interface_records`
+  validation_rule_ids: [`VAL-STSF-010`,`VAL-STSF-011`]
+
+artifact_record:
+  artifact_id: `ART-STSF-CURRENT-STATE-004`
+  artifact_type: `sidecar`
+  required: true
+  path_pattern: `artifacts/artifact-manifest.json`
+  generation_source: `artifact_records`
+  validation_rule_ids: [`VAL-STSF-010`,`VAL-STSF-011`]
+
+artifact_record:
+  artifact_id: `ART-STSF-CURRENT-STATE-005`
+  artifact_type: `sidecar`
+  required: true
+  path_pattern: `artifacts/validation-rules.index.json`
+  generation_source: `validation_rule_records`
+  validation_rule_ids: [`VAL-STSF-010`,`VAL-STSF-011`]
+
+artifact_record:
+  artifact_id: `ART-STSF-CURRENT-STATE-006`
+  artifact_type: `sidecar`
+  required: true
+  path_pattern: `artifacts/traceability.json`
+  generation_source: `traceability_records`
+  validation_rule_ids: [`VAL-STSF-010`,`VAL-STSF-012`]
+
+### Traceability Records
+
+traceability_record:
+  traceability_id: `TRACE-STSF-001`
+  source_requirement_id: `REQ-STSF-CODEBASE-001`
+  target_surface: `VAL-STSF-010`
+  validation_rule_id: `VAL-STSF-010`
+  artifact_id: `ART-STSF-CURRENT-STATE-002`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-002`
+  source_requirement_id: `REQ-STSF-CODEBASE-001`
+  target_surface: `VAL-STSF-011`
+  validation_rule_id: `VAL-STSF-011`
+  artifact_id: `ART-STSF-CURRENT-STATE-004`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-003`
+  source_requirement_id: `REQ-STSF-CODEBASE-001`
+  target_surface: `VAL-STSF-012`
+  validation_rule_id: `VAL-STSF-012`
+  artifact_id: `ART-STSF-CURRENT-STATE-006`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-004`
+  source_requirement_id: `REQ-STSF-CODEBASE-001`
+  target_surface: `VAL-STSF-016`
+  validation_rule_id: `VAL-STSF-016`
+  artifact_id: `ART-STSF-CURRENT-STATE-004`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-005`
+  source_requirement_id: `REQ-STSF-CODEBASE-001`
+  target_surface: `VAL-STSF-017`
+  validation_rule_id: `VAL-STSF-017`
+  artifact_id: `ART-STSF-CURRENT-STATE-004`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-011`
+  source_requirement_id: `REQ-STSF-CODEBASE-001`
+  target_surface: `VAL-STSF-023`
+  validation_rule_id: `VAL-STSF-023`
+  artifact_id: `ART-STSF-CURRENT-STATE-004`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-012`
+  source_requirement_id: `REQ-STSF-INPUT-001`
+  target_surface: `VAL-STSF-024`
+  validation_rule_id: `VAL-STSF-024`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-006`
+  source_requirement_id: `REQ-STSF-CORE-LAYER-001`
+  target_surface: `VAL-STSF-018`
+  validation_rule_id: `VAL-STSF-018`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-007`
+  source_requirement_id: `REQ-STSF-CORE-LAYER-001`
+  target_surface: `VAL-STSF-019`
+  validation_rule_id: `VAL-STSF-019`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-008`
+  source_requirement_id: `REQ-STSF-CORE-LAYER-001`
+  target_surface: `VAL-STSF-020`
+  validation_rule_id: `VAL-STSF-020`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-009`
+  source_requirement_id: `REQ-STSF-CORE-LAYER-001`
+  target_surface: `VAL-STSF-021`
+  validation_rule_id: `VAL-STSF-021`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-010`
+  source_requirement_id: `REQ-STSF-CORE-LAYER-001`
+  target_surface: `VAL-STSF-022`
+  validation_rule_id: `VAL-STSF-022`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-013`
+  source_requirement_id: `REQ-STSF-CORE-LAYER-001`
+  target_surface: `VAL-STSF-025`
+  validation_rule_id: `VAL-STSF-025`
+
+traceability_record:
+  traceability_id: `TRACE-STSF-014`
+  source_requirement_id: `REQ-STSF-CORE-LAYER-001`
+  target_surface: `VAL-STSF-026`
+  validation_rule_id: `VAL-STSF-026`
+
+### Validation Rule Records
+
+validation_rule_record:
+  rule_id: `VAL-STSF-001`
+  severity: `CRITICAL`
+  assertion: `The exact canonical top-level section set SHALL appear once each and in exact order.`
+  failure_condition: `Any top-level section is missing, duplicated, renamed, or reordered.`
+  error_code: `ERR_STSF_SECTION_SET`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-002`
+  severity: `CRITICAL`
+  assertion: `Every top-level section SHALL be an actual emitted top-level heading, not an embedded literal or code-block artifact.`
+  failure_condition: `A required section exists only as embedded text or quoted grammar content.`
+  error_code: `ERR_STSF_SECTION_EMISSION`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-003`
+  severity: `CRITICAL`
+  assertion: `Required metadata keys SHALL be present exactly once and be syntactically valid.`
+  failure_condition: `Any required metadata key is missing, duplicated, or malformed.`
+  error_code: `ERR_STSF_METADATA_REQUIRED`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-004`
+  severity: `CRITICAL`
+  assertion: `A document claiming current-version STSF conformance SHALL declare exact current-version STSF compatibility against explicit target_stsf_version input.`
+  failure_condition: `The target STSF version or emitted compatibility declaration does not satisfy exact current-version conformance requirements.`
+  error_code: `ERR_STSF_EXACT_VERSION_COMPATIBILITY`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-005`
+  severity: `CRITICAL`
+  assertion: `No backward compatibility claim or inherited validity claim may be used.`
+  failure_condition: `The document uses prior-version acceptance, partial migration, aliasing, or relabeling as a conformance basis.`
+  error_code: `ERR_STSF_VERSION_CLAIM`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-006`
+  severity: `CRITICAL`
+  assertion: `Intrinsic canonicalization SHALL be fully defined and deterministic, using only the complete accepted parse output.`
+  failure_condition: `Missing or inconsistent normalized document text or inventory, intrinsic canonical AST construction, serialization, canonical byte-sequence derivation, or hashing input surface is undefined or malformed.`
+  error_code: `ERR_STSF_CANONICALIZATION`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-007`
+  severity: `CRITICAL`
+  assertion: `Canonical hashing SHALL use SHA-256 over intrinsic canonical UTF-8 bytes only.`
+  failure_condition: `An alternate hash algorithm, alternate input surface, evaluation-derived surface, or malformed output encoding is used.`
+  error_code: `ERR_STSF_HASHING`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-008`
+  severity: `CRITICAL`
+  assertion: `Defect locations SHALL be deterministically resolvable.`
+  failure_condition: `A defect cannot be assigned a deterministic canonical location path.`
+  error_code: `ERR_STSF_DEFECT_LOCATION`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-009`
+  severity: `CRITICAL`
+  assertion: `A self-hosting STSF standard SHALL not violate its own mandatory structural, metadata, canonicalization, or versioning rules.`
+  failure_condition: `The governing standard document fails any mandatory self-applicable rule.`
+  error_code: `ERR_STSF_SELF_HOSTING`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-010`
+  severity: `MAJOR`
+  assertion: `A codebase-profile document SHALL declare and instantiate required machine-operable intrinsic record families, and this governing standard SHALL place every intrinsic record under its corresponding third-level family heading and instantiate the complete canonical validation-rule record projection.`
+  failure_condition: `A required record family is absent, an intrinsic record in this governing standard appears under the wrong third-level family heading, or this governing standard has a missing, duplicate, undeclared, severity-mismatched, or error-code-mismatched validation-rule record.`
+  error_code: `ERR_STSF_RECORD_SET`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-011`
+  severity: `MAJOR`
+  assertion: `A codebase-profile document SHALL expose a deterministic artifact manifest sufficient for materialized integral surface generation surfaces.`
+  failure_condition: `Artifact declarations are absent, incomplete, or not sufficient to support required materialized integral surface surfaces for the claimed codebase profile.`
+  error_code: `ERR_STSF_ARTIFACT_MANIFEST`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-012`
+  severity: `MAJOR`
+  assertion: `Traceability SHALL link requirements to validation or implementation surfaces deterministically.`
+  failure_condition: `Traceability records are absent, unresolved, or non-deterministic for required codebase-profile surfaces.`
+  error_code: `ERR_STSF_TRACEABILITY`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-013`
+  severity: `MAJOR`
+  assertion: `Archival processing SHALL be explicitly classified as non-compliant for current-version purposes.`
+  failure_condition: `Archival mode output is labeled COMPLIANT.`
+  error_code: `ERR_STSF_ARCHIVAL_LABEL`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-014`
+  severity: `CRITICAL`
+  assertion: `The governing standard SHALL additionally use exact self-hosting identity and governing-version metadata.`
+  failure_condition: `The governing standard uses an identifier, version, or compatibility value other than its exact required self-hosting identity.`
+  error_code: `ERR_STSF_IDENTITY_VERSION`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-015`
+  severity: `CRITICAL`
+  assertion: `Heading and wrapper recognition SHALL ignore heading-like or wrapper-like literals outside document-body scanning context.`
+  failure_condition: `A heading-like or wrapper-like literal inside code, example, inline code, string literal, or grammar context is interpreted as a top-level heading or intrinsic record wrapper.`
+  error_code: `ERR_STSF_CONTEXT_RECOGNITION`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-016`
+  severity: `MAJOR`
+  assertion: `Every requested materialized integral surface identifier SHALL resolve to exactly one declared artifact record.`
+  failure_condition: `A requested materialized integral surface identifier is undeclared, unresolved, or resolves ambiguously within intrinsic canonical content.`
+  error_code: `ERR_STSF_ARTIFACT_REQUEST_UNDECLARED`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-017`
+  severity: `MAJOR`
+  assertion: `Every requested materialized integral surface SHALL satisfy the intrinsic prerequisites of its declared generation_source before generation.`
+  failure_condition: `A requested materialized integral surface resolves to a declared artifact record but its intrinsic generation_source prerequisites are unsatisfied.`
+  error_code: `ERR_STSF_ARTIFACT_REQUEST_INELIGIBLE`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-023`
+  severity: `CRITICAL`
+  assertion: `The supplied canonical source SHALL verify against canonical_source_hash before any materialized integral surface request is resolved or evaluated for eligibility.`
+  failure_condition: `The supplied canonical source is absent, unreadable, malformed for the selected source form, or its computed lowercase SHA-256 digest does not equal canonical_source_hash.`
+  error_code: `ERR_STSF_CANONICAL_SOURCE_VERIFICATION`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-024`
+  severity: `CRITICAL`
+  assertion: `Document parse and validation interfaces SHALL receive canonical Base64 for the exact candidate bytes and SHALL decode those bytes using strict UTF-8 before normalization.`
+  failure_condition: `The document byte input is not canonical RFC 4648 Base64, decodes to an empty byte sequence, or does not decode under strict UTF-8.`
+  error_code: `ERR_STSF_DOCUMENT_BYTE_DECODING`
+
+
+validation_rule_record:
+  rule_id: `VAL-STSF-018`
+  severity: `MAJOR`
+  assertion: `An STSF source system SHALL expose a valid minimal operator root when evaluated as a system package.`
+  failure_condition: `The system root lacks its unique kernel entrypoint, read me.txt, or any of the four required std/prg/spl/cmp containers.`
+  error_code: `ERR_STSF_OPERATOR_ROOT`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-019`
+  severity: `MAJOR`
+  assertion: `Schemas, artifacts, validators, vectors, traceability, manifests, and reports SHALL be integral surfaces defined by parent authority unless explicitly materialized.`
+  failure_condition: `An integral surface is treated as independent authority or lacks parent authority definition.`
+  error_code: `ERR_STSF_INTEGRAL_SURFACE_AUTHORITY`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-020`
+  severity: `CRITICAL`
+  assertion: `STD, PRG, and SPL layer authority SHALL remain separated according to the core layer model.`
+  failure_condition: `PRG or SPL redefines STD conformance authority, PRG creates block-content authority without parent-standard definition, or PRG redefines SPL language semantics outside SPL authority.`
+  error_code: `ERR_STSF_LAYER_AUTHORITY`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-021`
+  severity: `MAJOR`
+  assertion: `The unique kernel/primary-STD association SHALL be consistent across the bounded inventory and descriptor; PRG material SHALL independently identify the same STD and kernel.`
+  failure_condition: `The inventory/descriptor declarations of the unique kernel and primary STD are absent or contradictory, or PRG inventory declarations contradict the selected STD or kernel; a declaration does not prove runtime behavior.`
+  error_code: `ERR_STSF_PRG_SOURCE_BINDING`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-022`
+  severity: `MAJOR`
+  assertion: `PRG material SHALL register every program function and trace each registered function individually to its corresponding primary-STD reason or requirement under PRG core rules.`
+  failure_condition: `A registered PRG function lacks an individual STD reason/requirement binding or PRG claims independent STD authority.`
+  error_code: `ERR_STSF_PRG_BLOCK_BINDING`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-025`
+  severity: `CRITICAL`
+  assertion: `Every supplied governing SPL language document SHALL be independently valid under the declared source-system evaluation version and archival context.`
+  failure_condition: `Any supplied governing SPL language document is structurally rejected or intrinsically invalid when evaluated through IFACE_VALIDATE_DOCUMENT.`
+  error_code: `ERR_STSF_SPL_LANGUAGE_INVALID`
+
+validation_rule_record:
+  rule_id: `VAL-STSF-026`
+  severity: `MAJOR`
+  assertion: `Governing SPL language material SHALL identify the applicable primary STD and governed PRG inventory without requiring a singular PRG file.`
+  failure_condition: `Governing SPL language material contradicts the declared primary STD or PRG inventory association.`
+  error_code: `ERR_STSF_SPL_SOURCE_BINDING`
+
+# 8. ALGORITHMIC_FORMALISM
+## 8.1 INPUT_NORMALIZATION
+Processing SHALL begin at the logical interface boundary with `document_bytes_base64`.
+
+The supplied value SHALL first be validated as canonical RFC 4648 Base64. Decoding followed by re-encoding SHALL reproduce the supplied value exactly, and the decoded byte sequence SHALL be non-empty.
+
+The decoded byte sequence SHALL then be decoded using strict UTF-8. Replacement characters, permissive decoding, locale-dependent decoding, and pre-decoded string substitution are forbidden.
+
+If Base64 validation or decoding fails, or if strict UTF-8 decoding fails, emit one CRITICAL defect under `VAL-STSF-024`, set `structural_acceptance_status` to `STRUCTURALLY_REJECTED`, set `hash_computation_status` to `NOT_ATTEMPTED` when validation output is required, and stop further parsing, canonicalization, hashing, and conformance evaluation.
+
+Only after strict UTF-8 decoding succeeds SHALL line endings be normalized.
+
+Normalization SHALL convert CRLF and CR to LF.
+
+If the normalized text does not end with LF, one trailing LF SHALL be added for processing purposes.
+
+No other character transformation SHALL be applied during line-ending normalization.
+
+## 8.2 SCANNING_CONTEXT_RULES
+Candidate top-level headings and intrinsic record wrappers SHALL be recognized only in document-body scanning context.
+
+Candidate heading or wrapper literals SHALL NOT be recognized when they appear inside:
+
+- fenced code blocks
+- quoted example blocks
+- inline code spans
+- record field string literals
+- grammar literals
+
+The scanner SHALL evaluate input left-to-right and line-by-line after line-ending normalization.
+
+The scanner SHALL enter and exit each supported context deterministically as follows:
+
+- fenced code block:
+  - enter on a line whose first three non-indented characters are exactly three backticks
+  - exit on the next line matching the same fence literal
+  - no heading or wrapper recognition SHALL occur while inside the fence
+
+- quoted example block:
+  - enter on a line beginning with `> `
+  - remain in quoted example block while consecutive lines begin with `> `
+  - exit on the first following line that does not begin with `> `
+
+- inline code span:
+  - inline code spans SHALL affect only same-line heading-like and wrapper-like token recognition
+  - text enclosed between matching backtick runs of equal length SHALL be treated as inline code content
+
+- record field string literal:
+  - within a recognized record field line, content enclosed in matching single or double quotes SHALL be treated as literal content and SHALL NOT open structural recognition contexts
+
+- grammar literal:
+  - any line presented as an indented grammar production or enclosed in backticks SHALL be treated as non-structural literal content for heading and wrapper recognition purposes
+
+If any context boundary is malformed or unterminated, the scanner SHALL preserve determinism by treating the remainder of the affected syntactic region as literal content and SHALL emit a CRITICAL defect when that malformed region can alter structural interpretation.
+
+## 8.3 TOP_LEVEL_HEADING_RECOGNITION
+A top-level heading SHALL be recognized only if the line appears in document-body scanning context and matches exactly one of the canonical literals defined in Section 5.1.
+
+Any visually similar or approximately matching line SHALL NOT be treated as a top-level heading.
+
+## 8.4 SUBSECTION_RECOGNITION
+A subsection header SHALL be recognized only in document-body scanning context and only when the complete line matches this production:
+
+`SUBSECTION_HEADER ::= "## " SUBSECTION_LABEL " " SUBSECTION_TITLE LF`
+
+`SUBSECTION_LABEL ::= DIGIT+ ("." DIGIT+)* UPPERCASE_ASCII_LETTER?`
+
+`SUBSECTION_TITLE ::= TITLE_TOKEN (" " TITLE_TOKEN)*`
+
+`TITLE_TOKEN ::= UPPERCASE_ASCII_LETTER (UPPERCASE_ASCII_LETTER | DIGIT | "_" | "-")*`
+
+The two number-sign characters SHALL begin in column one.
+
+Exactly one ASCII space SHALL follow `##`, and exactly one ASCII space SHALL separate `SUBSECTION_LABEL` from `SUBSECTION_TITLE`.
+
+Leading whitespace, trailing whitespace, empty labels, empty titles, lowercase title characters, repeated title separators, and additional header fields are forbidden. A multi-token title SHALL use exactly one ASCII space between adjacent `TITLE_TOKEN` values.
+
+A conforming subsection header SHALL belong to the nearest preceding recognized top-level section.
+
+A line beginning with exactly two number-sign characters and not a third number-sign character that does not match the complete production SHALL remain ordinary source text for normalization and SHALL emit a CRITICAL structural defect under `VAL-STSF-002`; it SHALL NOT create a canonical subsection entry. A line beginning with `###` belongs to a lower Markdown heading level and is not a subsection-header candidate.
+
+Subsection headers SHALL NOT be treated as top-level sections.
+
+## 8.5 METADATA_EXTRACTION
+The metadata block SHALL consist of contiguous non-blank metadata lines immediately following `# 1. DOCUMENT_METADATA`.
+
+The metadata block terminates at the first blank line or the next top-level heading, whichever occurs first.
+
+Each metadata line SHALL match this production exactly:
+
+`METADATA_LINE ::= METADATA_KEY ": " METADATA_VALUE LF`
+
+`METADATA_KEY ::= (UPPERCASE_ASCII_LETTER | DIGIT | "_")+`
+
+`METADATA_VALUE ::= DOUBLE_QUOTED_STRING | DOUBLE_QUOTED_STRING_ARRAY | BARE_METADATA_STRING`
+
+Exactly one ASCII space SHALL follow the colon. Leading or trailing horizontal whitespace in `METADATA_VALUE` is forbidden.
+
+`DOUBLE_QUOTED_STRING` SHALL begin and end with exactly one quotation mark. Its interior MAY be empty and SHALL contain only Unicode scalar values other than quotation mark, CR, LF, and C0 control characters. Reverse solidus is an ordinary literal character. No escape syntax exists, no unescaping occurs, and the outer quotation marks are removed.
+
+`DOUBLE_QUOTED_STRING_ARRAY` SHALL be `[` followed by zero or more `DOUBLE_QUOTED_STRING` values separated by single commas and followed by `]`. Whitespace outside array-item strings is forbidden. Array nesting and non-string array items are forbidden.
+
+`BARE_METADATA_STRING` SHALL be one or more Unicode scalar values other than CR, LF, C0 control characters, quotation mark as the first character, or `[` as the first character. Its first and last characters SHALL NOT be ASCII space or horizontal tab. The complete value after `: ` is preserved exactly as the string value; no unquoting, escape processing, trimming, or Unicode normalization occurs.
+
+The governing metadata schema determines whether the parsed value SHALL be a string or `array<string>`. A lexically valid value of the wrong schema type is malformed metadata.
+
+Multiline metadata values are forbidden.
+
+Duplicate required metadata keys SHALL emit a CRITICAL defect.
+
+Missing required metadata keys SHALL emit a CRITICAL defect.
+
+Malformed required metadata syntax or value syntax SHALL emit a CRITICAL defect under `VAL-STSF-003`.
+
+## 8.6 INTRINSIC_RECORD_INSTANCE_GRAMMAR
+The textual emission grammar for intrinsic machine-operable record instances is normative and closed.
+
+A record instance SHALL be emitted using one wrapper label followed by one candidate body.
+
+The permitted wrapper labels are:
+
+- `requirement_record:`
+- `interface_record:`
+- `artifact_record:`
+- `traceability_record:`
+- `validation_rule_record:`
+
+No lifecycle-history wrapper label is part of the intrinsic record grammar under this specification.
+
+A wrapper label SHALL begin in column one and SHALL occupy the complete line.
+
+For each recognized wrapper, the candidate body SHALL be the maximal contiguous sequence of following non-blank lines whose first character is ASCII space or horizontal tab. The candidate body terminates immediately before the first blank line, next column-one wrapper, heading, or other non-indented line.
+
+Every candidate-body line SHALL match this production exactly:
+
+`RECORD_FIELD_LINE ::= "  " RECORD_FIELD_NAME ": " RECORD_FIELD_VALUE LF`
+
+`RECORD_FIELD_NAME ::= LOWERCASE_ASCII_LETTER (LOWERCASE_ASCII_LETTER | DIGIT | "_")*`
+
+`RECORD_FIELD_VALUE ::= BACKTICK_STRING | DOUBLE_QUOTED_STRING | BARE_RECORD_STRING | RECORD_BOOLEAN | RECORD_STRING_ARRAY`
+
+`BACKTICK_STRING` SHALL begin and end with exactly one backtick, SHALL contain at least one Unicode scalar value, and SHALL contain no backtick, CR, LF, or C0 control character between its delimiters. No backtick escape form exists.
+
+`DOUBLE_QUOTED_STRING` has the exact meaning defined in Section 8.5.
+
+`BARE_RECORD_STRING` SHALL match `[A-Za-z0-9_./:=+\-]+`. It receives no escape processing or normalization.
+
+`RECORD_BOOLEAN` SHALL be exactly `true` or `false`.
+
+`RECORD_STRING_ARRAY` SHALL be `[` followed by zero or more string items separated by single commas and followed by `]`. Each item SHALL be either one `BACKTICK_STRING` or one `DOUBLE_QUOTED_STRING`. Whitespace outside item delimiters, mixed non-string values, nesting, and trailing commas are forbidden.
+
+The governing field schema selects the permitted semantic type. String fields MAY use `BACKTICK_STRING`, `DOUBLE_QUOTED_STRING`, or `BARE_RECORD_STRING`; boolean fields SHALL use `RECORD_BOOLEAN`; and `array<string>` fields SHALL use `RECORD_STRING_ARRAY`. No integer, null, object, floating-point, or undeclared value form is authorized for the intrinsic record schemas defined by this version.
+
+Duplicate field names, undeclared field names, missing required fields, malformed candidate-body lines, and lexically or semantically invalid values make that candidate nonconformant.
+
+A repeated wrapper label denotes a new record instance of that wrapper family.
+
+## 8.7 INTRINSIC_RECORD_EXTRACTION
+Machine-operable intrinsic records SHALL be extracted deterministically from document content matching Sections 8.2 and 8.6 and the schemas of Section 7.
+
+The parser SHALL scan normalized lines once from left to right.
+
+Each recognized wrapper produces exactly one candidate whose source span is the wrapper line plus the candidate body defined in Section 8.6. No wrapper may produce zero candidates or multiple alternate candidates.
+
+Each candidate field line has exactly one lexical interpretation because the first character of `RECORD_FIELD_VALUE` dispatches its form as follows:
+
+1. backtick selects `BACKTICK_STRING`
+2. quotation mark selects `DOUBLE_QUOTED_STRING`
+3. left square bracket selects `RECORD_STRING_ARRAY`
+4. exact token `true` or `false` selects `RECORD_BOOLEAN`
+5. every other permitted token is evaluated only as `BARE_RECORD_STRING`
+
+A selected lexical form SHALL consume the complete field value. Partial parses and fallback reinterpretation are forbidden.
+
+Record extraction SHALL be schema-driven and position-preserving.
+
+The candidate-parse space for one normalized document is therefore the single ordered candidate sequence produced by the scan. Heuristic violation counting, candidate maximization, source-span optimization, identifier-based tie-breaking, and implementation-defined ambiguity resolution are forbidden.
+
+If scanner state would permit more than one candidate sequence, the parser SHALL emit a CRITICAL defect under `VAL-STSF-015` and SHALL NOT construct an intrinsic canonical AST.
+
+## 8.8 SECTION_NORMALIZATION
+For each top-level section, the canonical section entry SHALL preserve:
+
+- section_name
+- section_ordinal
+- normalized_body
+- canonical subsection entries
+
+The normalized_body SHALL be the emitted body text of the section excluding recognized subsection bodies and excluding intrinsic record wrappers and their field blocks.
+
+Section and subsection body source spans SHALL be derived from the single `parsed_document.normalized_document_text` string using the one-based line positions in `section_inventory` and the extracted record source spans. Line positions SHALL refer to lines of that same normalized text, not to an unreported source.
+
+The section inventory and extracted record spans SHALL be checked against the retained text before canonical AST construction. Missing, out-of-range, or inconsistent spans SHALL be rejected under VAL-STSF-006; canonical hashing SHALL NOT proceed.
+
+Section normalization SHALL preserve emitted line order while normalizing line endings and trimming only trailing horizontal whitespace.
+
+Subsection normalized_body SHALL be the emitted body text beneath that subsection until the next subsection or next top-level section.
+
+## 8.9 CANONICAL_AST_CONSTRUCTION
+The Canonical AST JSON SHALL contain, at minimum, the following top-level keys in this exact order:
+
+1. `metadata`
+2. `sections`
+3. `records`
+
+The `sections` array SHALL preserve canonical top-level order and SHALL contain normalized intrinsic section content derived exclusively from the retained normalized document text and its verified inventory under Section 8.8.
+
+`normalized_document_text` is transient parse-to-canonicalization input and SHALL NOT be added as an extra canonical AST field. Canonical identity SHALL continue to contain only metadata, sections, and records.
+
+The `records` object SHALL group intrinsic record families in lexicographic key order.
+
+No evaluation-derived field, including archival_status, exact_version_status, target_stsf_version, or archival_mode, SHALL appear in intrinsic canonical identity.
+
+## 8.10 CANONICAL_JSON_SERIALIZATION
+Canonical JSON serialization SHALL satisfy all of the following:
+
+- JSON object keys SHALL be emitted in lexicographic order by Unicode scalar-value sequence except where a specific order is mandated by this specification
+- the Canonical AST top-level object keys SHALL be emitted in the exact order `metadata`, `sections`, `records`
+- the defect-identity object defined by Section 7.3 SHALL use the exact key order mandated there
+- no insignificant whitespace SHALL be emitted
+- object keys SHALL be strings and SHALL contain only Unicode scalar values
+- string values SHALL preserve their Unicode scalar-value sequence exactly; Unicode normalization SHALL NOT be applied
+- quotation mark U+0022 SHALL be escaped as `\"`
+- reverse solidus U+005C SHALL be escaped as `\\`
+- U+0008, U+0009, U+000A, U+000C, and U+000D SHALL be escaped as `\b`, `\t`, `\n`, `\f`, and `\r` respectively
+- every other code point from U+0000 through U+001F SHALL be escaped as `\u00xx` using exactly four lowercase hexadecimal digits
+- solidus U+002F SHALL NOT be escaped
+- every other Unicode scalar value SHALL be emitted directly and encoded as UTF-8; `\uXXXX` and surrogate-pair escapes SHALL NOT be used for those values
+- isolated UTF-16 surrogate code points U+D800 through U+DFFF SHALL be rejected as malformed canonical input
+- booleans SHALL be emitted as lowercase `true` and `false`
+- null, when present in an otherwise authorized intrinsic schema, SHALL be emitted as lowercase `null`
+- integers SHALL be emitted in base ten with no leading plus sign and no leading zero except the single digit `0`; negative zero SHALL be emitted as `0`
+- floating-point, decimal-fraction, exponent, NaN, and infinity values SHALL be rejected as malformed canonical input
+- arrays SHALL preserve the order required by this specification
+- output SHALL contain no byte-order mark and SHALL be encoded as UTF-8
+
+Canonical JSON serialization SHALL operate on intrinsic canonical content only.
+
+## 8.11 CANONICAL_BYTE_SEQUENCE_AND_HASHING
+The Canonical Byte Sequence SHALL be the exact UTF-8 bytes of the canonical JSON serialization.
+
+The field representation `canonical_byte_sequence_hex`, when emitted, SHALL be the lowercase hexadecimal encoding of that exact byte sequence, using exactly two hexadecimal characters per byte and therefore an even total character count.
+
+Emission of `canonical_byte_sequence_hex` SHALL be selected explicitly by `canonical_evidence_mode`: it SHALL be emitted for `audit`, omitted for `standard`, and SHALL NOT be required for ordinary validation compliance.
+
+A conforming implementation MAY stream the canonical serialization directly into the hasher and MAY avoid retaining the Canonical Byte Sequence as a complete in-memory object.
+
+The canonical hash SHALL be computed as:
+
+`SHA-256(canonical_utf8_bytes_of_intrinsic_canonical_ast_json)`
+
+The output SHALL be lowercase hexadecimal with length 64.
+
+No alternate hash algorithm, encoding surface, or non-intrinsic input source is permitted for canonical hash generation under this specification.
+
+## 8.12 VALIDATION_ORDER
+Validation SHALL occur in the following order:
+
+1. input decoding
+2. line normalization
+3. scanning-context determination
+4. top-level section recognition
+5. metadata extraction
+6. subsection recognition
+7. intrinsic record extraction
+8. structural validation
+9. semantic validation
+10. exact-version classification
+11. archival-status classification
+12. if `structural_acceptance_status == STRUCTURALLY_ACCEPTED`, intrinsic canonical content traversal; otherwise skip to step 16
+13. if step 12 traversed intrinsic canonical content, canonical JSON serialization by materialized or streaming writer
+14. if step 13 serialized canonical JSON, canonical byte-sequence derivation as a stream or complete byte object
+15. if step 14 derived or streamed the canonical byte sequence, canonical hashing
+16. final classification
+
+If structural validation yields `STRUCTURALLY_REJECTED`, steps 12 through 15 SHALL NOT be attempted and `hash_computation_status` SHALL be `NOT_ATTEMPTED`.
+
+A conforming implementation SHALL NOT be required to retain canonical AST JSON, canonical JSON text, canonical UTF-8 bytes, and canonical byte-sequence hex simultaneously.
+
+Audit output MAY retain and emit expanded canonical evidence; summary and standard output SHOULD minimize retained canonical evidence.
+
+Materialized integral surface generation is outside the validation order and, when invoked, SHALL occur through `IFACE_GENERATE_CURRENT_STATE_ARTIFACTS` after canonicalization has succeeded.
+
+
+## 8.12A SOURCE_SYSTEM_VALIDATION_ORDER
+Source-system validation remains outside intrinsic governed-document validation and occurs only through `IFACE_VALIDATE_SOURCE_SYSTEM`.
+
+The existing interface SHALL:
+
+1. validate the closed `SCHEMA_VALIDATE_SOURCE_SYSTEM_INPUT` and unique normalized inventory paths and roles;
+2. verify the declared `std`, `prg`, `spl`, and `cmp` containers and exactly one kernel and one `read me.txt` role;
+3. resolve `parent_standard_path` to exactly one primary `std_authority` entry;
+4. bind exact contents of applicable governed inventory entries using `content_bytes_base64`, validate canonical Base64, and verify all supplied SHA-256 digests;
+5. decode governing document text under strict UTF-8 and independently validate the primary STD through `IFACE_VALIDATE_DOCUMENT` using the supplied target version/archival mode;
+6. independently validate any other supplied governing STD/SPL documents and retain their path-bound results without changing intrinsic document identity;
+7. reconcile the declared kernel path and primary STD path; independently reconcile PRG descriptions/registered function traceability against STD-defined reasons under PRG core, without treating a descriptor or textual claim as functional execution proof;
+8. verify that governed SPL documents identify their applicable STD/PRG inventory relationship without defining SPL semantics here;
+9. require the declared CMP inventory/path without claiming compute behavior from container existence;
+10. verify all declared externally materialized integral surfaces resolve to STD or PRG authority; and
+11. emit the source-system result independently from intrinsic document validation.
+
+No step SHALL require exactly one PRG file or one SPL file, perform undeclared filesystem reads, or classify a kernel's runtime behavior from non-authoritative routing metadata.
+
+## 8.12B GENERIC_FILESYSTEM_SOURCE_SYSTEM_ADAPTER
+A filesystem command exposing `IFACE_VALIDATE_SOURCE_SYSTEM` SHALL remain a bounded adapter without package-identifier-specific constants.
+
+The adapter SHALL:
+
+1. resolve the supplied root without following a root symlink;
+2. read the root `SOURCE_SYSTEM_BINDING.json` as strict UTF-8 JSON and validate its closed descriptor schema;
+3. verify `system_root_name`, actual immediate top-level entries, unique kernel and `read me.txt`, and the four declared container directories;
+4. inventory regular, non-symlink package-local files under the declared `std`, `prg`, `spl`, and `cmp` containers, plus declared operator and materialized surfaces;
+5. bind the exact byte contents and file roles of the governing files into `SCHEMA_VALIDATE_SOURCE_SYSTEM_INPUT` using the inventory; reject missing paths, duplicate paths, role conflicts, and hash mismatches;
+6. assign materialized-surface roles only to exactly declared materialized paths;
+7. pass the complete closed object to `IFACE_VALIDATE_SOURCE_SYSTEM` without package-semantic inference from filenames, languages, identifiers, or runtime versions.
+
+Descriptor failure SHALL emit a source-system defect under `VAL-STSF-018` and block filesystem-derived source-system compliance. A caller MAY instead provide the complete closed logical input directly.
+
+## 8.13 DEFECT_LOCATION_MODEL_AND_ORDER
+Every defect SHALL carry a canonical location path.
+
+The location path SHALL use this prefix grammar:
+
+- `/document`
+- `/metadata/<KEY>`
+- `/section/<SECTION_NAME>`
+- `/subsection/<SECTION_NAME>/<SUBSECTION_LABEL>`
+- `/record/<RECORD_FAMILY>/<RECORD_ID>`
+- `/ast/<PATH_COMPONENT>`
+- `/source_system`
+- `/source_system/root`
+- `/source_system/file/<SOURCE_SYSTEM_PATH>`
+- `/source_system/container/<CONTAINER_NAME>`
+- `/source_system/binding/<BINDING_NAME>`
+
+Source-system location paths SHALL be valid only for defects emitted by source-system validation interfaces.
+
+Canonical defect ordering SHALL be:
+
+1. ascending canonical location path
+2. ascending severity weight where CRITICAL < MAJOR < MINOR < INFORMATIONAL
+3. ascending rule_id
+4. ascending error_code
+5. ascending expected
+6. ascending observed
+7. ascending message
+8. ascending defect_id
+
+If an emitter emits more than one defect record still indistinguishable after applying the full ordering sequence above, the emitter SHALL treat that condition as a specification defect in defect-emission logic.
+
+For summary output, the emitter SHALL first obtain the final canonical defect array using the ordering and defect-identifier deduplication rules above. It SHALL then group that array by exact `location`, count the distinct records in each group, select the lowest-weight severity in each group as `highest_severity`, and emit one group per exact location in ascending Unicode scalar-value order. No summary-location group may be truncated or omitted.
+
+## 8.14 EXACT_VERSION_STATUS_CLASSIFICATION
+`exact_version_status` SHALL classify the relationship between emitted version metadata and `target_stsf_version` independently of `archival_mode`.
+
+`EXACT_VERSION`
+A document SHALL be classified as `EXACT_VERSION` only if all of the following are true:
+
+- `target_stsf_version == 7.8.30`
+- `COMPATIBILITY == STSF==7.8.30`
+
+For this governing standard specifically, self-hosting exact-version conformance additionally requires all of the following:
+
+- `IDENTIFIER == STD-STSF-001`
+- `VERSION == 7.8.30`
+
+`LEGACY`
+A document SHALL be classified as `LEGACY` only if all of the following are true:
+
+- `target_stsf_version == 7.8.30`
+- `COMPATIBILITY` is a syntactically valid STSF compatibility declaration
+- `COMPATIBILITY` declares an STSF version earlier than `7.8.30`
+
+`MISMATCHED_VERSION`
+A document SHALL be classified as `MISMATCHED_VERSION` only if all of the following are true:
+
+- `target_stsf_version == 7.8.30`
+- the document is not `EXACT_VERSION`
+- the document is not `LEGACY`
+
+## 8.15 ARCHIVAL_STATUS_CLASSIFICATION
+A document SHALL be classified as `ARCHIVAL_ONLY` if archival_mode is true.
+
+A document SHALL be classified as `ACTIVE_EVALUATION` if archival_mode is false.
+
+`archival_status` SHALL NOT alter `exact_version_status`.
+
+Archival processing MAY parse, canonicalize, hash, and inspect a document.
+
+Archival processing SHALL NOT yield current-version compliance.
+
+## 8.16 SOURCE_SYSTEM_PATH_NORMALIZATION
+Machine-readable source-system paths SHALL be normalized package-relative paths: forward-slash separators, no leading or trailing slash, and no empty, `.` or `..` segments.
+
+The canonical container values SHALL be `std`, `prg`, `spl`, and `cmp`. Slash-prefixed `/std` or slash-suffixed `std/` (and corresponding PRG, SPL and CMP displays) are explanatory forms only and SHALL normalize to the corresponding canonical machine value.
+
+Spaces MAY occur within segments and SHALL be preserved exactly. Leading/trailing spaces and empty segments are forbidden. Comparisons SHALL remain case-sensitive unless a parent standard explicitly defines a host-adapter normalization rule.
+
+## 8.17 CORE_LAYER_AND_SOURCE_BINDING_VALIDATION
+When a package, rather than a single governed document, is evaluated, minimal operator root validation SHALL verify the unique kernel entrypoint, `read me.txt`, and required `std`, `prg`, `spl`, `cmp` containers.
+
+The unique primary STD SHALL remain the language-neutral program authority. PRG material SHALL describe/register each program function and trace it individually to the corresponding primary-STD reason under its existing core rules; the actual executable kernel SHALL NOT be reclassified as a PRG document merely because Python is currently its implementation language.
+
+The inventory/descriptor may establish only the declared association between the kernel path and primary STD; independent function/behavior conformance SHALL NOT be inferred solely from that metadata.
+
+Governing documents SHALL be validated independently. SPL language semantics and CMP compute behavior remain the responsibility of their applicable separate governing systems, not of this STD root check.
+
+Externally materialized schemas, artifacts, validators, vectors, traceability records, manifests and reports SHALL resolve to governing STD or PRG content without acquiring independent authority. Package checks SHALL NOT weaken intrinsic document validation.
+
+# 9. DEPENDENCIES
+This specification contains internal normative references to Sections 5, 7, 8, 13, and 15, including the generic filesystem adapter contract in Sections 7.30E and 8.12B.
+
+This specification has no external normative dependencies.
+
+Lifecycle provenance, lineage continuity, reconstruction ancestry, and repository-history governance are external to this specification and are governed by `STD-STSF-GOV-001`.
+
+# 10. CONSTRAINTS
+## 10.1 STRUCTURAL_INVARIANTS
+A governed document SHALL:
+
+- contain exactly the canonical fifteen top-level sections
+- contain them exactly once each
+- emit them in exact order
+- preserve actual emitted headings rather than describing sections only inside examples or grammar literals
+
+## 10.2 METADATA_CONSTRAINTS
+A governed document SHALL include all required metadata keys exactly once.
+
+For any governed document claiming current-version STSF conformance, current-version compatibility SHALL be determined using explicit evaluation input together with emitted document metadata.
+
+For such a document:
+
+- `COMPATIBILITY SHALL equal STSF==7.8.30`
+
+For this governing standard specifically:
+
+- `IDENTIFIER SHALL equal STD-STSF-001`
+- `VERSION SHALL equal 7.8.30`
+- `COMPATIBILITY SHALL equal STSF==7.8.30`
+
+For documents claiming current-version STSF conformance under this specification, `COMPATIBILITY` SHALL declare exact-version STSF compatibility only.
+
+`PROFILE_CLAIMS` absence means `STSF_BASE_PROFILE` only.
+
+`STATUS` SHALL NOT equal `LEGACY`.
+
+## 10.3 DETERMINISM_CONSTRAINTS
+All conforming parsing, canonicalization, hashing, intrinsic record extraction, and defect output SHALL be deterministic.
+
+Locale-dependent ordering, hidden runtime configuration, non-canonical alternate parse surfaces, and non-declared ambiguity resolution are forbidden.
+
+## 10.4 EVALUATION_INPUT_QUARANTINE
+Evaluation inputs MAY influence current validation output.
+
+Evaluation inputs SHALL NOT be emitted as intrinsic document metadata unless explicitly authored in the document.
+
+Evaluation inputs SHALL NOT appear in intrinsic canonical identity.
+
+## 10.5 CODEBASE_PROFILE_CONSTRAINTS
+A document claiming `STSF_CODEBASE_PROFILE` SHALL declare and instantiate:
+
+- requirement records
+- interface records
+- artifact records
+- traceability records
+- validation-rule records
+
+For this governing standard specifically, the validation-rule record identifier set SHALL equal exactly the canonical rule identifier set from Sections 13.2, 13.2A, and 13.2B, and each record SHALL match its canonical severity and error code.
+
+A codebase-profile document SHALL expose sufficient intrinsic machine-operable records to generate the materialized integral surfaces declared in Section 1.
+
+For a codebase-profile document, materialized integral surface declarations SHALL reconcile exactly across metadata and artifact records as follows:
+
+- each string in `CANONICAL_MATERIALIZED_SURFACE_PATHS` SHALL equal exactly one required artifact-record `path_pattern` whose `artifact_type` is `canonical_ast` or `sidecar`
+- each required artifact-record `path_pattern` whose `artifact_type` is `canonical_ast` or `sidecar` SHALL appear exactly once in `CANONICAL_MATERIALIZED_SURFACE_PATHS`
+- matching SHALL use exact relative-path string equality
+
+## 10.6 CURRENT_STATE_ARTIFACT_AUTHORITY_CONSTRAINT
+Materialized integral surface intrinsic eligibility SHALL derive only from intrinsic canonical content and metadata.
+
+Materialized integral surface request selection MAY be supplied externally through `requested_artifact_ids`.
+
+Each `requested_artifact_id` SHALL be treated as an external selection request to be resolved against declared artifacts and intrinsic eligibility only.
+
+`requested_artifact_ids` SHALL NOT expand or alter intrinsic eligibility.
+
+Materialized integral surface intrinsic eligibility SHALL be determined only from all of the following intrinsic surfaces:
+
+- artifact declarations present in canonical extracted records
+- profile claims present in canonical metadata
+- intrinsic record availability required by each declared artifact `generation_source`
+- authored materialized integral surface declarations present in Section 1 metadata using exact relative-path string equality with artifact-record `path_pattern`
+
+Materialized integral surface generation SHALL occur only when:
+
+- the supplied canonical content source verifies against `canonical_source_hash`, or every request is rejected under `VAL-STSF-023` before artifact-specific processing
+- the supplied canonical content source conforms to `SCHEMA_CANONICAL_AST_CONTAINER` or is a validated canonical stream/path equivalent to that schema
+- each `requested_artifact_id` is evaluated independently in request order
+- each `requested_artifact_id` resolves to one declared artifact record in intrinsic canonical content or yields exactly one canonical defect object for that request under `VAL-STSF-016`, projected in output as specified by `SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_OUTPUT`
+- the resolved artifact record `path_pattern` is declared in `CANONICAL_MATERIALIZED_SURFACE_PATHS`
+- the intrinsic prerequisites for that requested artifact are satisfied according to the closed `generation_source` semantics declared in `SCHEMA_ARTIFACT_RECORD`, or exactly one canonical defect object is produced for that request under `VAL-STSF-017`, projected in output as specified by `SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_OUTPUT`
+- each successful request returns the complete deterministic payload and integrity metadata required by `SCHEMA_GENERATED_ARTIFACT_ENTRY`
+
+`IFACE_GENERATE_CURRENT_STATE_ARTIFACTS` SHALL remain side-effect-free. It SHALL NOT materialize `path` or mutate external state. A caller MAY externally materialize a returned payload only through a separately declared side-effecting interface or adapter.
+
+Archival processing MAY invoke `IFACE_GENERATE_CURRENT_STATE_ARTIFACTS` for a canonical document state.
+
+Artifacts generated in archival processing SHALL represent only the intrinsic canonical document state and SHALL NOT by themselves imply active evaluation or current-version compliance.
+
+No evaluation input, runtime flag, archival mode, exact_version_status, or compliance classification SHALL expand or contract intrinsic artifact eligibility.
+
+Separate duplicate authority surfaces for artifact-generation behavior are forbidden.
+
+## 10.7 UNIQUENESS_CONSTRAINTS
+The following identifiers SHALL be unique within document scope unless otherwise stated by schema:
+
+- requirement_id
+- interface_id
+- artifact_id
+- traceability_id
+- rule_id
+
+The following identifiers SHALL be unique within defect-output-array scope:
+
+- defect_id
+
+## 10.8 FORBIDDEN_PRACTICES
+The following are forbidden:
+
+- hidden normative dependence on conversation context
+- implicit metadata defaults
+- multiple interpretations of canonical headings
+- malformed intrinsic canonical identity
+- current-version conformance claims based solely on archival processing
+- materialized integral surface generation from non-canonical or intrinsically ineligible input
+- governance evidence entering intrinsic canonical identity under this specification
+
+## 10.9 PERFORMANCE_AND_RESOURCE_CONSTRAINTS
+Conforming implementations SHOULD minimize memory amplification during validation.
+
+The following resource controls are normative allowances and SHALL NOT reduce conformance when the resulting canonical hash and validation classifications are identical to a fully materialized evaluation:
+
+- streaming canonical JSON serialization
+- streaming SHA-256 hashing over canonical UTF-8 bytes
+- omission of `canonical_byte_sequence_hex` outside audit evidence mode
+- persisted canonical AST path evidence instead of embedded canonical AST JSON
+- canonical AST digest evidence instead of duplicated canonical byte evidence
+- single-pass parse, record extraction, and structural validation where deterministic ordering is preserved
+- deferred defect identifier hashing until after defect normalization, deduplication, and ordering
+
+A conforming implementation SHALL NOT perform duplicate parse, canonicalization, byte encoding, or hashing passes unless the requested output mode or artifact request requires the additional evidence.
+
+Resource optimization SHALL NOT alter intrinsic canonical identity, defect ordering, exact-version classification, archival classification, or compliance classification.
+
+## 10.10 CORE_LAYER_CONSTRAINTS
+STD SHALL remain the top authority layer and SHALL describe block content, validation meaning, constraints, records, schemas, interfaces, and conformance surfaces.
+
+PRG SHALL remain the middle program-description and construction layer, register every program function, and bind each to a corresponding STD-defined reason under PRG core.
+
+SPL SHALL remain the bottom programming-language layer and SHALL describe the programming language used to make STSF program material.
+
+PRG and SPL SHALL NOT override STD conformance authority.
+
+PRG SHALL NOT redefine SPL language semantics outside SPL authority.
+
+## 10.11 MINIMAL_OPERATOR_ROOT_CONSTRAINTS
+An STSF source system root SHALL expose only operator-facing access files and bounded authority containers unless a parent standard explicitly requires otherwise.
+
+The root SHALL include exactly one declared runnable program kernel, `read me.txt`, and all four `std`, `prg`, `spl`, and `cmp` containers under the minimal operator root model. The entrypoint-language pattern remains version-local implementation binding.
+
+An STSF source system root SHALL NOT require independent top-level folders for schemas, artifacts, validators, vectors, traceability, manifests, or reports.
+
+## 10.12 INTEGRAL_SURFACE_CONSTRAINTS
+Schemas, artifacts, validators, vectors, traceability records, manifests, reports, validation rules, interfaces, records, failure modes, and canonicalization surfaces SHALL remain valid STSF surfaces.
+
+Those surfaces SHALL be defined by their parent standard or PRG source.
+
+A materialized surface SHALL NOT override the parent definition.
+
+A materialized surface SHALL NOT become independent authority by file placement, folder name, report wording, generated status, or runtime output.
+
+## 10.13 PRG_SOURCE_BINDING_CONSTRAINTS
+The program kernel SHALL execute only primary-STD-authorized behavior; its implementation is currently Python but its architectural role is language neutral.
+
+PRG material SHALL independently identify the primary STD and declared kernel, register every program function, and trace each registered function to its own corresponding STD-defined reason or requirement under applicable PRG core rules. No single PRG source-file requirement is imposed by this STD.
+
+PRG SHALL NOT create independent STD authority. A package descriptor SHALL NOT by itself be accepted as proof of executable behavior or complete function implementation.
+
+## 10.14 PRINTABLE_PAGE_FORMAT
+A governed `.std` document SHALL support plain-text printing without
+clipping or truncation on standard US Letter or ISO A4 paper.
+
+The print layout SHALL fit within 80 monospaced character columns and
+55 text lines per page at 10-point monospaced type with margins of at
+least 0.75 inch. Longer source lines SHALL wrap visually, and excess
+lines SHALL continue on the next page.
+
+Printing, visual wrapping, and pagination SHALL NOT modify source bytes,
+source line boundaries, intrinsic canonical content, parsing, hashing,
+or standard authority.
+
+# 11. FAILURE_MODES
+## 11.1 STRUCTURAL_FAILURES
+- missing required top-level section
+- duplicate top-level section
+- out-of-order top-level section
+- non-canonical top-level heading literal
+- section embedded as quoted literal instead of emitted heading
+- heading spoofing via code fences, examples, inline code, string literals, or grammar literals
+
+## 11.2 METADATA_FAILURES
+- missing required metadata key
+- duplicate metadata key
+- malformed metadata value
+- exact-version compatibility mismatch
+- invalid profile claim
+- illegal metadata status value
+
+## 11.3 CANONICALIZATION_AND_HASH_FAILURES
+- intrinsic canonical AST incomplete
+- canonical JSON serialization malformed
+- canonical byte sequence inconsistent
+- invalid hash algorithm
+- canonical hash malformed
+- evaluation-derived field leaked into intrinsic canonical identity
+
+## 11.4 VERSIONING_AND_EVALUATION_FAILURES
+- backward compatibility claim asserted
+- prior-version document mislabeled as current-version conformant
+- archival processing mislabeled as compliance
+- evaluation input leaked into intrinsic canonical identity
+
+## 11.5 SECURITY_AND_INTEGRITY_FAILURES
+- hidden normative dependency reliance
+- parser divergence across implementations
+- locale-dependent ordering
+- Unicode handling divergence
+- malicious formatting intended to spoof structure
+- defect suppression or mutation
+- materialized integral surface generation from non-canonical sources
+
+## 11.6 MINIMAL_ROOT_FAILURES
+- missing or nonunique declared runnable program kernel
+- missing human access document
+- missing `/std` authority container
+- missing `/prg` source container
+- missing `/spl` language container
+- missing `/cmp` compute container
+- unauthorized top-level authority folder
+- root surface treated as authority without parent standard definition
+
+## 11.7 INTEGRAL_SURFACE_FAILURES
+- schema treated as independent authority
+- artifact treated as independent authority
+- validator treated as independent authority
+- vector treated as independent authority
+- traceability surface treated as independent authority
+- manifest treated as independent authority
+- report treated as independent authority
+- materialized surface lacks parent definition
+
+## 11.8 PRG_SOURCE_BINDING_FAILURES
+- kernel or primary-STD declaration is missing or inconsistent in the bounded inventory
+- governed PRG inventory lacks or contradicts its primary-STD binding
+- PRG source defines standard authority
+- PRG source uses undefined block content
+- any registered PRG function lacks its individual primary-STD reason/requirement trace
+
+## 11.9 CORE_LAYER_FAILURES
+- STD layer replaced by PRG behavior
+- STD layer replaced by SPL behavior
+- PRG layer redefines STD conformance meaning
+- PRG layer redefines SPL language semantics outside SPL authority
+- SPL layer redefines STD conformance authority
+- SPL layer redefines PRG assembly authority
+
+# 12. SECURITY_CONSIDERATIONS
+A conforming implementation SHALL preserve the following integrity guarantees:
+
+- structure shall be recognized only from the canonical structural grammar, not from visually similar or context-dependent text
+- line-ending normalization shall be deterministic and mandatory
+- hidden normative dependencies shall be rejected
+- defect records shall be immutable once emitted for one validation result
+- intrinsic canonical AST and canonical hash shall be derived only from normalized accepted intrinsic input
+- archival mode shall never be presented as compliance
+- materialized integral surfaces shall be generated only from intrinsic canonical extracted records and intrinsic canonical metadata
+- governance evidence shall not mutate intrinsic canonical identity under this specification
+
+Risk classes addressed by this specification include:
+
+- parser differential attacks
+- misleading visually similar headings
+- locale-sensitive ordering drift
+- invisible encoding changes
+- false version claims
+- undeclared semantic dependency injection
+- record-identifier collision attempts
+- mutation of validation outputs after generation
+
+Additional risk classes addressed by the core layer and containment model include:
+
+- authority spoofing by folder name
+- generated artifact promoted to standard authority
+- validation report promoted to standard authority
+- runnable program defining hidden standard behavior
+- PRG source using block content not defined by a parent standard
+- SPL language behavior treated as accepted without accepted SPL authority
+- operator-root clutter that hides authority boundaries
+- external materialization treated as source authority
+
+# 13. VALIDATION_CRITERIA
+## 13.1 VALIDITY_AND_COMPLIANCE_MODEL
+A document is `VALID` if and only if it has zero CRITICAL document-validation defects.
+
+A document is `INVALID` if it has one or more CRITICAL document-validation defects.
+
+A document is `COMPLIANT` if and only if all of the following are true:
+
+- validity_classification is `VALID`
+- no MAJOR document-validation defects are present
+- exact_version_status is `EXACT_VERSION`
+- archival_status is `ACTIVE_EVALUATION`
+- hash_computation_status is `SUCCEEDED`
+- canonical_hash is present in the emitted validation result object
+
+A document is `NON_COMPLIANT` in all other cases.
+
+Only document-validation defects emitted through `IFACE_VALIDATE_DOCUMENT` SHALL participate in validity_classification and compliance_classification.
+
+
+Document-validation defects emitted through `IFACE_VALIDATE_DOCUMENT` SHALL participate only in document validity and document compliance.
+
+Source-system validation defects emitted through `IFACE_VALIDATE_SOURCE_SYSTEM` SHALL participate only in source-system validity and source-system compliance.
+
+Source-system validation defects SHALL NOT appear in `SCHEMA_VALIDATION_RESULT` or `SCHEMA_VALIDATION_SUMMARY_RESULT` for `IFACE_VALIDATE_DOCUMENT` and SHALL NOT alter document validity or document compliance.
+
+Artifact-request defects emitted through `IFACE_GENERATE_CURRENT_STATE_ARTIFACTS` under `VAL-STSF-016`, `VAL-STSF-017`, and `VAL-STSF-023` SHALL NOT appear in `SCHEMA_VALIDATION_RESULT` or `SCHEMA_VALIDATION_SUMMARY_RESULT` and SHALL NOT alter validity_classification or compliance_classification.
+
+`LEGACY` is an exact_version_status value only.
+
+`ARCHIVAL_ONLY` is an archival_status value only.
+
+## 13.2 REQUIRED_DOCUMENT_VALIDATION_RULES
+The rule identifiers in this subsection constitute the canonical document-validation rule set.
+
+`IFACE_VALIDATE_DOCUMENT` SHALL evaluate rules from this subsection as the sole rule inputs to `SCHEMA_VALIDATION_RESULT`.
+
+`IFACE_PARSE_DOCUMENT` MAY emit preliminary defects under these rule identifiers when parsing deterministically establishes the same underlying document condition.
+
+`IFACE_CANONICALIZE_DOCUMENT` MAY emit defects under these rule identifiers when canonicalization preconditions or intrinsic canonicalization integrity requirements fail.
+
+`IFACE_CLASSIFY_VERSION_STATUS` MAY emit defects under these rule identifiers when the supplied emitted metadata cannot satisfy exact-version or governing-standard identity constraints.
+
+Defects emitted by interfaces other than `IFACE_VALIDATE_DOCUMENT` SHALL NOT by themselves determine `validity_classification` or `compliance_classification`.
+
+VAL-STSF-001
+Severity: CRITICAL
+Assertion: the exact canonical top-level section set SHALL appear once each and in exact order
+Failure condition: any top-level section is missing, duplicated, renamed, or reordered
+Error code: ERR_STSF_SECTION_SET
+
+VAL-STSF-002
+Severity: CRITICAL
+Assertion: every top-level section SHALL be an actual emitted top-level heading, not an embedded literal or code-block artifact
+Failure condition: a required section exists only as embedded text or quoted grammar content
+Error code: ERR_STSF_SECTION_EMISSION
+
+VAL-STSF-003
+Severity: CRITICAL
+Assertion: required metadata keys SHALL be present exactly once and be syntactically valid
+Failure condition: any required metadata key is missing, duplicated, or malformed
+Error code: ERR_STSF_METADATA_REQUIRED
+
+VAL-STSF-004
+Severity: CRITICAL
+Assertion: a document claiming current-version STSF conformance SHALL declare exact current-version STSF compatibility against explicit target_stsf_version input
+Failure condition: input target_stsf_version is not 7.8.30 when current-version STSF conformance is claimed, or emitted COMPATIBILITY is not STSF==7.8.30 when current-version STSF conformance is claimed
+Error code: ERR_STSF_EXACT_VERSION_COMPATIBILITY
+
+VAL-STSF-005
+Severity: CRITICAL
+Assertion: no backward compatibility claim or inherited validity claim may be used
+Failure condition: the document claims current-version conformance through prior-version acceptance, partial migration, aliasing, or relabeling
+Error code: ERR_STSF_VERSION_CLAIM
+
+VAL-STSF-006
+Severity: CRITICAL
+Assertion: intrinsic canonicalization SHALL be fully defined and deterministic, using only the complete accepted parse output
+Failure condition: intrinsic canonical AST construction, missing or inconsistent normalized document text or inventory, canonical JSON serialization, canonical byte-sequence derivation, or hashing input surface is undefined or malformed
+Error code: ERR_STSF_CANONICALIZATION
+
+VAL-STSF-007
+Severity: CRITICAL
+Assertion: canonical hashing SHALL use SHA-256 over intrinsic canonical UTF-8 bytes only
+Failure condition: any alternate hash algorithm, alternate input surface, evaluation-derived surface, or malformed output encoding is used
+Error code: ERR_STSF_HASHING
+
+VAL-STSF-008
+Severity: CRITICAL
+Assertion: defect locations SHALL be deterministically resolvable
+Failure condition: a defect cannot be assigned a deterministic canonical location path
+Error code: ERR_STSF_DEFECT_LOCATION
+
+VAL-STSF-009
+Severity: CRITICAL
+Assertion: a self-hosting STSF standard SHALL not violate its own mandatory structural, metadata, canonicalization, or versioning rules
+Failure condition: the governing standard document fails any mandatory self-applicable rule
+Error code: ERR_STSF_SELF_HOSTING
+
+VAL-STSF-010
+Severity: MAJOR
+Assertion: a codebase-profile document SHALL declare and instantiate required machine-operable intrinsic record families, and this governing standard SHALL place every intrinsic record under its corresponding third-level family heading and instantiate the complete canonical validation-rule record projection
+Failure condition: any required record family is absent, any intrinsic record in this governing standard appears under the wrong third-level family heading, or this governing standard has a missing, duplicate, undeclared, severity-mismatched, or error-code-mismatched validation-rule record
+Error code: ERR_STSF_RECORD_SET
+
+VAL-STSF-011
+Severity: MAJOR
+Assertion: a codebase-profile document SHALL expose a deterministic artifact manifest sufficient for materialized integral surface generation surfaces
+Failure condition: artifact declarations are absent or incomplete for claimed codebase profile
+Error code: ERR_STSF_ARTIFACT_MANIFEST
+
+VAL-STSF-012
+Severity: MAJOR
+Assertion: traceability SHALL link requirements to validation or implementation surfaces deterministically
+Failure condition: traceability records are absent, unresolved, or non-deterministic
+Error code: ERR_STSF_TRACEABILITY
+
+VAL-STSF-013
+Severity: MAJOR
+Assertion: archival processing SHALL be explicitly classified as non-compliant for current-version purposes
+Failure condition: archival mode output is labeled COMPLIANT
+Error code: ERR_STSF_ARCHIVAL_LABEL
+
+VAL-STSF-014
+Severity: CRITICAL
+Assertion: the governing standard SHALL additionally use exact self-hosting identity and governing-version metadata
+Failure condition: the governing standard uses IDENTIFIER other than STD-STSF-001, VERSION other than 7.8.30, or COMPATIBILITY other than STSF==7.8.30
+Error code: ERR_STSF_IDENTITY_VERSION
+
+VAL-STSF-015
+Severity: CRITICAL
+Assertion: heading and wrapper recognition SHALL ignore heading-like or wrapper-like literals outside document-body scanning context
+Failure condition: a heading-like or wrapper-like literal inside code, example, inline code, string literal, or grammar context is interpreted as a top-level heading or intrinsic record wrapper
+Error code: ERR_STSF_CONTEXT_RECOGNITION
+
+VAL-STSF-024
+Severity: CRITICAL
+Assertion: document parse and validation inputs SHALL carry the exact non-empty candidate bytes as canonical RFC 4648 Base64 and SHALL decode those bytes under strict UTF-8 before normalization
+Failure condition: document byte input is malformed or non-canonical Base64, decodes to an empty sequence, or fails strict UTF-8 decoding
+Error code: ERR_STSF_DOCUMENT_BYTE_DECODING
+
+## 13.2A REQUIRED_CURRENT_STATE_ARTIFACT_REQUEST_RULES
+The artifact-request rules in this subsection SHALL be evaluated only by `IFACE_GENERATE_CURRENT_STATE_ARTIFACTS`.
+
+Defects emitted under these rules SHALL appear only in `SCHEMA_GENERATE_CURRENT_STATE_ARTIFACTS_OUTPUT` and SHALL NOT appear in `SCHEMA_VALIDATION_RESULT`.
+
+VAL-STSF-016
+Severity: MAJOR
+Assertion: every requested materialized integral surface identifier SHALL resolve to exactly one declared artifact record
+Failure condition: a requested materialized integral surface identifier is undeclared, unresolved, or resolves ambiguously within intrinsic canonical content
+Error code: ERR_STSF_ARTIFACT_REQUEST_UNDECLARED
+
+VAL-STSF-017
+Severity: MAJOR
+Assertion: every requested materialized integral surface SHALL satisfy the intrinsic prerequisites of its declared generation_source before generation
+Failure condition: a requested materialized integral surface resolves to a declared artifact record but its intrinsic generation_source prerequisites are unsatisfied
+Error code: ERR_STSF_ARTIFACT_REQUEST_INELIGIBLE
+
+VAL-STSF-023
+Severity: CRITICAL
+Assertion: the supplied canonical source SHALL verify against canonical_source_hash before any requested materialized integral surface is resolved or evaluated for eligibility
+Failure condition: the supplied canonical source is absent, unreadable, malformed for the selected source form, or its computed lowercase SHA-256 digest does not equal canonical_source_hash
+Error code: ERR_STSF_CANONICAL_SOURCE_VERIFICATION
+
+## 13.2B REQUIRED_SOURCE_SYSTEM_VALIDATION_RULES
+The source-system validation rules in this subsection SHALL be evaluated only by `IFACE_VALIDATE_SOURCE_SYSTEM`.
+
+Defects emitted under these rules SHALL appear only in `SCHEMA_VALIDATE_SOURCE_SYSTEM_OUTPUT` and SHALL NOT appear in `SCHEMA_VALIDATION_RESULT` or `SCHEMA_VALIDATION_SUMMARY_RESULT` for `IFACE_VALIDATE_DOCUMENT`.
+
+VAL-STSF-018
+Severity: MAJOR
+Assertion: an STSF source system SHALL expose a valid minimal operator root when evaluated as a source-system package
+Failure condition: the source-system root lacks its uniquely declared kernel, `read me.txt`, or any required `std`, `prg`, `spl`, or `cmp` container
+Error code: ERR_STSF_OPERATOR_ROOT
+
+VAL-STSF-019
+Severity: MAJOR
+Assertion: schemas, artifacts, validators, vectors, traceability, manifests, and reports SHALL be integral surfaces defined by parent authority unless explicitly materialized
+Failure condition: an integral surface is treated as independent authority or lacks parent authority definition
+Error code: ERR_STSF_INTEGRAL_SURFACE_AUTHORITY
+
+VAL-STSF-020
+Severity: CRITICAL
+Assertion: STD, PRG, and SPL layer authority SHALL remain separated according to the core layer model
+Failure condition: PRG or SPL redefines STD conformance authority, PRG creates block-content authority without parent-standard definition, or PRG redefines SPL language semantics outside SPL authority
+Constraint note: PRG function assemblies remain subordinate to STD authority; every registered function requires an individual matching STD reason or requirement.
+Error code: ERR_STSF_LAYER_AUTHORITY
+
+VAL-STSF-021
+Severity: MAJOR
+Assertion: the bounded source inventory SHALL consistently declare the unique kernel and primary STD; PRG inventory SHALL independently identify them without mediating STD authority
+Failure condition: the declared kernel, selected primary STD or PRG inventory associations are absent or contradictory; a descriptor alone cannot certify runtime behavior
+Error code: ERR_STSF_PRG_SOURCE_BINDING
+
+VAL-STSF-022
+Severity: MAJOR
+Assertion: PRG material SHALL register every program function and trace each registered function to a corresponding primary-STD reason or requirement under PRG core
+Failure condition: a registered program function lacks its individual STD-defined reason/requirement or PRG claims independent STD authority
+Error code: ERR_STSF_PRG_BLOCK_BINDING
+
+VAL-STSF-025
+Severity: CRITICAL
+Assertion: each supplied governing SPL language document SHALL be independently valid under the exact source-system evaluation version and archival context
+Failure condition: any supplied governing SPL document is structurally rejected or intrinsically invalid when evaluated through `IFACE_VALIDATE_DOCUMENT`
+Error code: ERR_STSF_SPL_LANGUAGE_INVALID
+
+VAL-STSF-026
+Severity: MAJOR
+Assertion: governing SPL language material SHALL consistently identify the applicable primary STD and governed PRG inventory
+Failure condition: governed SPL language material contradicts the declared primary STD or PRG inventory relationship
+Error code: ERR_STSF_SPL_SOURCE_BINDING
+
+## 13.3 DEFECT_OUTPUT_REQUIREMENTS
+Every emitted defect SHALL include:
+
+- defect_id
+- rule_id
+- severity
+- location
+- message
+- expected
+- observed
+- error_code
+- remediation_class
+- auto_fix_allowed
+
+The canonical defect output SHALL be a deterministic ordered array using the exact ordering rule of Section 8.13.
+
+`defect_id` SHALL be deterministically derived exactly as specified in Section 7.3.
+
+`defect_id` uniqueness SHALL be enforced per emitted defect array, not across non-defect projections that may embed the same defect object for request-to-result traceability.
+
+## 13.4 PASS_AND_FAIL_LOGIC
+Pass conditions for document compliance:
+
+- validity_classification is `VALID`
+- no MAJOR document-validation defects are present
+- exact_version_status is `EXACT_VERSION`
+- archival_status is `ACTIVE_EVALUATION`
+- hash_computation_status is `SUCCEEDED`
+- canonical_hash is present in the emitted validation result object
+
+Fail conditions:
+
+- any CRITICAL document-validation rule fails => `INVALID`
+- no CRITICAL document-validation rules fail but one or more MAJOR document-validation rules fail => `NON_COMPLIANT`
+- prior-version mismatch => exact_version_status is `LEGACY` or `MISMATCHED_VERSION`
+- archival mode => archival_status is `ARCHIVAL_ONLY` and compliance_classification is `NON_COMPLIANT`
+- only MINOR and INFORMATIONAL document-validation findings under active exact-version evaluation with successful hash computation and present hash evidence in the emitted validation result object => `COMPLIANT`
+
+Source-system compliance pass conditions:
+
+- source_system_validity_classification is `VALID`
+- no source-system defects are present
+- parent_document_validation_result.compliance_classification is `COMPLIANT`
+- all governing_document_validation_results entries are present and each has compliance_classification `COMPLIANT`
+- archival_mode is false
+
+A valid but noncompliant primary or supplementary governing document SHALL make source_system_compliance_classification `NON_COMPLIANT`. Preserve each path-bound result without manufacturing duplicate source-system defects.
+
+# 14. IMPLEMENTATION_GUIDELINES
+This section is non-normative.
+
+Recommended implementation structure for tools that process STSF documents:
+
+- parser module
+- validator module
+- canonicalizer module
+- byte-sequence encoder module
+- hasher module
+- intrinsic record extractor module
+- materialized integral surface generator module
+- conformance report emitter
+
+Recommended repository layout for a current-state codebase-profile project:
+
+- `/spec` for source standards
+- `/schemas` for extracted schema artifacts
+- `/artifacts` for current-state canonical AST and derived artifacts
+- `/validators` for rule sets and reports
+- `/vectors` for test vectors
+- `/traceability` for requirement-to-artifact mappings
+
+Recommended materialized integral surfaces:
+
+- `artifacts/spec.ast.json`
+- `artifacts/requirements.index.json`
+- `artifacts/interfaces.index.json`
+- `artifacts/artifact-manifest.json`
+- `artifacts/validation-rules.index.json`
+- `artifacts/traceability.json`
+
+Recommended validation harness behavior:
+
+- validate structure before semantics
+- canonicalize before hashing
+- never let evaluation inputs enter intrinsic canonical identity
+- preserve full defect evidence for review
+- hand lifecycle and repository governance to `STD-STSF-GOV-001` after successful current validation
+
+Recommended minimal source-system shape for operator-facing STSF source packages:
+
+- one root program kernel, presently a Python entrypoint such as `7.py`
+- root `read me.txt`
+- `/std` containing the primary STD and applicable governing standards
+- `/prg` containing the program description and complete function registry/inventory
+- `/spl` containing independently governed SPL material
+- `/cmp` containing the compute adapter/path
+
+Recommended implementation interpretation:
+
+- STD is the top layer and describes block content.
+- PRG describes the program, registers every function, and traces each function to its STD reason.
+- SPL governs its programming language separately; CMP remains the required compute path.
+- schemas, artifacts, validators, vectors, traceability, manifests, and reports remain integral standard-defined or PRG-defined surfaces unless explicitly materialized.
+- materialized surfaces are evidence or derived outputs, not independent authority.
+
+# 15. VERSIONING_POLICY
+## 15.1 VERSION_LOCAL_CONFORMANCE
+Conformance under STSF is version-local.
+
+A document is conformant only to the exact STSF version under which it was authored or into which it has been fully reconstructed.
+
+For an ordinary governed document, exact-version STSF conformance is determined by current-version STSF compatibility and successful validation under this governing specification.
+
+For this governing standard itself, self-hosting exact-version conformance additionally requires the governing identity and governing version constants defined by this specification.
+
+Prior-version conformance does not imply current-version conformance.
+
+## 15.2 NO_BACKWARD_COMPATIBILITY
+Backward compatibility is forbidden.
+
+No document authored under an earlier STSF version SHALL be treated as conformant to this version without full reconstruction into this version.
+
+Compatibility aliasing, version relabeling, grandfathering, partial migration, and inherited validity are forbidden.
+
+## 15.3 MANDATORY_RECONSTRUCTION
+Any normative change to STSF that affects structure, metadata schema, intrinsic record schema, parsing, canonicalization, hashing, validation, defect output, version classification, archival classification, or materialized integral surface policy SHALL require full reconstruction of governed documents into the new STSF version.
+
+Conversion alone is insufficient.
+
+## 15.4 LEGACY_AND_ARCHIVAL_STATUS
+A document from an earlier STSF version SHALL be classified as `LEGACY` until reconstruction and successful current-version validation are complete.
+
+`LEGACY` is an exact-version classification and is not a metadata lifecycle status.
+
+Archival processing MAY parse or inspect such a document for historical purposes, but archival processing SHALL NOT grant current-version compliance.
+
+## 15.5 GOVERNANCE_HANDOFF
+Lifecycle provenance, lineage continuity, reconstruction ancestry, and repository-governance requirements for STSF-governed document states are governed by `STD-STSF-GOV-001`.
+
+Governance evidence is evidence over time and SHALL NOT redefine the intrinsic canonical identity of any bound document state under this specification.

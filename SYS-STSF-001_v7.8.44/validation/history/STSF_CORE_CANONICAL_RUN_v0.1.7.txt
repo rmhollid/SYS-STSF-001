@@ -1,0 +1,1 @@
+{"canonical_ast_digest":"6008d36546b493f03353d7ce4e84166237353f5effc868cf091149fe2ca10805","canonical_ast_path":"/mnt/data/work_stsf_fix/repaired_source/STSF_SOURCE_v0.1.7/validation/STSF_CORE_CANONICAL_AST_v0.1.7.json","canonical_hash":"6008d36546b493f03353d7ce4e84166237353f5effc868cf091149fe2ca10805","ok":true}

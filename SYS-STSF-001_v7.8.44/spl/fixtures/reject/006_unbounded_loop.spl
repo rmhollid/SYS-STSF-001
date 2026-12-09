@@ -1,0 +1,3 @@
+module invalid.loop;
+export { main };
+effect fn main() -> Unit { while true { return (); } }

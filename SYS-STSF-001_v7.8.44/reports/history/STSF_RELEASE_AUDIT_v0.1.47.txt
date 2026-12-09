@@ -1,0 +1,6 @@
+STSF_SOURCE_v0.1.47 RELEASE AUDIT
+
+STATUS: SEALED_BLUEPRINT_PRE_DVA
+SCOPE: Summary defect-location grouping, ordering, deduplication, and no-truncation repair.
+AUTHORITY: STD-STSF-004 v7.8.23 unchanged.
+VALIDATION: Final DVA candidate and published archive require independent verification evidence outside this package.

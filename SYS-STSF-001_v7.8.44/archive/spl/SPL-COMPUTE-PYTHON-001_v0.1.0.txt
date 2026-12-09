@@ -1,0 +1,80 @@
+# 1. DOCUMENT_METADATA
+NAME: "COMPUTE_PYTHON_LANGUAGE_BINDING"
+CATEGORY: "SPL_LANGUAGE_BINDING"
+IDENTIFIER: "SPL-COMPUTE-PYTHON-001"
+VERSION: "0.1.0"
+STATUS: "DRAFT"
+AUTHOR: "Robert Michael Holliday"
+AUTHORITATIVE_BODY: "STSF Governance Authority"
+LAST_UPDATED: "2026-06-17"
+COMPATIBILITY: "STSF==7.8.23"
+PROFILE_CLAIMS: ["STSF_BASE_PROFILE"]
+
+# 2. PURPOSE_SCOPE
+This SPL document defines the Python language binding used by `prg/PRG-COMPUTE-001_v0.1.0.py` through the root entrypoint `cmp.py`.
+
+# 3. DEFINITIONS
+Bytes
+Python `bytes` values containing exact payload or result bytes.
+
+Path
+Python `pathlib.Path` value identifying local transport materialization.
+
+Receipt
+Python mapping serialized as one compact JSON object.
+
+# 4. SYSTEM_OVERVIEW
+The binding uses Python standard-library facilities for argument parsing, hashing, subprocess execution, atomic file replacement, and JSON emission.
+
+# 5. ARCHITECTURE
+The root entrypoint imports the PRG runtime module. The runtime invokes the host adapter directly as a subprocess and connects byte streams without shell interpretation.
+
+# 6. INTERFACE_DEFINITIONS
+The public Python callable is:
+
+```text
+compute(job_id: str, payload_path: Path, expected_sha256: str, output_path: Path, installation_root: Path) -> dict[str, str]
+```
+
+# 7. DATA_MODELS
+The receipt mapping contains exactly:
+
+```text
+job_id: str
+payload: str
+sha256: str
+```
+
+# 8. ALGORITHMIC_FORMALISM
+SHA-256 uses `hashlib.sha256`.
+
+Adapter invocation uses `subprocess.run` with an argument list, input bytes, captured output bytes, and `shell=False` behavior.
+
+Atomic output uses `tempfile.mkstemp` and `os.replace` in the output directory.
+
+# 9. DEPENDENCIES
+Python 3.10 or newer and the Python standard library.
+
+# 10. CONSTRAINTS
+No third-party package is required.
+
+Payload bytes shall not be decoded as text by the runtime.
+
+# 11. FAILURE_MODES
+Python exceptions shall be converted into deterministic compute-layer failures before reaching the operator interface.
+
+# 12. SECURITY_CONSIDERATIONS
+No shell command string is constructed.
+
+The adapter receives no job metadata.
+
+Temporary result files are removed after failed writes where possible.
+
+# 13. VALIDATION_CRITERIA
+The binding passes when binary payloads round-trip through the identity adapter, malformed hashes fail, mismatched hashes fail, and output receipts contain exactly three keys.
+
+# 14. IMPLEMENTATION_GUIDELINES
+Hosts may reimplement the same parent-standard contract in another language under a different SPL binding.
+
+# 15. VERSIONING_POLICY
+Version 0.1.0 is the first Python binding for PRG-COMPUTE-001.

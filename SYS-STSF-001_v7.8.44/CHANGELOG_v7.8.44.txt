@@ -1,0 +1,3 @@
+SYS-STSF-001 v7.8.44 REVIEW_INCOMPLETE
+
+Align the SPL parent standard metadata with its registered v0.4.2 identity. Verify the identifier and version of registered parent standards during native validation. Validate SPL entry arguments before execution and return structured JSON for unreadable SPL check inputs. Governing STSF remains 7.8.31. Independent conformance verification remains outstanding.

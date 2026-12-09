@@ -1,0 +1,8 @@
+STSF_SOURCE_v0.1.39
+
+- Replaced validator-package-specific source-system root discovery with the generic root SOURCE_SYSTEM_BINDING.json descriptor.
+- Added governed descriptor schema and adapter algorithm to STD-STSF-004 v7.8.23 without changing authority version.
+- Added descriptors for the STSF core and bundled validator package.
+- Incremented PRG-VALIDATE-001 implementation from v0.1.15 to v0.1.16.
+- Preserved all remaining refreshed-audit blockers for later cycles.
+- Incremented PRG-STSF-CORE-001 to v0.1.17 and SPL-STSF-CORE-001 to v0.2.3 to declare exact source-system binding paths.

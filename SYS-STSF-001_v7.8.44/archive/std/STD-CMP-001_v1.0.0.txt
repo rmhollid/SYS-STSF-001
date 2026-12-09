@@ -1,0 +1,409 @@
+# 1. DOCUMENT_METADATA
+NAME: "STANDARD_CMP_LAYER"
+CATEGORY: "CORE_CMP_STANDARD"
+IDENTIFIER: "STD-CMP-001"
+VERSION: "1.0.0"
+STATUS: "DRAFT"
+AUTHOR: "Robert Michael Holliday"
+AUTHORITATIVE_BODY: "STSF Governance Authority"
+LAST_UPDATED: "2026-06-19"
+COMPATIBILITY: "STSF==7.8.23"
+PROFILE_CLAIMS: ["STSF_BASE_PROFILE"]
+
+# 2. PURPOSE_SCOPE
+STD-CMP-001 defines the STSF core CMP layer.
+
+When this compute program is installed in an STSF system, its `cmp` command-line interface is the system CMP-layer boundary.
+
+The CMP layer exposes one public function:
+
+```text
+cmp(job_id, payload, sha256) -> (job_id, payload, sha256)
+```
+
+The function accepts one context-minimized payload, sends only the payload bytes to the active host CMP adapter, receives the resulting bytes, and returns a result record using the same `job_id`.
+
+The standard defines two logical surfaces managed by the CLI:
+
+- input surface: `job_id`, `payload`, `sha256`
+- output surface: `job_id`, `payload`, `sha256`
+
+A program that uses this layer places its program-specific compute adapter under its root `cmp/` folder. That adapter is responsible for converting program compute needs into small, context-minimized payload chunks and reconstructing returned results.
+
+A host that provides compute places its active compute adapter behind the host `cmp` CLI. The host adapter receives payload bytes only.
+
+This standard governs:
+
+- the single public CMP function;
+- the two three-field surfaces;
+- program `cmp/` adapter placement;
+- host compute-adapter isolation;
+- payload-integrity verification;
+- context minimization;
+- deterministic input/output correlation;
+- required failure behavior;
+- conformance validation.
+
+This standard does not define the internal operations performed by a payload, the meaning of program data, a universal instruction language, a compute graph, backend selection, scheduling, or device-specific execution semantics.
+
+# 3. DEFINITIONS
+CMP Layer
+The host-accessible `cmp` CLI and its governed CMP function.
+
+CMP Function
+The single public operation that validates an input payload, submits its bytes to the host CMP adapter, receives result bytes, and emits the output surface.
+
+Input Surface
+The three-field request surface containing `job_id`, `payload`, and `sha256`.
+
+Output Surface
+The three-field result surface containing `job_id`, `payload`, and `sha256`.
+
+Program CMP Adapter
+Program-specific instructions or code located under the requesting program's `cmp/` folder. It decomposes program work, removes unnecessary semantic context, minimizes payload cost, submits payloads, and reconstructs returned results.
+
+Host CMP Adapter
+The host-side adapter invoked by the CMP layer. It accepts payload bytes and returns result bytes.
+
+CMP Device
+The processor, accelerator, runtime, service, or other mechanism behind the host CMP adapter.
+
+Payload
+The exact byte sequence submitted for compute or returned as a result.
+
+Context-Minimized Payload
+A payload stripped of program identity, user identity, filenames, provenance, purpose labels, descriptive metadata, and information not required for its compute operation.
+
+Unremarkable Chunk
+A context-minimized payload chunk whose standalone form does not intentionally expose the complete source object, originating program, or full job purpose.
+
+`job_id`
+An opaque correlation identifier shared by one input surface and its output surface.
+
+`sha256`
+The lowercase hexadecimal SHA-256 digest of the exact payload bytes.
+
+Semantic Anonymization
+Removal of external meaning and identifying context before payload submission. It does not claim cryptographic secrecy against inference from the payload bytes themselves.
+
+# 4. SYSTEM_OVERVIEW
+The CMP layer operates as follows:
+
+```text
+requesting program
+  -> program cmp/ adapter
+  -> context-minimized payload chunk
+  -> host cmp CLI input surface
+  -> active host CMP adapter
+  -> CMP device
+  -> active host CMP adapter
+  -> host cmp CLI output surface
+  -> program cmp/ adapter
+  -> requesting program
+```
+
+The requesting program's adapter knows the program purpose, original data structure, chunk boundaries, and reconstruction method.
+
+The host CMP layer knows only the input record required to validate and correlate the request.
+
+The host CMP adapter and CMP device receive only the payload bytes. The CMP layer shall not pass `job_id`, payload path, hash, requesting-program identity, or program metadata to the host CMP adapter.
+
+The CMP function may cause many operations inside the host CMP adapter or CMP device. Those operations remain private to the active adapter and are not additional public CMP-layer functions.
+
+# 5. ARCHITECTURE
+## 5.1 CORE_LAYER_PLACEMENT
+A conforming STSF program that uses STD-CMP-001 shall use the following root placement:
+
+```text
+program_root/
+  std/
+  prg/
+  spl/
+  cmp/
+```
+
+The `cmp/` folder contains the program-specific compute adapter.
+
+## 5.2 REQUESTING_PROGRAM_BOUNDARY
+The program CMP adapter shall:
+
+1. identify the minimum work that must leave the program;
+2. divide that work into independently processable chunks when division lowers total compute or exposure;
+3. remove labels and context not required by the compute operation;
+4. serialize each chunk into exact payload bytes;
+5. calculate SHA-256 over those bytes;
+6. submit each chunk through the host `cmp` CLI;
+7. verify returned result hashes;
+8. reconstruct the program-local result.
+
+## 5.3 HOST_COMPUTE_BOUNDARY
+The host CMP layer shall:
+
+1. accept the input surface;
+2. validate the input record;
+3. verify the input payload hash;
+4. pass only payload bytes to the active host CMP adapter;
+5. receive result bytes;
+6. calculate the output payload hash;
+7. emit the output surface using the same `job_id`.
+
+## 5.4 ADAPTER ISOLATION
+The active host CMP adapter shall be invoked without shell interpretation.
+
+The CMP layer shall not place job metadata in adapter arguments, environment variables, standard input prefixes, or payload wrappers.
+
+The host adapter contract is byte-in and byte-out:
+
+```text
+stdin  = input payload bytes
+stdout = output payload bytes
+```
+
+Adapter diagnostics may use standard error. Adapter exit status zero means success. Any nonzero exit status means failure.
+
+## 5.5 SINGLE_FUNCTION_MODEL
+The public CMP-layer command surface shall expose one CMP function. Hashing, validation, adapter invocation, atomic result writing, and receipt creation are internal operations of that function and shall not be represented as separate CMP functions.
+
+# 6. INTERFACE_DEFINITIONS
+## 6.1 IFACE_CMP
+Canonical CLI form:
+
+```text
+cmp cmp --job-id JOB_ID --payload INPUT_PATH --sha256 INPUT_SHA256 --output OUTPUT_PATH
+```
+
+Input:
+
+- `job_id`: opaque identifier;
+- `payload`: path to the exact input payload bytes;
+- `sha256`: expected SHA-256 of the exact input payload bytes;
+- `output`: caller-selected path for result payload bytes.
+
+Output on success:
+
+```json
+{"job_id":"<same job_id>","payload":"<output path>","sha256":"<result payload sha256>"}
+```
+
+The JSON object is the output surface record. It shall be emitted as one UTF-8 line on standard output after the result payload has been written successfully.
+
+The result payload shall be written atomically where the host filesystem permits atomic replacement.
+
+## 6.2 INPUT_SURFACE
+The input surface contains exactly:
+
+```text
+job_id
+payload
+sha256
+```
+
+The CLI-only `output` path selects where the output payload is materialized. It is transport control and is not part of the input surface record.
+
+## 6.3 OUTPUT_SURFACE
+The output surface contains exactly:
+
+```text
+job_id
+payload
+sha256
+```
+
+The output `job_id` shall equal the input `job_id` exactly.
+
+The output `payload` identifies the materialized result payload.
+
+The output `sha256` is calculated over the exact result payload bytes.
+
+## 6.4 HOST_ADAPTER_INTERFACE
+The active host adapter shall be the executable located at:
+
+```text
+cmp/cmp
+```
+
+relative to the CMP-layer installation root.
+
+The host adapter shall receive input payload bytes on standard input and shall emit output payload bytes on standard output.
+
+No other adapter interface is conforming to this version.
+
+# 7. DATA_MODELS
+## 7.1 SCHEMA_CMP_INPUT
+Closed field set:
+
+```text
+job_id: string
+payload: path
+sha256: 64-character lowercase hexadecimal string
+```
+
+## 7.2 SCHEMA_CMP_OUTPUT
+Closed field set:
+
+```text
+job_id: string
+payload: path
+sha256: 64-character lowercase hexadecimal string
+```
+
+## 7.3 JOB_ID_RULE
+`job_id` shall be opaque and shall not contain program names, usernames, filenames, semantic labels, device names, or source-system paths.
+
+A conforming implementation shall accept a lowercase hexadecimal identifier between 32 and 64 characters inclusive.
+
+## 7.4 PAYLOAD_RULE
+The payload path is local CLI transport metadata. The active host adapter shall not receive the path.
+
+The payload bytes may be any byte sequence, including an empty byte sequence, if the active host adapter supports it.
+
+## 7.5 RECEIPT_RULE
+The successful CLI receipt shall contain exactly `job_id`, `payload`, and `sha256`.
+
+# 8. ALGORITHMIC_FORMALISM
+## 8.1 CMP_ALGORITHM
+Given `job_id`, input payload path, expected input hash, and output path:
+
+1. validate `job_id`;
+2. validate the expected hash format;
+3. open the input payload without modifying it;
+4. calculate SHA-256 over the exact input bytes;
+5. halt if the calculated digest differs from the expected digest;
+6. locate the active host adapter at `cmp/cmp`;
+7. invoke the adapter directly without a shell;
+8. send only input payload bytes to adapter standard input;
+9. capture adapter standard output as result payload bytes;
+10. halt if the adapter exits nonzero;
+11. write result bytes to a temporary file in the output directory;
+12. atomically replace the selected output path with the temporary file;
+13. calculate SHA-256 over the written result bytes;
+14. emit the output surface using the unchanged `job_id`.
+
+## 8.2 CONTEXT_MINIMIZATION_ALGORITHM
+Before calling the CMP layer, the program adapter shall:
+
+1. remove fields not required for computation;
+2. remove program and user identifiers;
+3. remove descriptive labels and filenames;
+4. reduce the data to the smallest independently useful chunk consistent with correct reconstruction;
+5. avoid transformations whose energy cost exceeds their expected compute or privacy benefit;
+6. preserve enough information for the host CMP adapter to perform its single CMP function;
+7. preserve enough local mapping information for the program adapter to reconstruct the result without sending that mapping to the host.
+
+## 8.3 ENERGY_MINIMIZATION_RULE
+Chunking is not automatically beneficial. A program adapter shall not create a chunk when serialization, hashing, process invocation, transport, or reconstruction cost is expected to exceed the savings gained by that chunk.
+
+The adapter should combine adjacent work when one larger payload requires less total energy than multiple smaller payloads.
+
+# 9. DEPENDENCIES
+Normative dependencies:
+
+- STD-STSF-004 version 7.8.23;
+- SHA-256;
+- a host operating environment capable of invoking one executable adapter;
+- an active host CMP adapter at `cmp/cmp`.
+
+The standard does not require CUDA, ROCm, Metal, Vulkan, WebGPU, OpenCL, a particular processor, a network service, or a specific programming language.
+
+# 10. CONSTRAINTS
+1. The CMP layer shall expose one public CMP function.
+2. The input and output surfaces shall each contain exactly `job_id`, `payload`, and `sha256`.
+3. The host adapter and CMP device shall receive only payload bytes.
+4. The CMP layer shall not interpret payload meaning.
+5. The CMP layer shall not define a universal instruction stream or compute graph.
+6. The requesting program shall keep reconstruction metadata outside submitted payloads unless the computation itself requires that data.
+7. The same `job_id` shall be returned unchanged.
+8. Input hash mismatch shall halt before adapter invocation.
+9. Adapter failure shall not create a successful output receipt.
+10. Partial result files shall not replace a prior valid output.
+11. Program-specific compute formatting shall reside under the requesting program's `cmp/` folder.
+12. The host adapter shall reside behind the host CMP layer at `cmp/cmp`.
+13. Claims of anonymity shall be limited to semantic context minimization unless stronger cryptographic protection is separately implemented and declared.
+
+# 11. FAILURE_MODES
+ERR_CMP_JOB_ID
+The job identifier is absent, malformed, or exposes prohibited identifying context.
+
+ERR_CMP_HASH_FORMAT
+The supplied SHA-256 value is not 64 lowercase hexadecimal characters.
+
+ERR_CMP_PAYLOAD_MISSING
+The input payload cannot be opened as a regular file.
+
+ERR_CMP_HASH_MISMATCH
+The calculated input payload digest differs from the supplied digest.
+
+ERR_CMP_ADAPTER_MISSING
+The active host adapter `cmp/cmp` does not exist or is not executable.
+
+ERR_CMP_ADAPTER_FAILED
+The active host adapter exits nonzero or cannot be executed.
+
+ERR_CMP_OUTPUT_WRITE
+The result payload cannot be written and committed to the selected output path.
+
+ERR_CMP_OUTPUT_HASH
+The output digest cannot be calculated or does not represent the committed result bytes.
+
+ERR_CMP_CONTEXT_EXPOSURE
+A program adapter includes prohibited identity or descriptive context in `job_id` or in payload material not required for compute.
+
+# 12. SECURITY_CONSIDERATIONS
+The CMP layer shall verify the input payload before execution and the output payload before receipt emission.
+
+The active host adapter shall be invoked as an executable path without shell expansion.
+
+The CLI shall not pass job metadata to the host adapter.
+
+The program adapter shall remove unnecessary semantic context before submission.
+
+The CMP layer does not make payload bytes secret from the host adapter or CMP device. It limits disclosure by sending only context-minimized chunks. Payload confidentiality requires a separate cryptographic or trusted-execution mechanism outside this baseline standard.
+
+The output shall be committed atomically to prevent partial-result substitution where the host filesystem supports atomic replacement.
+
+# 13. VALIDATION_CRITERIA
+A document implementation conforms to STD-CMP-001 version 1.0.0 only when all of the following pass:
+
+1. the CLI exposes `cmp cmp`;
+2. the input surface contains exactly `job_id`, `payload`, and `sha256`;
+3. the output surface contains exactly `job_id`, `payload`, and `sha256`;
+4. valid input hash is verified before adapter invocation;
+5. invalid input hash prevents adapter invocation;
+6. the adapter receives payload bytes only;
+7. adapter standard output becomes the result payload exactly;
+8. adapter nonzero exit prevents success receipt emission;
+9. output `job_id` equals input `job_id`;
+10. output hash equals SHA-256 of the committed result payload;
+11. the requesting program uses a `cmp/` adapter for program-specific formatting;
+12. the runtime does not parse payload semantics;
+13. the runtime does not expose additional public CMP functions;
+14. the package identifies its parent standard and runnable entrypoint;
+15. all governed STSF documents validate against STSF 7.8.23.
+
+# 14. IMPLEMENTATION_GUIDELINES
+A small reference implementation may use ordinary files as payload transport because this keeps the interface inspectable and language-neutral.
+
+Program adapters should measure whole-job energy, including serialization, hashing, process startup, transport, execution, and reconstruction. Small chunks are not inherently efficient.
+
+A persistent transport may later replace process-per-chunk execution, but it shall preserve the same input and output surface and shall not add another public CMP function.
+
+Host adapters may call CPUs, GPUs, accelerators, local models, remote services, or other systems. The adapter remains responsible for translating raw payload bytes into its device-native form.
+
+# 15. VERSIONING_POLICY
+Version 1.0.0 is a full reconstruction of the prior draft line.
+
+It intentionally breaks compatibility with version 0.1.2 by:
+
+- removing the `type` field;
+- replacing the multi-command surface with one public `cmp` function;
+- defining `cmp` as the canonical CLI;
+- defining the program adapter and host adapter boundaries;
+- prohibiting job metadata from reaching the host adapter;
+- defining context minimization and energy-aware chunking;
+- defining a single byte-in, byte-out host adapter contract.
+
+Patch versions may clarify language or tighten validation without changing the three-field surfaces or single-function contract.
+
+Minor versions may add optional non-breaking transport capabilities while preserving the three-field surfaces and single-function contract.
+
+A major version is required to add a required surface field, remove a required surface field, create another public CMP function, or change the byte-in, byte-out adapter contract.

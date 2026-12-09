@@ -1,0 +1,8 @@
+STSF_SOURCE_v0.1.24
+- Restored registry/PARENT_STANDARD_REGISTRY.json as the single canonical family registry.
+- Removed the active separated registry model introduced in v0.1.23.
+- Preserved the foundational layer order STD -> PRG -> SPL -> CMP.
+- Normalized COMPUTE artifacts to STD-CMP-001_v1.0.0, PRG-CMP-001_v1.0.0, and SPL-CMP-001_v1.0.0.
+- Normalized the CMP root entrypoint, adapter, CLI operation, and public function to cmp.py, cmp/cmp, cmp cmp, and cmp(...).
+- Preserved the existing blind byte-in/byte-out CMP behavior and three-field result contract.
+- Regenerated validation evidence, version ledger, manifest, and archive sidecar.

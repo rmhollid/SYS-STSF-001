@@ -1,0 +1,134 @@
+{
+  "package": "STSF_SOURCE_v0.1.49",
+  "generated_at": "2026-08-06",
+  "registry": "registry/PARENT_STANDARD_REGISTRY.json",
+  "authority_layer_order": [
+    "STD",
+    "PRG",
+    "SPL"
+  ],
+  "execution_surface_order": [
+    "STD",
+    "PRG",
+    "SPL",
+    "CMP"
+  ],
+  "artifacts": [
+    {
+      "family": "STSF",
+      "kind": "STD",
+      "path": "std/STD-STSF-004_v7.8.23_reconstructed.txt",
+      "sha256": "21e3e6618c5df8e0ca17b843c863a8ec1e7c8b4033e50259fefd2a8e8ce7bc99"
+    },
+    {
+      "family": "STSF",
+      "kind": "PRG",
+      "path": "prg/PRG-STSF-CORE-001_v0.1.27.py",
+      "sha256": "d9a437f77a7b9fba98dec53517d6d63f11a47d9a31ce55846fba287f10940cee"
+    },
+    {
+      "family": "STSF",
+      "kind": "SPL",
+      "path": "spl/SPL-STSF-CORE-001_v0.2.13.txt",
+      "sha256": "9bdc0514feec76b8e187302704dfae4a5fa044c61ee842f1a1955cf09b4417b3"
+    },
+    {
+      "family": "STSF",
+      "kind": "ENTRYPOINT",
+      "path": "stsf.py",
+      "sha256": "b4d2c7fc8239eb1f78ba30410d8b154d5e6c44e9af0d0a451780d9d97e3e4071"
+    },
+    {
+      "family": "PRG",
+      "kind": "STD",
+      "path": "std/STD-PRG-001_v0.3.1.txt",
+      "sha256": "d6b5340d35ff5a2cbff85986080969d371002ce3d478a2ceed5f7ff164165c82"
+    },
+    {
+      "family": "PRG",
+      "kind": "PRG",
+      "path": "prg/PRG-PRG-001_v0.2.1.py",
+      "sha256": "de5867edebf45911da67c4591308a2e75c86335bbe01796b4c7c8cd56f2c227f"
+    },
+    {
+      "family": "PRG",
+      "kind": "SPL",
+      "path": "spl/SPL-PRG-001_v0.2.2.txt",
+      "sha256": "1097bf3463cbbf47d42c7bda32e9bd6420201116af1f7fc862435255f97708ab"
+    },
+    {
+      "family": "PRG",
+      "kind": "ENTRYPOINT",
+      "path": "prg.py",
+      "sha256": "a3bda1d5738d9d8aa91b3d793df221b192d18c041c61c11d68adea7d9c82c4b2"
+    },
+    {
+      "family": "SPL",
+      "kind": "STD",
+      "path": "std/STD-SPL-001_v0.4.0.txt",
+      "sha256": "5943d2156eb6b0c16d9124456fee0ef991c04bd71cd3073870bda6df1832b166"
+    },
+    {
+      "family": "SPL",
+      "kind": "PRG",
+      "path": "prg/PRG-SPL-001_v0.3.1.py",
+      "sha256": "5ca3c5f5e803794719e2c60b811b4711089a7d38b7e2ef6c62a856ead7ece480"
+    },
+    {
+      "family": "SPL",
+      "kind": "SPL",
+      "path": "spl/SPL-SPL-001_v0.3.1.txt",
+      "sha256": "ece6c117f59bcb40736a248f0e2fa2818a6310efb159aa252c221dc3c1b8ad8c"
+    },
+    {
+      "family": "SPL",
+      "kind": "ENTRYPOINT",
+      "path": "spl.py",
+      "sha256": "0805eed412942247ab46ba96a1d369e2f9e6f871626602ddcbaacd44afc036ef"
+    },
+    {
+      "family": "CMP",
+      "kind": "STD",
+      "path": "std/STD-CMP-001_v1.1.0.txt",
+      "sha256": "1721b4c0b13534b27d5e51e33f22b49c1901e277186505d5856556762cc34f00"
+    },
+    {
+      "family": "CMP",
+      "kind": "PRG",
+      "path": "prg/PRG-CMP-001_v1.1.0.py",
+      "sha256": "e52ede08cb70a232c6eb630583156abb94012a3736aa4eff7a11ee54fd14ed91"
+    },
+    {
+      "family": "CMP",
+      "kind": "SPL",
+      "path": "spl/SPL-CMP-001_v1.1.0.txt",
+      "sha256": "06eb9e5707998585ade5c4bd4809ef72c3c9ee809f1713ed8e89cd35ad94257a"
+    },
+    {
+      "family": "CMP",
+      "kind": "ENTRYPOINT",
+      "path": "cmp.py",
+      "sha256": "4ee9dbed7de7c4eb8f313a3690df504d074e8edc172733769f167ef2f6ddb59b"
+    },
+    {
+      "family": "CMP",
+      "kind": "ADAPTER",
+      "path": "cmp/cmp",
+      "sha256": "1001c1348bf12def37a5bf314919109995df3309630c5a86bab81921e1d3dfb2"
+    }
+  ],
+  "nested_manifest_policy": {
+    "root_manifest_self_exclusion": "MANIFEST.sha256 only",
+    "nested_manifests": "included and hash-protected",
+    "registered_tool_manifests": "independently exact-coverage verified"
+  },
+  "included_tools": {
+    "STD-VALIDATE-001": {
+      "package_version": "0.1.5",
+      "runtime": "tools/STD-VALIDATE-001_v0.1.5/prg/PRG-VALIDATE-001_v0.1.25.py",
+      "manifest": "tools/STD-VALIDATE-001_v0.1.5/manifest/MANIFEST.sha256"
+    }
+  },
+  "status": "SEALED_BLUEPRINT_PRE_DVA",
+  "canonical_hex_policy": "positive even lowercase hexadecimal length; exactly two hexadecimal characters per byte"
+}

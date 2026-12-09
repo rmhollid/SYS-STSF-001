@@ -1,0 +1,18 @@
+SPL RECONSTRUCTION PROVENANCE
+IDENTIFIER: SPL-RECONSTRUCTION-PROVENANCE-001
+VERSION: 0.1.0
+
+AUTHOR: Robert Michael Holliday
+RECONSTRUCTION DATE: 2026-08-05
+
+RECOVERED INPUTS
+- PRG-SPL-001_v0.4.0.txt: complete bounded core-language draft
+- PRG-SPL-SYS-001_v1_0_0.txt: complete subsystem architecture draft
+- SPL-SEMANTIC-ARCHITECTURE-TRACE_v0.1.0.txt: historical dependency and missing-artifact trace
+- STSF_SOURCE_v0.1.39: active stage-0 binding baseline
+
+METHOD
+Recovered semantics were normalized into one bounded functional profile. Missing compiler/runtime source was implemented cleanly from the recovered specifications. New material is labeled reconstructed. No claim is made that file bytes or wording reproduce unrecovered v0.6.0, v0.7.0, v0.7.1, or v1.1.x artifacts.
+
+AUTHORITY LIMIT
+This reconstruction remains DRAFT until governance acceptance. Functional tests establish implementation behavior, not historical identity.

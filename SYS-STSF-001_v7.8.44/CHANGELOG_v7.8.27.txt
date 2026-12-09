@@ -1,0 +1,25 @@
+SYS-STSF-001 v7.8.27 REVIEW BUILD
+
+STATUS
+REVIEW_INCOMPLETE
+
+SOURCE BASELINE
+SYS-STSF-001_v0.1.51
+SHA-256: a0b064327173aa155af0d367c1d5c086da554d9107682feaaaa875fb1dab4a78
+
+GOVERNING AUTHORITY
+STD-STSF-001 v7.8.27, derived from the selected STD-STSF-004 v7.8.27 REVIEW text by the previously approved STSF family-number normalization only.
+
+BUILD PURPOSE
+Materialize the strongest verified STSF core package currently available under the selected 7.8.27 authority without falsely claiming that carried-forward 7.8.23 components have already been reconstructed for 7.8.27.
+
+CARRIED FORWARD UNCHANGED
+PRG-STSF-CORE-001 v0.1.28
+SPL-STSF-CORE-001 v0.2.14
+STD-PRG-001 v0.3.1 / PRG-PRG-001 v0.2.1 / SPL-PRG-001 v0.2.2
+STD-SPL-001 v0.4.0 / PRG-SPL-001 v0.3.1 / SPL-SPL-001 v0.3.1
+STD-CMP-001 v1.1.0 / PRG-CMP-001 v1.1.0 / SPL-CMP-001 v1.1.0
+STD-VALIDATE-001 v0.1.5 / PRG-VALIDATE-001 v0.1.26
+
+LIMIT
+This build is not represented as 7.8.27-conformance-certified. Remaining reconstruction work is enumerated in reports/current/STSF_7.8.27_BUILD_STATUS.json.

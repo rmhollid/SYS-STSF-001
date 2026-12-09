@@ -1,0 +1,12 @@
+{
+  "package": "STSF_SOURCE_v0.1.15",
+  "repair_target": "duplicate old PRG-STSF active files",
+  "decision": "move superseded PRG-STSF files to archive/prg and retain only last 3 archived versions",
+  "active_prg_stsf": "prg/PRG-STSF-CORE-001_v0.1.12.py",
+  "archived_prg_stsf": [
+    "archive/prg/PRG-STSF-CORE-001_v0.1.8.py",
+    "archive/prg/PRG-STSF-CORE-001_v0.1.9.py"
+  ],
+  "retention_policy": "last_3_superseded_versions",
+  "status": "applied"
+}

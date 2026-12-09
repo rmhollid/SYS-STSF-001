@@ -1,0 +1,11 @@
+STSF_SOURCE v0.1.23 RELEASE AUDIT
+
+Authority model: STSF root authority over STD -> PRG -> SPL -> CMP.
+Active standards: strict canonical document checks passed.
+Active registries: path, hash, internal identifier, internal version, family, and tool package identity checks passed.
+PRG authority chain: rebuilt and semantically validated.
+Compute validation: eleven positive/negative/isolation vectors passed.
+Root validator: rewritten as a bounded in-process validator to remove nested process-order hangs.
+Manifest policy: root MANIFEST.json and root MANIFEST.sha256 are excluded from JSON listing; nested manifests are included.
+CTI: CTI_EXTERNAL_UNAVAILABLE. No CTI scoring, opinion, certification, or execution is claimed.
+Final package validation is recorded in the external validation sidecar generated after archive creation.

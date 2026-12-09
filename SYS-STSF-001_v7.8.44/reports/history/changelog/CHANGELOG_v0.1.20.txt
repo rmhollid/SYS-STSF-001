@@ -1,0 +1,26 @@
+STSF_SOURCE_v0.1.20 CHANGELOG
+
+STATUS
+- Draft repair package.
+
+CHANGES
+- Expanded STD-SPL-001 from seed placeholder to draft parent standard v0.2.0.
+- Updated PRG-SPL binding to PRG-SPL-001_v0.1.1.py.
+- Updated SPL-SPL binding to SPL-SPL-001_v0.1.1.txt.
+- Updated PARENT_STANDARD_REGISTRY SPL family paths.
+- Updated package version references to STSF_SOURCE_v0.1.20.
+
+SCOPE CONTROL
+- No CMP parent expansion performed.
+- No PRG parent expansion performed in this version.
+- No full SPL-native runtime production readiness claimed.
+
+VALIDATION TARGETS
+- stsf.py validate
+- std.py validate
+- prg.py validate
+- spl.py validate
+- cmp.py validate
+- tools/STD-VALIDATE self-test
+- MANIFEST.sha256
+- runtime residue check

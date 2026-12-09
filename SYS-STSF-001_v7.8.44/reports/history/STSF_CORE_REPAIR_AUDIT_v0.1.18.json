@@ -1,0 +1,23 @@
+{
+  "report_id": "STSF_CORE_REPAIR_AUDIT_v0.1.18",
+  "package": "STSF_SOURCE_v0.1.18",
+  "repair": "Repair current-state stale package-version references only",
+  "authority": "User selected ASK option 2",
+  "files_changed": [
+    "read me.txt",
+    "CHANGELOG_v0.1.18.txt",
+    "registry/PARENT_STANDARD_REGISTRY.json",
+    "registry/TOOLS_REGISTRY.json",
+    "MANIFEST.json",
+    "MANIFEST.sha256"
+  ],
+  "historical_reference_policy": "Prior version references in historical reports and validation evidence remain unchanged.",
+  "status": "VALIDATED",
+  "validation": {
+    "root_entrypoints": "PASS",
+    "tool_self_test": "PASS",
+    "manifest": "PASS",
+    "runtime_residue": "NONE",
+    "active_reference_scan": "PASS"
+  }
+}

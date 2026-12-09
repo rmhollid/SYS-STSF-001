@@ -1,0 +1,15 @@
+STSF_SOURCE_v0.1.47 CHANGELOG
+
+SCOPE
+- Repair summary defect-location grouping, ordering, deduplication, and truncation semantics without changing STSF authority version 7.8.23.
+
+CHANGES
+- Defined summary evidence as a projection of the final canonical ordered and defect-ID-deduplicated defect array.
+- Defined exact location grouping, distinct-record counts, canonical highest severity, and Unicode scalar-value location ordering.
+- Prohibited truncation, sampling, pagination, caps, and omission markers.
+- Aligned the logical runtime, self-test, focused regression, and root validation gate.
+
+IMPLEMENTATION VERSIONS
+- PRG-STSF-CORE-001 v0.1.24 -> v0.1.25.
+- SPL-STSF-CORE-001 v0.2.10 -> v0.2.11.
+- PRG-VALIDATE-001 v0.1.22 -> v0.1.23.

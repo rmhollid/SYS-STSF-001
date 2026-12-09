@@ -1,0 +1,46 @@
+{
+  "registry_identifier": "PARENT_STANDARD_REGISTRY",
+  "registry_version": "1.2.43",
+  "package": "SYS-STSF-001_v7.8.44",
+  "authority_layer_order": [
+    "STD",
+    "PRG",
+    "SPL"
+  ],
+  "execution_surface_order": [
+    "STD",
+    "PRG",
+    "SPL",
+    "CMP"
+  ],
+  "families": {
+    "STSF": {
+      "STD": "std/STD-STSF-001_v7.8.31_reconstructed_REVIEW.txt",
+      "PRG": "prg/PRG-STSF-CORE-001_v0.1.34.py",
+      "SPL": "spl/SPL-STSF-CORE-001_v0.2.20.txt",
+      "ENTRYPOINT": "stsf.py",
+      "ADAPTER": null
+    },
+    "PRG": {
+      "STD": "std/STD-PRG-001_v0.3.2.txt",
+      "PRG": "prg/PRG-PRG-001_v0.2.2.py",
+      "SPL": "spl/SPL-PRG-001_v0.2.3.txt",
+      "ENTRYPOINT": "prg.py",
+      "ADAPTER": null
+    },
+    "SPL": {
+      "STD": "std/STD-SPL-001_v0.4.2.txt",
+      "PRG": "prg/PRG-SPL-001_v0.3.3.py",
+      "SPL": "spl/SPL-SPL-001_v0.3.3.txt",
+      "ENTRYPOINT": "spl.py",
+      "ADAPTER": null
+    },
+    "CMP": {
+      "STD": "std/STD-CMP-001_v1.1.1.txt",
+      "PRG": "prg/PRG-CMP-001_v1.1.1.py",
+      "SPL": "spl/SPL-CMP-001_v1.1.1.txt",
+      "ENTRYPOINT": "cmp.py",
+      "ADAPTER": "cmp/cmp"
+    }
+  }
+}

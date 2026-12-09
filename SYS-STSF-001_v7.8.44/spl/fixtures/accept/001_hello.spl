@@ -1,0 +1,10 @@
+module examples.hello;
+import spl.core.math { clamp };
+import spl.core.io { print_int };
+export { main };
+
+effect fn main(value: Int) -> Int {
+    let limited: Int = clamp(value, 0, 10);
+    print_int(limited);
+    return limited;
+}

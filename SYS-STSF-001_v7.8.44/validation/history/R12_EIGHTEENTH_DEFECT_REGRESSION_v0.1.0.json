@@ -1,0 +1,128 @@
+{
+  "package": "STSF_SOURCE_v0.1.50",
+  "scope": "relative path single-component schema repair",
+  "status": "PASS",
+  "check_count": 18,
+  "checks": [
+    {
+      "check": "root_new_pattern_count",
+      "status": "PASS",
+      "detail": 6
+    },
+    {
+      "check": "root_old_pattern_absent",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "root_single_component_prose",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "tool_new_pattern_count",
+      "status": "PASS",
+      "detail": 6
+    },
+    {
+      "check": "tool_old_pattern_absent",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "tool_single_component_prose",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "path_canonical.json",
+      "status": "PASS",
+      "detail": {
+        "value": "canonical.json",
+        "expected": true
+      }
+    },
+    {
+      "check": "path_artifacts_canonical.json",
+      "status": "PASS",
+      "detail": {
+        "value": "artifacts/canonical.json",
+        "expected": true
+      }
+    },
+    {
+      "check": "path__canonical.json",
+      "status": "PASS",
+      "detail": {
+        "value": "/canonical.json",
+        "expected": false
+      }
+    },
+    {
+      "check": "path_._canonical.json",
+      "status": "PASS",
+      "detail": {
+        "value": "./canonical.json",
+        "expected": false
+      }
+    },
+    {
+      "check": "path_artifacts_.._canonical.json",
+      "status": "PASS",
+      "detail": {
+        "value": "artifacts/../canonical.json",
+        "expected": false
+      }
+    },
+    {
+      "check": "path_artifacts_._canonical.json",
+      "status": "PASS",
+      "detail": {
+        "value": "artifacts/./canonical.json",
+        "expected": false
+      }
+    },
+    {
+      "check": "path_artifacts__canonical.json",
+      "status": "PASS",
+      "detail": {
+        "value": "artifacts//canonical.json",
+        "expected": false
+      }
+    },
+    {
+      "check": "path_artifacts_",
+      "status": "PASS",
+      "detail": {
+        "value": "artifacts/",
+        "expected": false
+      }
+    },
+    {
+      "check": "path_artifacts_canonical.json",
+      "status": "PASS",
+      "detail": {
+        "value": "artifacts\\canonical.json",
+        "expected": false
+      }
+    },
+    {
+      "check": "path_empty",
+      "status": "PASS",
+      "detail": {
+        "value": "",
+        "expected": false
+      }
+    },
+    {
+      "check": "single_component_artifact_record_accept",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "traversal_artifact_record_reject",
+      "status": "PASS",
+      "detail": null
+    }
+  ]
+}

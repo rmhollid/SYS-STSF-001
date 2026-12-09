@@ -1,0 +1,21 @@
+IDENTIFIER: SPL-CMP-001
+VERSION: 0.1.2
+STATUS: DRAFT
+NAME: STSF_COMPONENT_LAYER_EXECUTION_BINDING
+PARENT_STD: STD-CMP-001_v0.1.2
+PRG_BINDING: PRG-CMP-001_v0.1.2
+
+PURPOSE:
+Defines the SPL-side execution binding for CMP components in the STSF core root model.
+
+EXECUTION RULE:
+CMP execution is local, deterministic, manifest-visible, and subordinate to STD, PRG, and SPL authority.
+
+MINIMUM OPERATIONS:
+- describe component authority;
+- validate required CMP bindings;
+- report missing bindings;
+- avoid undeclared mutation.
+
+STATUS:
+Draft core binding for the corrected std/prg/spl/cmp root model.

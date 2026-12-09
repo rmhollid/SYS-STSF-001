@@ -1,0 +1,35 @@
+PRG RUNTIME BINDING PROFILE
+IDENTIFIER: PRG-RUNTIME-BINDING-001
+VERSION: 0.1.0
+STATUS: PROVISIONAL_FUNCTIONAL_RECONSTRUCTION
+AUTHOR: Robert Michael Holliday
+
+PURPOSE
+Bind accepted SPL canonical IR to the package-local reference runtime.
+
+ELIGIBILITY
+Execution requires:
+- accepted source or verified canonical IR
+- supported SPL language profile
+- supported IR schema
+- valid IR hash
+- explicit entry name
+- positional arguments
+- exact HostRegistry bindings for every reached external verified call
+
+RUNTIME SURFACES
+- ModuleState: declared state only
+- HostRegistry: explicit host callables only
+- common functions: exact package catalog only
+- evaluator: deterministic tree walk
+
+FORBIDDEN
+- arbitrary Python evaluation
+- file/network/subprocess access from SPL source
+- hidden global mutable state
+- undeclared host functions
+- unbounded control flow
+- execution of malformed or unverified IR
+
+RESULT
+The runtime returns status, module, entry, result, final state, and ordered output.

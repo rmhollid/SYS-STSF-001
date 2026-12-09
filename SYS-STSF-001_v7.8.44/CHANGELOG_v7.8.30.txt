@@ -1,0 +1,14 @@
+SYS-STSF-001 / VERSION 7.8.30 / REVIEW
+DATE: 2026-10-09
+BASELINE: SYS-STSF-001_v7.8.29_REVIEW_R01_CANONICAL_CONTRACT.tar.gz
+SCOPE: R-02; Section 8.10 reference correction in core STD.
+
+- Corrected defect identity cross-reference from Section 6.8 to 7.3.
+- Preserved defect record schema and exact key order of Section 7.3.
+- Did not alter SHA-256 derivation or DEFECT- prefix rules.
+- Incremented exact-version STD self-hosting constants to 7.8.30.
+- Preserved Section 10.14 printable-page requirement unchanged.
+- Preserved all R-01 canonicalization and schema requirements.
+- Root descriptor and manifests reflect review package identity.
+- Kernel, PRG, SPL, validator and dependent STD not reconstructed.
+- No production or independent version-local compliance claim.

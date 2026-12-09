@@ -1,0 +1,22 @@
+{
+  "package_version": "STSF_SOURCE_v0.1.20",
+  "repair_target": "Expand shallow SPL parent standard only",
+  "authority_state": "TOOLKIT_BUILT_ARTIFACT",
+  "changes": [
+    "std/STD-SPL-001_v0.2.0.txt added",
+    "std/STD-SPL-001_v0.1.0.txt removed",
+    "prg/PRG-SPL-001_v0.1.1.py added",
+    "prg/PRG-SPL-001_v0.1.0.py removed",
+    "spl/SPL-SPL-001_v0.1.1.txt added",
+    "spl/SPL-SPL-001_v0.1.0.txt removed",
+    "registry/PARENT_STANDARD_REGISTRY.json updated",
+    "read me.txt updated",
+    "CHANGELOG_v0.1.20.txt added"
+  ],
+  "scope_exclusions": [
+    "CMP expansion",
+    "additional validator logic",
+    "full SPL-native runtime claim"
+  ],
+  "ask_decision": "user selected CTI highest-scoring suggestion: Expand the shallow SPL parent standard only"
+}

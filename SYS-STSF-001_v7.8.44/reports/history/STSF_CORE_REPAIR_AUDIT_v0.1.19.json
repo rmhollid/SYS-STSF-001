@@ -1,0 +1,21 @@
+{
+  "report_id": "STSF_CORE_REPAIR_AUDIT_v0.1.19",
+  "package": "STSF_SOURCE_v0.1.19",
+  "repair_target": "Expand the shallow PRG parent standard only",
+  "authority_state": "PACKAGE_INTEGRATED_CHANGE",
+  "changes": [
+    "std/STD-PRG-001_v0.2.0.txt",
+    "prg/PRG-PRG-001_v0.1.1.py",
+    "registry/PARENT_STANDARD_REGISTRY.json",
+    "read me.txt",
+    "CHANGELOG_v0.1.19.txt"
+  ],
+  "scope_note": "No SPL or CMP parent-standard content was expanded in this repair.",
+  "validation_status": "PASS",
+  "validation": {
+    "root_entrypoints": "PASS",
+    "manifest_sha256": "PASS",
+    "std_validate_self_test": "PASS",
+    "runtime_residue": "PASS"
+  }
+}

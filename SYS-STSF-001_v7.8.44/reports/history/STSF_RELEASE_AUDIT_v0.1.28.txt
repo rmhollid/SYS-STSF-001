@@ -1,0 +1,25 @@
+STSF_SOURCE_v0.1.28 RELEASE AUDIT
+STATUS: PASS_PENDING_FINAL_ARCHIVE_VERIFICATION
+CTI_STATUS: VALIDATED_DECISION_SUPPORT_ONLY
+
+GOVERNING AUTHORITY
+- STD-STSF-004 remains authority version 7.8.23 with STATUS REVIEW.
+- This reconstruction repairs an incomplete logical interface contract without changing intended STSF authority semantics.
+
+THIRD DEFECT REPAIR
+- IFACE_VALIDATE_SOURCE_SYSTEM receives all validation-required authority text and evaluation fields explicitly.
+- The logical interface does not dereference host paths, consult a working directory, or use undeclared external context.
+- A root-path command remains only as a bounded adapter that captures the closed input before logical validation.
+- Parent-standard text is passed to IFACE_VALIDATE_DOCUMENT with the supplied target_stsf_version and archival_mode.
+- Bound authority content is checked against its inventory role and supplied SHA-256 value.
+
+SCOPE CONTROL
+- Active governing standard repaired: 1 file, mirrored in the included validator package.
+- Active PRG, SPL, and CMP family authority documents changed: 0.
+- Included validator package authority remains 0.1.5; its active implementation increments to 0.1.7.
+- SPL semantic validation completeness is not claimed by this repair and remains a later defect.
+- CTI provided validated decision support only; DVA alone shall perform archive mutation.
+
+PUBLICATION CONDITION
+- DVA inspect, plan, apply, and independent verify shall PASS.
+- The DVA-produced archive shall pass manifest, native package, direct-input regression, exact-scope, and residue verification.

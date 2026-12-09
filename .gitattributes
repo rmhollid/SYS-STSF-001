@@ -17,3 +17,4 @@
 # Preserve the bytes covered by the source package manifest.
 /SYS-STSF-001_v7.8.42/** -text !eol
 /SYS-STSF-001_v7.8.43/** -text !eol
+/SYS-STSF-001_v7.8.44/** -text !eol

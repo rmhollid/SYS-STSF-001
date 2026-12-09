@@ -1,0 +1,19 @@
+STSF_SOURCE_v0.1.43 CHANGELOG
+DATE: 2026-08-05
+SCOPE: nested package manifest protection and recursive verification
+
+CORRECTED
+- The root MANIFEST.sha256 now excludes only itself and protects every nested MANIFEST.sha256 file.
+- Every nested manifest discovered under the core must be registered in TOOLS_REGISTRY.json.
+- Each registered tool manifest is independently verified against exact package coverage and file hashes.
+- The bundled validator manifest builder and verifier now exclude only the exact selected manifest and enforce exact coverage.
+- Adversarial regressions cover nested-manifest tampering, nested-package tampering, incomplete nested coverage, and unregistered manifests.
+
+CHANGED
+- STSF root program: PRG-STSF-CORE-001 v0.1.20 -> v0.1.21.
+- STSF root SPL binding: SPL-STSF-CORE-001 v0.2.6 -> v0.2.7.
+- Validator runtime: PRG-VALIDATE-001 v0.1.18 -> v0.1.19.
+
+UNCHANGED AUTHORITY
+- STD-STSF-004 remains v7.8.23.
+- STD-VALIDATE-001 remains v0.1.5.

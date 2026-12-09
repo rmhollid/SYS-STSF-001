@@ -1,0 +1,25 @@
+{
+  "report_id": "STSF_CORE_REPAIR_AUDIT_v0.1.17",
+  "package": "STSF_SOURCE_v0.1.17",
+  "repair": "Disable Python bytecode generation in all root entrypoints",
+  "authority": "User selected ASK option 2",
+  "files_changed": [
+    "stsf.py",
+    "std.py",
+    "prg.py",
+    "spl.py",
+    "cmp.py",
+    "read me.txt",
+    "CHANGELOG_v0.1.17.txt",
+    "registry/PARENT_STANDARD_REGISTRY.json",
+    "registry/TOOLS_REGISTRY.json"
+  ],
+  "expected_result": "Governed validation does not create __pycache__ directories or .pyc files.",
+  "status": "VALIDATED",
+  "validation": {
+    "root_entrypoints": "PASS",
+    "tool_self_test": "PASS",
+    "manifest": "PASS",
+    "cache_residue": "NONE"
+  }
+}

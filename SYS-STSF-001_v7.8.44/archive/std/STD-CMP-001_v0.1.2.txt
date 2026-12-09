@@ -1,0 +1,83 @@
+IDENTIFIER: STD-CMP-001
+VERSION: 0.1.2
+STATUS: DRAFT
+AUTHOR: Robert Michael Holliday
+AUTHORITATIVE_BODY: STSF_GOVERNANCE_AUTHORITY
+LAST_UPDATED: 2026-06-18
+COMPATIBILITY: STSF==7.8.23
+NAME: STSF_COMPONENT_LAYER_PARENT_STANDARD
+DOCUMENT_CLASS: STSF_CORE_PARENT_STANDARD
+PARENT: STD-STSF-004
+LAYER: CMP
+
+1. PURPOSE
+STD-CMP-001 defines the CMP layer for the self-contained and self-hosting STSF root system.
+CMP means component. A component is a callable, replaceable, auditable unit that supports STSF operation under STD, PRG, and SPL authority.
+
+2. AUTHORITY ORDER
+CMP is not an independent authority layer.
+CMP is below the core authority chain:
+
+STD -> PRG -> SPL -> CMP
+
+STD defines what is true and allowed.
+PRG maps STD authority into named functions.
+SPL defines the execution language and runtime form.
+CMP exposes callable components that operate only inside the authority boundary above them.
+
+3. ROOT PLACEMENT
+A compliant STSF root MAY include a root executable entrypoint named cmp.py.
+The root cmp.py file is the operator-facing CMP entrypoint.
+The CMP parent standard MUST be stored under std/ as STD-CMP-001_vX.Y.Z.txt.
+The CMP program mapping MUST be stored under prg/ as PRG-CMP-001_vX.Y.Z.py.
+The CMP SPL binding MUST be stored under spl/ as SPL-CMP-001_vX.Y.Z.txt.
+
+4. COMPONENT RULE
+A CMP component is valid only when all of the following are true:
+- it has a STD authority source or parent standard reference;
+- it has a PRG function map or approved callable binding;
+- it has a SPL execution description or runtime binding;
+- it is listed in MANIFEST.json;
+- it is covered by MANIFEST.sha256;
+- it can be validated without network access;
+- it does not require undeclared external state.
+
+5. SELF-HOSTING RULE
+CMP exists to let the STSF system operate on itself.
+A CMP component MAY inspect, validate, package, report, repair, or execute approved local system functions.
+A CMP component MUST NOT change STD, PRG, SPL, validation, reports, manifests, or other CMP material without producing an auditable result.
+
+6. MINIMUM CORE COMPONENT SURFACES
+The core CMP layer SHOULD support these surfaces:
+- manifest verification;
+- package shape validation;
+- standards registry inspection;
+- root entrypoint inspection;
+- local report generation;
+- repair queue support;
+- deterministic packaging;
+- offline self-test.
+
+7. PROHIBITED CMP BEHAVIOR
+CMP MUST NOT:
+- override STD authority;
+- invent new parent standards without a recorded repair action;
+- execute network-dependent validation as a core requirement;
+- mutate files without updating manifests and reports;
+- hide generated files from MANIFEST.json;
+- treat draft components as production-ready.
+
+8. VALIDATION REQUIREMENTS
+A valid CMP repair or addition MUST produce:
+- updated file content;
+- updated MANIFEST.json;
+- updated MANIFEST.sha256;
+- a validation report under validation/ or reports/;
+- a clear version increment.
+
+9. CURRENT CORE STATUS
+STD-CMP-001_v0.1.2 is a draft parent standard added to align STSF core with the corrected root model:
+std.py, prg.py, spl.py, cmp.py, std/, prg/, spl/, validation/, reports/.
+
+10. TRACEABILITY
+This standard traces to the user-corrected STSF root model and to the STSF self-contained/self-hosting requirement.

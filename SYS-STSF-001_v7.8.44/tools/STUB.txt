@@ -1,0 +1,2 @@
+Purpose: Preserve the required tools directory in Git checkouts.
+No external tools are registered. This file defines no governing authority or executable behavior.

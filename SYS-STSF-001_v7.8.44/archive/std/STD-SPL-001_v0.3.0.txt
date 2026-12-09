@@ -1,0 +1,204 @@
+# 1. DOCUMENT_METADATA
+NAME: STSF_LANGUAGE_LAYER_PARENT_STANDARD
+CATEGORY: PARENT_STANDARD
+IDENTIFIER: STD-SPL-001
+VERSION: 0.3.0
+STATUS: DRAFT
+AUTHOR: Robert Michael Holliday
+AUTHORITATIVE_BODY: STSF_GOVERNANCE_AUTHORITY
+LAST_UPDATED: 2026-06-18
+COMPATIBILITY: STSF==7.8.23
+PROFILE_CLAIMS: ["STSF_BASE_PROFILE"]
+
+# 2. PURPOSE_SCOPE
+STD-SPL-001 defines the parent standard for the SPL layer inside the self-contained STSF root system.
+
+SPL is the language and runtime-binding layer below STD and PRG. It does not create governing truth and it does not override PRG mappings. Its purpose is to express approved PRG functions in a bounded executable or interpretable language surface that can be validated, audited, and hosted by the STSF system.
+
+This standard governs:
+- SPL artifacts in spl/
+- SPL language-binding files
+- SPL runtime-binding descriptions
+- SPL bootstrap surfaces
+- SPL conformance expectations
+- SPL traceability to PRG and STD authority
+- SPL validation and failure behavior
+
+# 3. DEFINITIONS
+SPL:
+The self-hosting language/runtime expression layer used by approved PRG material.
+
+SPL ARTIFACT:
+A file or package under spl/ that describes, constrains, or expresses the executable language/runtime behavior for one registered STSF family.
+
+LANGUAGE BINDING:
+The SPL artifact that binds a PRG surface to a language/runtime expression.
+
+RUNTIME BINDING:
+The SPL description of how an approved PRG function may be evaluated, interpreted, executed, or made callable.
+
+BOOTSTRAP SURFACE:
+The minimum SPL material allowed to exist before the full SPL runtime is available.
+
+STAGE-0 EXCEPTION:
+A temporary bootstrap allowance needed so SPL can validate or describe itself before complete SPL execution exists.
+
+SPL AUTHORITY BOUNDARY:
+The rule that SPL may execute or express only what STD authorizes and PRG maps.
+
+# 4. SYSTEM_OVERVIEW
+The STSF root is layered as:
+
+std -> prg -> spl -> cmp
+
+STD defines parent authority. PRG maps that authority into callable program/function surfaces. SPL supplies the language/runtime binding used by those PRG surfaces. CMP supplies callable components under the already-governed STD/PRG/SPL chain.
+
+SPL is therefore a derived layer. It is required for self-hosting execution, but it is not allowed to invent parent authority, widen scope, silently activate draft behavior, or bypass validation gates.
+
+# 5. ARCHITECTURE
+## 5.1 SPL_LAYER_POSITION
+SPL SHALL sit below PRG and above CMP.
+
+`registry/PARENT_STANDARD_REGISTRY.json` is the single canonical family registry. No separated authority, family, layer, or active-artifact registry may replace or compete with it.
+
+SPL SHALL depend on:
+- a parent STD standard
+- an active PRG binding
+- a registered family entry in registry/PARENT_STANDARD_REGISTRY.json
+
+## 5.2 SPL_ARTIFACT_REQUIREMENTS
+Each SPL artifact SHALL provide:
+- identifier
+- version
+- status
+- parent STD reference
+- parent PRG reference
+- family name
+- purpose
+- authority boundary
+- language/runtime binding statement
+- validation expectations
+
+## 5.3 SPL_SELF_HOSTING_REQUIREMENT
+SPL SHALL support the long-term goal of expressing the language/runtime behavior needed to validate and host the STSF system.
+
+Self-hosting SHALL NOT permit uncontrolled mutation, hidden execution, background execution, or authority escalation.
+
+## 5.4 BOOTSTRAP_RULE
+Bootstrap material MAY exist as stage-0 SPL where needed.
+
+Stage-0 SPL SHALL be clearly marked and SHALL remain bounded to:
+- inspection
+- validation
+- traceability
+- deterministic local execution
+- transition toward governed SPL expression
+
+## 5.5 AUTHORITY_CHAIN
+An SPL artifact is valid only when the authority chain is complete:
+
+STD parent -> PRG mapping -> SPL binding -> validation evidence
+
+# 6. INTERFACE_DEFINITIONS
+Required SPL interfaces are:
+
+IFACE_SPL_DESCRIBE:
+Emits the SPL layer purpose and available bindings.
+
+IFACE_SPL_LIST:
+Lists registered SPL artifacts.
+
+IFACE_SPL_VALIDATE:
+Validates SPL artifact presence, naming, binding traceability, and authority references.
+
+IFACE_SPL_BINDING_RESOLVE:
+Resolves a family to its SPL language binding through the parent-standard registry.
+
+IFACE_SPL_CONFORMANCE_CHECK:
+Checks whether a language/runtime binding stays inside its STD and PRG authority boundary.
+
+# 7. DATA_MODELS
+SPLBindingRecord SHALL include:
+- binding_id
+- family_id
+- spl_identifier
+- spl_version
+- parent_std_ref
+- parent_prg_ref
+- runtime_surface
+- bootstrap_state
+- validation_command
+- status
+
+SPLAuthorityRecord SHALL include:
+- spl_artifact_ref
+- std_authority_ref
+- prg_mapping_ref
+- authority_boundary
+- allowed_operations
+- prohibited_operations
+- validation_status
+
+SPLBootstrapRecord SHALL include:
+- bootstrap_id
+- stage
+- exception_reason
+- allowed_scope
+- exit_condition
+- validation_status
+
+# 8. ALGORITHMIC_FORMALISM
+SPL validation SHALL follow this sequence:
+
+1. Locate registry/PARENT_STANDARD_REGISTRY.json.
+2. Resolve each registered family.
+3. Confirm each family has one active SPL language binding.
+4. Confirm each SPL binding references or is registered with a parent STD standard.
+5. Confirm each SPL binding references or is registered with a parent PRG mapping.
+6. Reject missing, duplicate, or path-escaping bindings.
+7. Check bootstrap exceptions are explicitly marked when present.
+8. Emit PASS only when the SPL surface is complete for the current package scope.
+
+# 9. DEPENDENCIES
+DEPENDS_ON: STD-STSF-004_v7.8.23
+DEPENDS_ON: STD-PRG-001_v0.3.0
+DEPENDS_ON: registry/PARENT_STANDARD_REGISTRY.json
+
+# 10. CONSTRAINTS
+SPL SHALL NOT:
+- override STD authority
+- invent active PRG mappings
+- activate draft behavior as production behavior
+- silently mutate source files during validation
+- create hidden runtime residue during governed validation
+- bypass root package manifest validation
+- describe unsupported behavior as self-hosted production readiness
+
+# 11. FAILURE_MODES
+SPL_PARENT_STD_MISSING
+SPL_PARENT_PRG_MISSING
+SPL_BINDING_MISSING
+SPL_BINDING_DUPLICATE
+SPL_AUTHORITY_BOUNDARY_VIOLATION
+SPL_BOOTSTRAP_EXCEPTION_UNDECLARED
+SPL_RUNTIME_RESIDUE_CREATED
+SPL_VALIDATION_INCOMPLETE
+
+# 12. SECURITY_CONSIDERATIONS
+SPL can become an execution path. Therefore SPL material must remain explicit, auditable, local, deterministic, and bounded by STD and PRG authority. SPL validation must fail closed when authority references are missing or contradictory.
+
+# 13. VALIDATION_CRITERIA
+A conforming SPL parent implementation shall demonstrate:
+- all registered families have SPL bindings
+- SPL bindings are traceable to STD and PRG authority
+- no duplicate active SPL binding exists for a family
+- root validation does not generate runtime residue
+- bootstrap exceptions are marked when used
+- manifest validation passes after SPL changes
+
+# 14. IMPLEMENTATION_GUIDELINES
+SPL files should be readable by an average operator and simple enough to validate without a full runtime. Avoid opaque language claims. Prefer deterministic text and explicit registry references before complex execution behavior.
+
+# 15. VERSIONING_POLICY
+v0.1.0: Seed parent placeholder.
+v0.2.0: Expanded draft parent standard defining SPL authority, binding, bootstrap, validation, failure, and self-hosting constraints.

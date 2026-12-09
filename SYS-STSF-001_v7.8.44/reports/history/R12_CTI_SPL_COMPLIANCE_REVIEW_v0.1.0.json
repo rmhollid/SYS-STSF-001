@@ -1,0 +1,10 @@
+{
+  "artifact": "CTI_SPL_COMPLIANCE_REVIEW_v0.1.0",
+  "cti_standard": "STD-CTI-001_v3.2.1",
+  "cti_run_status": "VALIDATED",
+  "validation_status": "VALIDATED",
+  "mutation_authorized": false,
+  "execution_authorized": false,
+  "decision": "Require source-system COMPLIANT classification to include SPL document COMPLIANT classification.",
+  "scope": "decision support only; no mutation authority"
+}

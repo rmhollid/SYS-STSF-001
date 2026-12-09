@@ -1,0 +1,17 @@
+SYS-STSF-001 / VERSION 7.8.32 / REVIEW_INCOMPLETE
+DATE: 2026-11-29
+BASELINE: v7.8.31 R07 / F01
+SCOPE: R08 / F02 release identity and manifest admission only.
+
+- Package revision 7.8.32 remains governed by core STD 7.8.31.
+- Kernel admission checks manifest, root, descriptor, primary STD,
+  family registry, root profile and included-tools registry identities.
+- Four family operators pin kernel bytes before using its admission.
+- Retain exact root/nested manifest checks and fail-before-execution.
+- Preserve the old profile, status and F01 test as historical material.
+- Adapt F01 test version bookkeeping; preserve all contract assertions.
+- Repair old nested-manifest test fixture identity; retain its assertions.
+- Add direct identity-admission tests, including malformed identity data.
+- All non-operator PRG/SPL/CMP/validator implementation bytes unchanged.
+
+LIMIT: F03-F09 remain open. No complete conformance or certification.

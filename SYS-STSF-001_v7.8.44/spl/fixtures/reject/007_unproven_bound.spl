@@ -1,0 +1,7 @@
+module invalid.bound;
+export { main };
+const VALUES: List[Int] = [1, 2, 3];
+effect fn main() -> Unit {
+    bounded[2] for item in VALUES { () ; }
+    return ();
+}

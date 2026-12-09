@@ -1,0 +1,1 @@
+PASS: STSF source package shape is valid.

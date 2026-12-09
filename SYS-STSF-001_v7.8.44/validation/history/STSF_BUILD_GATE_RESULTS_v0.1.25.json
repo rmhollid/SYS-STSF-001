@@ -1,0 +1,106 @@
+{
+  "package": "STSF_SOURCE_v0.1.25",
+  "generated_at": "2026-08-04",
+  "status": "PASS",
+  "cti_status": "CTI_EXTERNAL_UNAVAILABLE",
+  "evidence_phase": "PRE_FINAL_SEAL_SOURCE_STATE",
+  "self_reference_note": "This record is manifest-covered. Final sealed-archive validation is emitted as an external independent report after DVA application and archive verification.",
+  "results": [
+    {
+      "gate": "MANIFEST_VALIDATION",
+      "status": "PASS",
+      "command": null,
+      "returncode": null,
+      "execution_blocked": false
+    },
+    {
+      "gate": "ROOT_SAFETY",
+      "status": "PASS",
+      "command": null,
+      "returncode": null,
+      "execution_blocked": null
+    },
+    {
+      "gate": "PARENT_REGISTRY_VALIDATION",
+      "status": "PASS",
+      "command": null,
+      "returncode": null,
+      "execution_blocked": null
+    },
+    {
+      "gate": "PRG_STATIC_VALIDATION",
+      "status": "PASS",
+      "command": null,
+      "returncode": null,
+      "execution_blocked": null
+    },
+    {
+      "gate": "STD_VALIDATION",
+      "status": "PASS",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "/mnt/data/_design_stsf_source_v0.1.25/STSF_SOURCE_v0.1.25/std.py",
+        "validate"
+      ],
+      "returncode": 0,
+      "execution_blocked": null
+    },
+    {
+      "gate": "PRG_VALIDATION",
+      "status": "PASS",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "/mnt/data/_design_stsf_source_v0.1.25/STSF_SOURCE_v0.1.25/prg.py",
+        "validate"
+      ],
+      "returncode": 0,
+      "execution_blocked": null
+    },
+    {
+      "gate": "SPL_VALIDATION",
+      "status": "PASS",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "/mnt/data/_design_stsf_source_v0.1.25/STSF_SOURCE_v0.1.25/spl.py",
+        "validate"
+      ],
+      "returncode": 0,
+      "execution_blocked": null
+    },
+    {
+      "gate": "CMP_RUNTIME_TESTS",
+      "status": "PASS",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "/mnt/data/_design_stsf_source_v0.1.25/STSF_SOURCE_v0.1.25/cmp/tests/test_cmp_cli.py"
+      ],
+      "returncode": 0,
+      "execution_blocked": null
+    },
+    {
+      "gate": "CORE_SECURITY_TESTS",
+      "status": "PASS",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "/mnt/data/_design_stsf_source_v0.1.25/STSF_SOURCE_v0.1.25/validation/tests/test_core_security.py"
+      ],
+      "returncode": 0,
+      "execution_blocked": null
+    },
+    {
+      "gate": "NORMALIZATION",
+      "status": "PASS",
+      "command": null,
+      "returncode": null,
+      "execution_blocked": null
+    },
+    {
+      "gate": "RESIDUE",
+      "status": "PASS",
+      "command": null,
+      "returncode": null,
+      "execution_blocked": null
+    }
+  ],
+  "errors": []
+}

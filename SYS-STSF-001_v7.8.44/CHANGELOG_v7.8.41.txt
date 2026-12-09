@@ -1,0 +1,1 @@
+R17: reconstruct eight SPL support documents and their active language family references, preserve historical source provenance, and validate all explicit support-document authority links.
