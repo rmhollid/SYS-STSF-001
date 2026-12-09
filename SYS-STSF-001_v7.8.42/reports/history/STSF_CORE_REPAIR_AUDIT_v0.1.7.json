@@ -1,0 +1,37 @@
+{
+  "artifact_sha256": "7cb03fb44ef56a9dbe18f5ffc3cdca2d6f0cfcd6510934153349e94cf2d1b703",
+  "created_utc": "2026-06-10T01:13:02Z",
+  "cti_non_claim": "CTI-003 v0.1.41 is a release-candidate/draft support tool and not production authority.",
+  "cti_review_result": {
+    "ask_status": "CONTINUE",
+    "boundary_status": "CLEAR",
+    "contradiction_status": "NONE",
+    "status": "PASS",
+    "valid": true
+  },
+  "cti_runtime_execution": "performed using PRG-CTI-003_v0.1.41.py run-text",
+  "primary_blockers_repaired": [
+    "unsupported DOCUMENT_METADATA fields under active STSF schema",
+    "unsupported STSF_SELF_CONTAINED_SOURCE_SYSTEM_PROFILE in PROFILE_CLAIMS",
+    "missing CANONICAL_CURRENT_STATE_ARTIFACTS metadata list",
+    "self-hosting identity mismatch against active STSF validator 7.8.17"
+  ],
+  "repair_actions": [
+    "reconstructed core standard metadata to active STSF==7.8.17 allowed field set",
+    "moved source-system package concepts out of metadata authority and into implementation guidance",
+    "updated package PRG trace to point at repaired core standard file",
+    "preserved existing SPL draft unchanged"
+  ],
+  "report_id": "STSF_CORE_REPAIR_AUDIT",
+  "report_version": "0.1.7",
+  "source_package": "STSF_SOURCE_v0.1.6",
+  "successor_package": "STSF_SOURCE_v0.1.7",
+  "support_cti_bundle": "CTI-003_SOURCE_BUNDLE_v0.1.41",
+  "validation_result": {
+    "canonical_hash": "6008d36546b493f03353d7ce4e84166237353f5effc868cf091149fe2ca10805",
+    "compliance": "COMPLIANT",
+    "defect_count": 0,
+    "exact_version": "EXACT_VERSION",
+    "validity": "VALID"
+  }
+}

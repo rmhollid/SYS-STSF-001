@@ -1,0 +1,24 @@
+STSF_SOURCE_v0.1.32 RELEASE AUDIT
+STATUS: PASS_PENDING_FINAL_ARCHIVE_VERIFICATION
+CTI_STATUS: VALIDATED_DECISION_SUPPORT_ONLY
+
+GOVERNING AUTHORITY
+- STD-STSF-004 remains authority version 7.8.23 with STATUS REVIEW.
+- This reconstruction repairs only machine-readable text grammar determinism.
+
+SEVENTH DEFECT REPAIR
+- Subsection labels and titles have one complete production.
+- Metadata and intrinsic-record values use closed first-token lexical dispatch.
+- Candidate bodies and field indentation are exact.
+- The candidate-parse space is one ordered sequence; heuristic tie resolution is forbidden.
+
+SCOPE CONTROL
+- UTF-8 byte/string interface consistency is unchanged and remains the next separate defect.
+- Active PRG, SPL, and CMP family standards and runtimes changed: 0.
+- Included validator authority remains 0.1.5; its active implementation increments to 0.1.11.
+- CTI supplied validated decision support and no mutation authority.
+- DVA alone shall mutate the verified baseline archive.
+
+PUBLICATION CONDITION
+- DVA inspect, plan, apply, and independent verify shall PASS.
+- The DVA-produced archive shall pass manifest, native package, regression, exact-scope, and residue verification.

@@ -4,11 +4,13 @@ Official repository for the STSF source system.
 
 ## Repository state
 
-**PRE-IMPORT**
+The STSF source package is [SYS-STSF-001 v7.8.42](SYS-STSF-001_v7.8.42/).
+See the [operator guide](SYS-STSF-001_v7.8.42/read%20me.txt) for entry points and
+the [release changelog](SYS-STSF-001_v7.8.42/CHANGELOG_v7.8.42.txt) for changes.
 
-The canonical STSF source package has not yet been imported into this repository. This repository is prepared to receive a verified source archive without rewriting its authoritative contents.
+Archive SHA-256
 
-No STSF compliance claim is made by this repository scaffold.
+`94c6842ca116b70f5c984877b0d4313c1f45761180abdbcf3a03ef8dbd917a2e`
 
 ## Access and licensing
 
@@ -24,7 +26,7 @@ This repository is therefore source-available under a noncommercial-use model; t
 
 Repository-maintenance files under `.github/`, along with `.gitignore`, `.gitattributes`, and repository policy documents are stewardship surfaces only. They do not define, replace, extend, or override STSF authority.
 
-After import, authoritative source-system content is determined by the verified package itself, including its STD, PRG, SPL, source-system binding, manifests, and operator entry surfaces.
+Authoritative source-system content is determined by the verified package itself, including its STD, PRG, SPL, source-system binding, manifests, and operator entry surfaces.
 
 ## Import gate
 
@@ -37,5 +39,3 @@ Before a source archive is accepted:
 5. Validate source-system bindings and required authority containers.
 6. Record the imported package version and digest.
 7. Run repository checks before treating the import as accepted.
-
-The public-facing repository description will be updated after the verified source package is imported.

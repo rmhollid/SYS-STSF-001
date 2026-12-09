@@ -1,0 +1,23 @@
+STSF_SOURCE_v0.1.31 RELEASE AUDIT
+STATUS: PASS_PENDING_FINAL_ARCHIVE_VERIFICATION
+CTI_STATUS: NOT_INVOKED_DETERMINISTIC_REPAIR
+
+GOVERNING AUTHORITY
+- STD-STSF-004 remains authority version 7.8.23 with STATUS REVIEW.
+- This reconstruction repairs only canonical JSON escaping, Unicode, key ordering, integer, and numeric-domain determinism.
+
+SIXTH DEFECT REPAIR
+- Canonical strings preserve Unicode scalar-value sequences without normalization.
+- Exact escaping is defined for quotation mark, reverse solidus, C0 control characters, and direct UTF-8 emission.
+- Surrogates and floating-point values are rejected.
+- Canonical object key comparison and mandated key-order exceptions are explicit.
+
+SCOPE CONTROL
+- Machine-readable text grammar completeness is unchanged and remains the next separate defect.
+- Active PRG, SPL, and CMP family standards and runtimes changed: 0.
+- Included validator authority remains 0.1.5; its active implementation increments to 0.1.10.
+- DVA alone shall mutate the verified baseline archive.
+
+PUBLICATION CONDITION
+- DVA inspect, plan, apply, and independent verify shall PASS.
+- The DVA-produced archive shall pass manifest, native package, regression, exact-scope, and residue verification.

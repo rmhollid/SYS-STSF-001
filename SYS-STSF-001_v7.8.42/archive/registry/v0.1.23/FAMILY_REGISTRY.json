@@ -1,0 +1,32 @@
+{
+  "registry_id": "FAMILY_REGISTRY",
+  "version": "0.1.0",
+  "package_version": "STSF_SOURCE_v0.1.23",
+  "families": {
+    "STSF": {
+      "std": "std/STD-STSF-004_v7.8.23_reconstructed.txt",
+      "prg": "prg/PRG-STSF-CORE-001_v0.1.14.py",
+      "spl": "spl/SPL-STSF-CORE-001_v0.2.1.txt",
+      "entrypoint": "stsf.py"
+    },
+    "PRG": {
+      "std": "std/STD-PRG-001_v0.3.0.txt",
+      "prg": "prg/PRG-PRG-001_v0.2.0.py",
+      "spl": "spl/SPL-PRG-001_v0.2.1.txt",
+      "entrypoint": "prg.py"
+    },
+    "SPL": {
+      "std": "std/STD-SPL-001_v0.2.1.txt",
+      "prg": "prg/PRG-SPL-001_v0.2.0.py",
+      "spl": "spl/SPL-SPL-001_v0.2.1.txt",
+      "entrypoint": "spl.py"
+    },
+    "COMPUTE": {
+      "std": "std/STD-COMPUTE-001_v1.0.0.txt",
+      "prg": "prg/PRG-COMPUTE-001_v0.1.0.py",
+      "spl": "spl/SPL-COMPUTE-PYTHON-001_v0.1.0.txt",
+      "entrypoint": "cmp.py",
+      "adapter": "cmp/compute"
+    }
+  }
+}

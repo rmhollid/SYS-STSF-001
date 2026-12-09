@@ -1,0 +1,4 @@
+module invalid.record_case;
+export { main };
+record Pair { left: Int, right: Int }
+pure fn main() -> Pair { return Pair { left: 1 }; }

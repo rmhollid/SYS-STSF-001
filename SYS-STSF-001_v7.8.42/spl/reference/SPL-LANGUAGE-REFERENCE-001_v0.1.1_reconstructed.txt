@@ -1,0 +1,311 @@
+SPL LANGUAGE REFERENCE
+IDENTIFIER: SPL-LANGUAGE-REFERENCE-001
+VERSION: 0.1.1
+STATUS: RECONSTRUCTED_DRAFT
+AUTHOR: Robert Michael Holliday
+GOVERNED_BY: std/STD-SPL-001_v0.4.2.txt
+IMPLEMENTED_BY: prg/PRG-SPL-001_v0.3.3.py
+LANGUAGE_PROFILE: SPL_CORE_1.0_RECONSTRUCTED
+
+1. RECONSTRUCTION NOTICE
+
+This is a functional reconstruction derived from recovered PRG-SPL-001 v0.4.0 language-specification material and PRG-SPL-SYS-001 v1.0.0 architecture material. It is not the unrecovered PRG-SPL-001 v0.6.0, v0.7.0, or v0.7.1 artifact.
+
+The reference is complete for the implemented reconstructed core. Unsupported forms are rejected rather than assigned implementation-defined meaning.
+
+2. LANGUAGE PURPOSE
+
+SPL is a deterministic, explicit, bounded language for governed program logic. It emphasizes visible authority, visible effects, explicit state, deterministic parsing, source-order name resolution, bounded iteration, and validation-first behavior.
+
+3. SOURCE UNIT
+
+A source file contains exactly one module:
+
+module qualified.name;
+
+The canonical order is:
+1. module declaration
+2. imports
+3. exports
+4. declarations
+
+Import form:
+import spl.core.math { abs, clamp };
+
+Export form:
+export { main, Status };
+
+Wildcard imports, import aliases, re-exports, and interleaving of imports/exports/declarations are not supported.
+
+4. LEXICAL MODEL
+
+Identifiers match:
+[A-Za-z_][A-Za-z0-9_]*
+
+Keywords:
+module import export type record enum state const let pure effect fn validate require ensure if then else match case bounded for in return reject true false None Some Int Bool String Unit List Option external verified
+
+Integer literals are unsigned decimal tokens. Negative integers use unary `-`. Leading zeroes are rejected except for `0`.
+
+String literals use double quotes. Permitted escapes are:
+\\  \"  \n  \r  \t
+
+Line comments begin with `//`.
+Block comments use `/* ... */` and may not nest.
+
+5. TYPE SYSTEM
+
+Primitive types:
+- Int
+- Bool
+- String
+- Unit
+
+Composite forms:
+- List[T]
+- Option[T]
+- named type aliases
+- nominal records
+- nominal enums
+
+Type aliases are transparent.
+Records and enums are nominal.
+
+Unsupported types include floats, maps, sets, tuples, unrestricted unions, references, pointers, and user-defined generics.
+
+Comparable types:
+- Int, Bool, String, Unit
+- enums
+- Option[T] when T is comparable
+
+Lists and records are not equality-comparable in this profile.
+
+6. NAMESPACES AND ORDER
+
+Type, value, and validation namespaces are distinct.
+
+Value names include functions, constants, state, enum variants, imports, parameters, locals, and loop variables.
+
+Shadowing is forbidden.
+Forward references are forbidden.
+A symbol becomes visible only after its declaration or import point.
+
+7. DECLARATIONS
+
+Type alias:
+type Count = Int;
+
+Record:
+record Command { id: Int, name: String }
+
+Enum:
+enum Status { Ready, Busy, Failed }
+
+State:
+state counter: Int = 0;
+
+Constant:
+const LIMIT: Int = 10;
+
+Pure function:
+pure fn add(a: Int, b: Int) -> Int {
+    return a + b;
+}
+
+Effect function:
+effect fn increment() -> Int {
+    counter = counter + 1;
+    return counter;
+}
+
+External verified function:
+effect fn host_write(text: String) -> Unit external verified
+
+External verified declarations are effectful, have no body, and resolve only through an explicit HostRegistry binding.
+
+8. EXPRESSIONS
+
+Supported expressions:
+- identifiers
+- Int, Bool, String, Unit literals
+- list literals
+- None and Some(expr)
+- named record initialization
+- enum variants
+- unary `-` and `!`
+- binary arithmetic, comparison, equality, and Boolean operators
+- calls
+- record fields
+- list indexing
+- `if condition then value else value`
+- exhaustive `match`
+
+Operator precedence, highest to lowest:
+1. call, field, index
+2. unary - and !
+3. * and /
+4. + and -
+5. < <= > >=
+6. == !=
+7. &&
+8. ||
+
+Operands and arguments evaluate left-to-right. `&&` and `||` short-circuit.
+
+9. STATEMENTS
+
+Supported statements:
+- let binding
+- local const declaration
+- state assignment
+- return
+- reject
+- if statement
+- bounded for statement
+- validation statement
+- Unit-valued expression statement
+- nested block
+
+Local binding:
+let total: Int = 0;
+
+Local bindings are immutable. The only assignment target is module-level state, and assignment is allowed only in effect functions.
+
+10. VALIDATION
+
+Named validation:
+validate positive_id {
+    require id > 0;
+    ensure id > 0;
+}
+
+Inline validation:
+validate {
+    require value >= 0;
+    ensure value <= LIMIT;
+}
+
+A validation block must contain at least one clause. All `require` clauses precede all `ensure` clauses. Clauses must be pure Bool expressions. The reference runtime evaluates inline validation blocks immediately and fails before later statements execute.
+
+11. BOUNDED ITERATION
+
+Only bounded for loops are supported:
+
+bounded[3] for item in [1, 2, 3] {
+    print_int(item);
+}
+
+The bound must be a non-negative compile-time Int. The collection must be List[T]. The compiler must prove from source-visible information that the collection length does not exceed the bound. A literal list or a constant initialized from a literal list can satisfy the proof.
+
+Unbounded loops, while loops, break, continue, and implicit iteration are rejected.
+
+12. MATCH
+
+Option match must contain exactly one None and one Some case:
+
+match value {
+    case None => 0;
+    case Some(v) => v;
+}
+
+Enum match must contain each variant exactly once. Wildcard cases are not supported.
+
+13. PURE AND EFFECT RULES
+
+A pure function:
+- may not read or write state
+- may not call effect functions
+- may not declare external verified behavior
+- may call pure functions and use immutable data
+
+An effect function may read/write state, call pure/effect functions, and call approved external verified functions.
+
+The runtime snapshots ModuleState around pure calls and fails if state changes.
+
+14. MODULE STATE
+
+State exists only through module-level `state` declarations.
+All non-state values are immutable.
+State assignment replaces the complete stored value at statement completion.
+There is no reference aliasing or concurrent state access.
+
+15. COMMON FUNCTIONS
+
+Common functions are imported explicitly from:
+- spl.core.math
+- spl.core.string
+- spl.core.list
+- spl.core.option
+- spl.core.validation
+- spl.core.io
+
+The canonical function inventory and signatures are in:
+spl/stdlib/SPL-COMMON-FUNCTIONS-001_v0.1.1.txt
+spl/stdlib/SPL-COMMON-FUNCTIONS-001_v0.1.0.json
+
+16. COMPILATION
+
+The compiler pipeline is:
+UTF-8 source -> tokens -> AST -> semantic analysis -> canonical IR
+
+Compilation never executes SPL code.
+
+Canonical IR schema:
+SPL_CANONICAL_IR/v1
+
+The IR contains:
+- compiler identity
+- language profile
+- source label/hash/byte length
+- module
+- canonical AST
+- semantic analysis
+- IR hash
+
+17. EXECUTION
+
+The reference runtime initializes declarations in source order and then calls the selected entry function with positional JSON-compatible arguments.
+
+Runtime result fields:
+- status
+- module
+- entry
+- result
+- final state
+- ordered captured output
+
+18. RUNTIME VALUES
+
+Unit is represented as JSON null at the operator boundary.
+Lists are JSON arrays.
+Records are objects with `tag: Record` and `type`.
+Enums are objects with `tag: Enum`, `type`, and `variant`.
+Options are objects with `tag: None` or `tag: Some` plus `value`.
+
+19. FAILURE POLICY
+
+Lexical, parse, declaration, function, validation, bounded-loop, type, call, effect, and runtime errors use the deterministic error families listed in SPL-ERROR-REFERENCE-001_v0.1.0.txt.
+
+The implementation fails closed. Unknown syntax, unknown symbols, unresolved imports, unproven bounds, missing host bindings, and malformed IR are rejected.
+
+20. CONFORMANCE
+
+A conforming implementation must:
+- accept every positive fixture
+- reject every negative fixture with the expected error family
+- produce byte-identical canonical IR for repeated compilation
+- pass all runtime vectors
+- preserve explicit effect/state boundaries
+- create no package residue during validation
+
+21. CURRENT LIMITS
+
+The reconstructed core does not yet provide:
+- self-hosted compiler implementation in SPL
+- optimizer or machine-code backend
+- package registry or remote module transport
+- asynchronous or concurrent execution
+- unrestricted user-defined generics
+- language-model generator or graphical workbench
+
+These omissions are explicit and do not weaken the implemented core's conformance boundary.

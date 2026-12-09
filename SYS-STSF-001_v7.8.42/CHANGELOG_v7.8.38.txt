@@ -1,0 +1,1 @@
+R14: distinguish inventory-path and artifact-path character domains; preserve required read me.txt. Complete current test fixture path reconstruction, register all package-local executable validation/SPL test functions, and rebind exact source fingerprints.

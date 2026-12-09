@@ -1,0 +1,24 @@
+SYS-STSF-001 / VERSION 7.8.31 / REVIEW_INCOMPLETE
+DATE: 2026-11-29
+BASELINE: v7.8.30 R06 / IN_SOURCE_REGISTRY
+SCOPE: R07 / F01 core STD target-version consistency only.
+
+CHANGE
+- Reconcile four target-version schema patterns and all governing exact-
+  version constants at 7.8.31; update the standard revision date.
+- Preserve the old 7.8.30 core STD under archive/std/ with identical bytes.
+- Rebind root identity, selected parent STD and parent-family registry.
+- Preserve the previous build-status document under reports/history/.
+- Adapt the R04 target-version assertion and R06 historical-reference
+  test paths to this explicitly partial release; keep all prior checks.
+- Add the independent F01 contract regression and preservation checks.
+
+KEEP
+- All kernel, PRG, SPL, compiler, CMP and validator implementation bytes.
+- All six R06 in-source function registrations.
+- R01 normalization/canonicalization; Section 7.3 defect derivation;
+  Section 8.10 reference correction; Section 10.14 printable format.
+
+LIMIT
+The new exact-version validator and runtime migration remain pending.
+No production, system-conformance or certification claim is made.

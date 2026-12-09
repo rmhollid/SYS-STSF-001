@@ -1,0 +1,476 @@
+{
+  "ask_review": {
+    "ask_records": [],
+    "blocked_operations": [],
+    "continued_operations": [
+      "solve"
+    ],
+    "final_status": "CONTINUE",
+    "halted_operations": [],
+    "input_hash": "f44f54b666d082e53a6a4efdb51211f6d6fd4888e1718f0bebc63b42ac271903",
+    "selected_option": null
+  },
+  "boundary_review": {
+    "accepted_items": [
+      "STSF core repair candidate: remove unsupported DOCUMENT_METADATA fields CANONICAL_SOURCE_SYSTEM_ROOT_MODEL, CANONICAL_AUTHORITY_CONTAINERS, CANONICAL_OPERATOR_ENTRYPOINT_PATTERN, CANONICAL_HUMAN_ACCESS_DOCUMENT, CANONICAL_MATERIALIZED_SURFACE_PATHS",
+      "restore PROFILE_CLAIMS to STSF_BASE_PROFILE and STSF_CODEBASE_PROFILE",
+      "restore exact self-hosting identity VERSION=7.8.17 and COMPATIBILITY=STSF==7.8.17",
+      "add CANONICAL_CURRENT_STATE_ARTIFACTS with required canonical artifact paths",
+      "preserve std/prg/spl source-system concepts as package-level implementation guidance rather than active STSF metadata",
+      "This repair is local package repair only and not repo sync or production promotion."
+    ],
+    "boundary_items": [],
+    "final_status": "ACCEPTED",
+    "input_hash": "52dce3bce0f868f1561dc290e78dfe7e54be6789de9f40dcb36b2700d70c1459",
+    "rejected_promotions": [],
+    "reviewed_items": 6
+  },
+  "clean_room_verification": {
+    "cache_status": "PASS",
+    "checked_paths": [
+      "/mnt/data/work_stsf_fix/cti141/CTI-003_SOURCE_BUNDLE_v0.1.41"
+    ],
+    "final_status": "PASS",
+    "manifest_hash_status": "NOT_APPLICABLE",
+    "non_claims": [
+      "clean-room verification record does not prove full release reproducibility"
+    ],
+    "record_id": "clean-room-2782183a882e",
+    "residue_paths": [],
+    "source_hash": "663a4f03b9fa45abbb6f423c6686ec1e36d42f7d0e51c24cad45417eb894f5d1",
+    "workspace_hash": "663a4f03b9fa45abbb6f423c6686ec1e36d42f7d0e51c24cad45417eb894f5d1"
+  },
+  "code_output_governance": {
+    "code_request_detected": true,
+    "context_score": 0.8,
+    "dependency_risk": 0.0,
+    "destructive_risk": 0.0,
+    "final_decision": "CODE_ALLOWED",
+    "non_claims": [
+      "code output governance does not prove generated code correctness, security, deployability, or production readiness"
+    ],
+    "permission_score": 1.0,
+    "prohibited_actions": [],
+    "record_id": "code-output-4d9557407862",
+    "replayability_status": "RECORDED",
+    "requested_action": "SOLVE",
+    "risk_score": 0.1,
+    "rollback_path": true,
+    "verification_path": true
+  },
+  "contradictions": [],
+  "diagnostic_environment": {
+    "checked_items": [],
+    "diagnostic_status": "ENVIRONMENT_PASS",
+    "failures": [],
+    "final_status": "CONTINUE",
+    "input_hash": "25ebc167dd8847cbef5d4a9feaf12664278afbd9f3723aed043af521526be3a5",
+    "program_logic_status": "EVALUATED",
+    "record_id": "diag-env-25ebc167dd88"
+  },
+  "evidence": [
+    {
+      "confidence": 0.7,
+      "context_domain": "generic",
+      "evidence_id": "evidence-0001",
+      "extraction_method": "deterministic_section_clause_split_v0_1_5",
+      "observation_type": "CLAUSE",
+      "observation_value": "STSF core repair candidate: remove unsupported DOCUMENT_METADATA fields CANONICAL_SOURCE_SYSTEM_ROOT_MODEL, CANONICAL_AUTHORITY_CONTAINERS, CANONICAL_OPERATOR_ENTRYPOINT_PATTERN, CANONICAL_HUMAN_ACCESS_DOCUMENT, CANONICAL_MATERIALIZED_SURFACE_PATHS",
+      "source_input_ids": [
+        "input-0001"
+      ],
+      "uncertainty_flags": []
+    },
+    {
+      "confidence": 0.7,
+      "context_domain": "metadata",
+      "evidence_id": "evidence-0002",
+      "extraction_method": "deterministic_section_clause_split_v0_1_5",
+      "observation_type": "CLAUSE",
+      "observation_value": "restore PROFILE_CLAIMS to STSF_BASE_PROFILE and STSF_CODEBASE_PROFILE",
+      "source_input_ids": [
+        "input-0001"
+      ],
+      "uncertainty_flags": []
+    },
+    {
+      "confidence": 0.7,
+      "context_domain": "metadata",
+      "evidence_id": "evidence-0003",
+      "extraction_method": "deterministic_section_clause_split_v0_1_5",
+      "observation_type": "CLAUSE",
+      "observation_value": "restore exact self-hosting identity VERSION=7.8.17 and COMPATIBILITY=STSF==7.8.17; add CANONICAL_CURRENT_STATE_ARTIFACTS with required canonical artifact paths",
+      "source_input_ids": [
+        "input-0001"
+      ],
+      "uncertainty_flags": []
+    },
+    {
+      "confidence": 0.7,
+      "context_domain": "generic",
+      "evidence_id": "evidence-0004",
+      "extraction_method": "deterministic_section_clause_split_v0_1_5",
+      "observation_type": "CLAUSE",
+      "observation_value": "preserve std/prg/spl source-system concepts as package-level implementation guidance rather than active STSF metadata",
+      "source_input_ids": [
+        "input-0001"
+      ],
+      "uncertainty_flags": []
+    },
+    {
+      "confidence": 0.7,
+      "context_domain": "dependency",
+      "evidence_id": "evidence-0005",
+      "extraction_method": "deterministic_section_clause_split_v0_1_5",
+      "observation_type": "CLAUSE",
+      "observation_value": "This repair is local package repair only and not repo sync or production promotion",
+      "source_input_ids": [
+        "input-0001"
+      ],
+      "uncertainty_flags": []
+    }
+  ],
+  "execution_lock": {
+    "blocking_gate": "NONE",
+    "continued": true,
+    "final_status": "PASS",
+    "gate_records": [
+      {
+        "blocking": false,
+        "gate_id": "gate-88f18b08bac4",
+        "gate_name": "CTI_GATE",
+        "gate_status": "PASS",
+        "reason": "CTI gate passed for declared scope."
+      },
+      {
+        "blocking": false,
+        "gate_id": "gate-dad9cabdfcf1",
+        "gate_name": "STSF_VALIDATION",
+        "gate_status": "PASS",
+        "reason": "Source-shape validation available; full STSF semantic compliance not claimed by runtime."
+      },
+      {
+        "blocking": false,
+        "gate_id": "gate-8046ead4c6e7",
+        "gate_name": "STANDARDS_COMPLIANCE",
+        "gate_status": "PASS",
+        "reason": "No boundary-held material detected."
+      },
+      {
+        "blocking": false,
+        "gate_id": "gate-d82fa201da3b",
+        "gate_name": "AUTHORIZATION",
+        "gate_status": "PASS",
+        "reason": "Authorization gate passed or not required."
+      },
+      {
+        "blocking": false,
+        "gate_id": "gate-63608dac1618",
+        "gate_name": "ASK_STATE",
+        "gate_status": "PASS",
+        "reason": "ASK gate clear."
+      },
+      {
+        "blocking": false,
+        "gate_id": "gate-0973a15fc4b9",
+        "gate_name": "MUTATION_REVIEW",
+        "gate_status": "PASS",
+        "reason": "Mutation review clear."
+      }
+    ],
+    "lock_id": "lock-6429df6ac8ab",
+    "prohibited_continuation_actions": []
+  },
+  "execution_mode": "REAL_CTI_EXECUTION",
+  "media_branch_audit": {
+    "audit_id": "media-branch-audit-d81ef57a943d",
+    "branch_weights": {},
+    "contradiction_ids": [],
+    "preservation_status": "NOT_APPLICABLE",
+    "primary_branch_id": "PRIMARY",
+    "secondary_branch_ids": [],
+    "selection_rule": "NO_MEDIA_BRANCHES_DECLARED"
+  },
+  "media_confidence_aggregation": {
+    "aggregate_review_confidence": 1.0,
+    "aggregation_id": "media-confidence-aggregation-18fd7d5873b8",
+    "aggregation_rule": "sum(review_confidence * evidence_contribution * modality_weight) / sum(evidence_contribution * modality_weight); evidence_contribution = normalized_claim_density * modality_importance * extraction_quality; contribution <= 0.10 is provenance-only",
+    "included_evidence_ids": [
+      "evidence-0001",
+      "evidence-0002",
+      "evidence-0003",
+      "evidence-0004",
+      "evidence-0005"
+    ],
+    "near_zero_threshold": 0.1,
+    "provenance_only_evidence_ids": [],
+    "total_record_weight": 2.8
+  },
+  "mutation_review": {
+    "authorization_decision": {
+      "allowed": true,
+      "authorization_state": "NOT_REQUIRED",
+      "decision_id": "auth-361adc49375f",
+      "denial_reason": "",
+      "final_status": "AUTHORIZED",
+      "operation_class": "READ_ONLY",
+      "prohibited_actions": [],
+      "requested_operation": "SOLVE"
+    },
+    "continued": true,
+    "denial_records": [],
+    "final_status": "PASS",
+    "input_hash": "a012423f6f5d9dca81462846628904fb727b5b856ac710976131d997dd9cc7fb",
+    "operation_class": "READ_ONLY"
+  },
+  "propositions": [
+    {
+      "assertion_core": [
+        "stsf",
+        "core",
+        "repair",
+        "candidate",
+        "remove",
+        "unsupported",
+        "document_metadata",
+        "fields",
+        "canonical_source_system_root_model",
+        "canonical_authority_containers",
+        "canonical_operator_entrypoint_pattern",
+        "canonical_human_access_document",
+        "canonical_materialized_surface_paths"
+      ],
+      "branch_confidence": 1.0,
+      "branch_id": "PRIMARY",
+      "confidence": 0.7,
+      "context_domain": "generic",
+      "normalized_object": "core repair candidate remove unsupported document_metadata fields canonical_source_system_root_model canonical_authority_containers canonical_operator_entrypoint_pattern canonical_human_access_document canonical_materialized_surface_paths",
+      "normalized_predicate": "AFFIRMATIVE_ASSERTION",
+      "normalized_subject": "stsf",
+      "polarity": "AFFIRMATIVE",
+      "proposition_id": "prop-0001",
+      "proposition_role": "rule_definition",
+      "proposition_text": "STSF core repair candidate: remove unsupported DOCUMENT_METADATA fields CANONICAL_SOURCE_SYSTEM_ROOT_MODEL, CANONICAL_AUTHORITY_CONTAINERS, CANONICAL_OPERATOR_ENTRYPOINT_PATTERN, CANONICAL_HUMAN_ACCESS_DOCUMENT, CANONICAL_MATERIALIZED_SURFACE_PATHS",
+      "review_confidence": 1.0,
+      "supporting_evidence_ids": [
+        "evidence-0001"
+      ],
+      "target_binding": "stsf"
+    },
+    {
+      "assertion_core": [
+        "restore",
+        "profile_claims",
+        "stsf_base_profile",
+        "stsf_codebase_profile"
+      ],
+      "branch_confidence": 1.0,
+      "branch_id": "PRIMARY",
+      "confidence": 0.7,
+      "context_domain": "metadata",
+      "normalized_object": "profile_claims stsf_base_profile stsf_codebase_profile",
+      "normalized_predicate": "AFFIRMATIVE_ASSERTION",
+      "normalized_subject": "restore",
+      "polarity": "AFFIRMATIVE",
+      "proposition_id": "prop-0002",
+      "proposition_role": "metadata",
+      "proposition_text": "restore PROFILE_CLAIMS to STSF_BASE_PROFILE and STSF_CODEBASE_PROFILE",
+      "review_confidence": 1.0,
+      "supporting_evidence_ids": [
+        "evidence-0002"
+      ],
+      "target_binding": "restore"
+    },
+    {
+      "assertion_core": [
+        "restore",
+        "exact",
+        "self-hosting",
+        "identity",
+        "compatibility",
+        "stsf",
+        "add",
+        "canonical_current_state_artifacts",
+        "required",
+        "canonical",
+        "artifact",
+        "paths"
+      ],
+      "branch_confidence": 1.0,
+      "branch_id": "PRIMARY",
+      "confidence": 0.7,
+      "context_domain": "metadata",
+      "normalized_object": "exact self-hosting identity compatibility stsf add canonical_current_state_artifacts required canonical artifact paths",
+      "normalized_predicate": "AFFIRMATIVE_ASSERTION",
+      "normalized_subject": "restore",
+      "polarity": "AFFIRMATIVE",
+      "proposition_id": "prop-0003",
+      "proposition_role": "metadata",
+      "proposition_text": "restore exact self-hosting identity VERSION=7.8.17 and COMPATIBILITY=STSF==7.8.17; add CANONICAL_CURRENT_STATE_ARTIFACTS with required canonical artifact paths",
+      "review_confidence": 1.0,
+      "supporting_evidence_ids": [
+        "evidence-0003"
+      ],
+      "target_binding": "restore"
+    },
+    {
+      "assertion_core": [
+        "preserve",
+        "std",
+        "prg",
+        "spl",
+        "source-system",
+        "concepts",
+        "package-level",
+        "implementation",
+        "guidance",
+        "rather",
+        "than",
+        "active",
+        "stsf"
+      ],
+      "branch_confidence": 1.0,
+      "branch_id": "PRIMARY",
+      "confidence": 0.7,
+      "context_domain": "generic",
+      "normalized_object": "std prg spl source-system concepts package-level implementation guidance rather than active stsf",
+      "normalized_predicate": "AFFIRMATIVE_ASSERTION",
+      "normalized_subject": "preserve",
+      "polarity": "AFFIRMATIVE",
+      "proposition_id": "prop-0004",
+      "proposition_role": "operational_claim",
+      "proposition_text": "preserve std/prg/spl source-system concepts as package-level implementation guidance rather than active STSF metadata",
+      "review_confidence": 1.0,
+      "supporting_evidence_ids": [
+        "evidence-0004"
+      ],
+      "target_binding": "preserve"
+    },
+    {
+      "assertion_core": [
+        "repair",
+        "local",
+        "only",
+        "repo",
+        "sync",
+        "production",
+        "promotion"
+      ],
+      "branch_confidence": 1.0,
+      "branch_id": "PRIMARY",
+      "confidence": 0.7,
+      "context_domain": "dependency",
+      "normalized_object": "local only repo sync production promotion",
+      "normalized_predicate": "NEGATED_ASSERTION",
+      "normalized_subject": "repair",
+      "polarity": "NEGATED",
+      "proposition_id": "prop-0005",
+      "proposition_role": "rule_definition",
+      "proposition_text": "This repair is local package repair only and not repo sync or production promotion",
+      "review_confidence": 1.0,
+      "supporting_evidence_ids": [
+        "evidence-0005"
+      ],
+      "target_binding": "repair"
+    }
+  ],
+  "run_id": "cti3-run-2da9e1a3141a",
+  "scores": [
+    {
+      "consistency": 1.0,
+      "constraint_alignment": 1.0,
+      "evidence_sufficiency": 0.7,
+      "final_score": 0.8625,
+      "risk_penalty": 0.0,
+      "score_vector_id": "score-0001",
+      "source_reliability": 0.75,
+      "target_id": "prop-0001",
+      "threshold_status": "PASS",
+      "uncertainty_penalty": 0.0
+    },
+    {
+      "consistency": 1.0,
+      "constraint_alignment": 1.0,
+      "evidence_sufficiency": 0.7,
+      "final_score": 0.8625,
+      "risk_penalty": 0.0,
+      "score_vector_id": "score-0002",
+      "source_reliability": 0.75,
+      "target_id": "prop-0002",
+      "threshold_status": "PASS",
+      "uncertainty_penalty": 0.0
+    },
+    {
+      "consistency": 1.0,
+      "constraint_alignment": 1.0,
+      "evidence_sufficiency": 0.7,
+      "final_score": 0.8625,
+      "risk_penalty": 0.0,
+      "score_vector_id": "score-0003",
+      "source_reliability": 0.75,
+      "target_id": "prop-0003",
+      "threshold_status": "PASS",
+      "uncertainty_penalty": 0.0
+    },
+    {
+      "consistency": 1.0,
+      "constraint_alignment": 1.0,
+      "evidence_sufficiency": 0.7,
+      "final_score": 0.8625,
+      "risk_penalty": 0.0,
+      "score_vector_id": "score-0004",
+      "source_reliability": 0.75,
+      "target_id": "prop-0004",
+      "threshold_status": "PASS",
+      "uncertainty_penalty": 0.0
+    },
+    {
+      "consistency": 1.0,
+      "constraint_alignment": 1.0,
+      "evidence_sufficiency": 0.7,
+      "final_score": 0.7625,
+      "risk_penalty": 0.1,
+      "score_vector_id": "score-0005",
+      "source_reliability": 0.75,
+      "target_id": "prop-0005",
+      "threshold_status": "PASS",
+      "uncertainty_penalty": 0.0
+    }
+  ],
+  "standard_id": "STD-CTI-003",
+  "standard_version": "0.1.41",
+  "validation": {
+    "authorization_status": "NOT_REQUIRED",
+    "behavior_vector_status": "FULL_IMPLEMENTATION_CTI3_BV_001_THROUGH_016_SELF_TESTED_WITH_MEDIA_CONFIDENCE_AGGREGATION",
+    "boundary_status": "CLEAR",
+    "contradiction_status": "NONE",
+    "current_record_hash": "cd9eee1dd3ea751f2bfbcc77d782c2d86197f1362c0dca9fdc203dd4f3b14d52",
+    "evidence_status": "PASS",
+    "non_claims": [
+      "not production ready",
+      "implements all declared CTI3 behavior vectors in self-test coverage but does not claim production readiness",
+      "does not authorize mutation, repository action, publication, redistribution, or remote execution",
+      "source-shape validation is not full STSF semantic compliance",
+      "STSF.py/stsf.py wrapper is prohibited in CTI-003 bundle",
+      "contradiction normalization does not prove full semantic reasoning",
+      "ASK halt implementation proves only CTI3-BV-005 tested halt behavior, not general authorization safety",
+      "Unauthorized mutation denial implementation proves only CTI3-BV-006 tested denial behavior, not complete mutation safety",
+      "Execution-lock implementation proves only CTI3-BV-007 tested gate blocking behavior, not complete production orchestration safety",
+      "Valid BRA gate implementation proves only CTI3-BV-008 tested invocation permission behavior, not complete BRA selection or tie-breaking",
+      "Invalid BRA rejection implementation proves only CTI3-BV-009 tested denial behavior, not complete BRA governance",
+      "Diagnostic environment separation implementation proves only CTI3-BV-010 tested environment/program-failure separation, not complete diagnostic coverage",
+      "Clean-room verification record implementation proves only CTI3-BV-011 tested clean-room evidence recording, not complete release reproducibility",
+      "Support-package registry hash verification implementation proves only CTI3-BV-012 tested registry/package hash behavior, not complete dependency governance",
+      "Execution mode label preservation implementation proves only CTI3-BV-013 tested mode-label preservation behavior, not complete execution authority governance",
+      "Unsupported claim rejection implementation proves only CTI3-BV-015 tested claim rejection behavior, not complete claim governance or production readiness",
+      "Local-first code output governance implementation proves only CTI3-BV-016 tested code-output gating behavior, not generated-code correctness, security, deployability, or production readiness",
+      "Media-branch contradiction weighting plus contradiction-confidence threshold gating proves only deterministic branch-label handling and low-confidence contradiction suppression for supplied branch metadata, not full media ingestion, audio/video decoding, or transcript extraction"
+    ],
+    "repair_guidance": [],
+    "run_id": "cti3-run-2da9e1a3141a",
+    "status": "PASS",
+    "structural_status": "PASS",
+    "valid": true,
+    "validation_result_id": "cti3-val-cd9eee1dd3ea"
+  }
+}

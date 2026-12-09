@@ -1,0 +1,91 @@
+# 1. DOCUMENT_METADATA
+NAME: "SPL_LANGUAGE_AND_RUNTIME_BINDING"
+CATEGORY: "SPL_LANGUAGE_BINDING"
+IDENTIFIER: "SPL-SPL-001"
+VERSION: "0.3.3"
+STATUS: "DRAFT"
+AUTHOR: "Robert Michael Holliday"
+AUTHORITATIVE_BODY: "STSF Governance Authority"
+LAST_UPDATED: "2026-11-29"
+COMPATIBILITY: "STSF==7.8.31"
+PROFILE_CLAIMS: ["STSF_BASE_PROFILE"]
+
+# 2. PURPOSE_SCOPE
+Defines the package-local language, compiler, canonical IR, common-function, and reference-runtime binding for SPL.
+
+# 3. DEFINITIONS
+Language Authority
+The SPL reference material under `spl/reference/` and this binding's parent standard.
+
+Stage-0 Host
+The deterministic Python implementation under `prg/spl_core/` used to compile and execute the reconstructed SPL core while self-hosting remains unproven.
+
+Canonical IR
+The `SPL_CANONICAL_IR/v1` deterministic JSON representation.
+
+# 4. SYSTEM_OVERVIEW
+This binding is subordinate to `std/STD-SPL-001_v0.4.2.txt` and `prg/PRG-SPL-001_v0.3.3.py`. It does not create STD authority, widen PRG scope, or represent reconstructed material as an unrecovered original.
+
+# 5. ARCHITECTURE
+The binding resolves through `spl.py`.
+
+Language authority is provided by the package-local SPL reference section.
+
+The compiler and runtime implementation are provided by `prg/spl_core/` and are hosted by fixed-environment isolated Python 3 (`-I -S -B -X utf8`) as a stage-0 implementation.
+
+The canonical common-function catalog is `spl/stdlib/SPL-COMMON-FUNCTIONS-001_v0.1.0.json`.
+
+# 6. INTERFACE_DEFINITIONS
+The binding supports:
+- describe
+- list
+- validate
+- check
+- compile
+- run
+- run-ir
+- reference
+- common-functions
+- self-test
+
+Registry-bound STSF family execution remains available through the parent PRG binding and does not accept arbitrary entrypoint paths.
+
+# 7. DATA_MODELS
+BindingRecord contains identifier, version, parent standard path, parent PRG path, runtime, entrypoint, compatibility, reference root, compiler root, IR profile, common-function catalog, and failure policy.
+
+# 8. ALGORITHMIC_FORMALISM
+Before loading active compiler modules, the operator entrypoint verifies the complete package manifest.
+
+Checking performs lexing, parsing, source-order analysis, type/effect validation, and bounded-loop proof validation without execution.
+
+Compilation emits canonical IR without execution.
+
+Execution accepts only source that compiles successfully or IR whose schema and hash validate.
+
+# 9. DEPENDENCIES
+Python 3 standard library, package-local parent artifacts, package-local reference section, and package-local common functions.
+
+# 10. CONSTRAINTS
+The binding shall not use network access, shell interpretation, hidden host imports, authority escalation, inherited Python import state, inherited arbitrary entrypoints, unregistered STSF family execution, implicit host functions, or unbounded SPL control flow.
+
+# 11. FAILURE_MODES
+ERR_SPL_MANIFEST
+ERR_SPL_REFERENCE_INCOMPLETE
+ERR_SPL_CONFORMANCE_FAILED
+ERR_SPL_RUNTIME_UNAVAILABLE
+ERR_SPL_AUTHORITY
+ERR_SPL_IR_HASH
+ERR_SPL_HOST_BINDING_MISSING
+ERR-PRG-SPL-001 through ERR-PRG-SPL-012-005
+
+# 12. SECURITY_CONSIDERATIONS
+Execution is local, explicit, auditable, manifest-verified, source-bounded, and constrained to declared common functions or exact HostRegistry bindings.
+
+# 13. VALIDATION_CRITERIA
+The binding passes only when its parent paths resolve, its complete reference inventory exists, the common-function catalog matches the implementation, accepted and rejected fixtures behave correctly, canonical IR is reproducible, runtime vectors pass, arbitrary STSF entrypoint paths remain rejected, and validation creates no package residue.
+
+# 14. IMPLEMENTATION_GUIDELINES
+A future self-hosted compiler may replace the stage-0 host only after byte-identical bootstrap evidence is produced. The language reference remains the authority boundary.
+
+# 15. VERSIONING_POLICY
+Version 0.3.1 restores the reconstructed SPL language subsystem while preserving registry-bound STSF family execution.

@@ -1,0 +1,6 @@
+STSF_SOURCE_v0.1.32
+- Repaired the seventh identified governing-standard defect without changing STSF authority version 7.8.23.
+- Defined closed lexical grammars for subsection headers, metadata values, intrinsic record values, field indentation, candidate spans, and value dispatch.
+- Eliminated heuristic candidate scoring and tie-breaking by defining one ordered candidate sequence per normalized document.
+- Incremented the included validator implementation from PRG-VALIDATE-001_v0.1.10.py to PRG-VALIDATE-001_v0.1.11.py while retaining STD-VALIDATE-001 authority version 0.1.5.
+- Added grammar regression probes and preserved the eighth identified UTF-8 interface-boundary defect for separate repair.

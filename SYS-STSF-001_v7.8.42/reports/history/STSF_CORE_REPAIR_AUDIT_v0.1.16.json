@@ -1,0 +1,12 @@
+{
+  "package": "STSF_SOURCE_v0.1.16",
+  "repair_target": "README stale history and current-state drift",
+  "selected_option": "Current public best practice",
+  "changes": [
+    "replaced README with concise current-state content",
+    "created CHANGELOG_v0.1.16.txt",
+    "updated registry package-version references"
+  ],
+  "authority_state": "PACKAGE_INTEGRATED_CHANGE",
+  "validation_status": "PASS"
+}

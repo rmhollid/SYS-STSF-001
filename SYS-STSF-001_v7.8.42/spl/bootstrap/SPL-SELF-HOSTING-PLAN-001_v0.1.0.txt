@@ -1,0 +1,21 @@
+SPL SELF-HOSTING PLAN
+IDENTIFIER: SPL-SELF-HOSTING-PLAN-001
+VERSION: 0.1.0
+STATUS: PLAN_ONLY
+
+GOAL
+Replace the stage-0 Python compiler with an SPL compiler without changing language authority.
+
+GATES
+1. Freeze SPL_CORE_1.0_RECONSTRUCTED grammar and IR schema.
+2. Implement compiler modules in SPL using only accepted language features.
+3. Compile the SPL compiler with stage-0 Python compiler, producing generation A IR.
+4. Execute generation A compiler to compile the same source, producing generation B IR.
+5. Require byte-identical canonical IR between A and B.
+6. Execute the conformance suite with both compiler generations.
+7. Require identical accepted/rejected/runtime results.
+8. Preserve stage-0 implementation as archival bootstrap evidence.
+9. Promote only through a separate governance decision.
+
+CURRENT STATUS
+NOT_STARTED. No self-hosting or activation claim is made.

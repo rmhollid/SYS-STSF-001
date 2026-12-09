@@ -1,0 +1,20 @@
+{
+  "audit_id": "STSF_CORE_REPAIR_AUDIT_v0.1.11",
+  "status": "PASS",
+  "repair": "Move parent-standard registry into root registry folder.",
+  "changed_paths": [
+    "registry/PARENT_STANDARD_REGISTRY.json",
+    "prg/PRG-STSF-CORE-001_v0.1.10.py",
+    "stsf.py",
+    "MANIFEST.json",
+    "MANIFEST.sha256"
+  ],
+  "removed_paths": [
+    "std/PARENT_STANDARD_REGISTRY.json"
+  ],
+  "validation": [
+    "python3 stsf.py validate",
+    "python3 cmp.py validate",
+    "sha256sum -c MANIFEST.sha256"
+  ]
+}

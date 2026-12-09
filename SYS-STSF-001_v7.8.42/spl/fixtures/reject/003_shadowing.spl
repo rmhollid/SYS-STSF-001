@@ -1,0 +1,4 @@
+module invalid.shadow;
+export { main };
+const value: Int = 1;
+pure fn main(value: Int) -> Int { return value; }

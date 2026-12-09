@@ -1,0 +1,30 @@
+STSF_SOURCE_v0.1.21 CHANGELOG
+
+STATUS
+- Draft normalization package.
+
+CHANGES
+- Normalized the active package identity from STSF_SOURCE_v0.1.20 to STSF_SOURCE_v0.1.21.
+- Replaced the active reconstructed STSF parent v7.8.17 with the verified reconstructed STSF parent v7.8.23.
+- Normalized all active STD, PRG, and SPL filenames and internal VERSION declarations after modification.
+- Normalized all active parent, program, language-binding, entrypoint, and registry references.
+- Normalized the parent-standard registry boot order to STSF -> STD -> PRG -> SPL -> CMP.
+- Updated root entrypoint package-version strings to v0.1.21.
+- Preserved archive, historical reports, historical validation evidence, and prior changelogs without rewriting their original identities.
+
+SCOPE CONTROL
+- Name and version normalization only.
+- No claim that draft STD, PRG, SPL, or CMP content is complete.
+- No CTI execution, score, opinion, or certification performed.
+
+VALIDATION TARGETS
+- archive SHA-256
+- archive path safety
+- MANIFEST.json consistency
+- MANIFEST.sha256
+- active filename/internal-version agreement
+- active registry reference resolution
+- Python compilation
+- root entrypoint validation
+- bundled STD-VALIDATE self-test
+- runtime residue check

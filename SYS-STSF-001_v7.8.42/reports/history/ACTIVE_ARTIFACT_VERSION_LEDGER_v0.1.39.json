@@ -1,0 +1,129 @@
+{
+  "package": "STSF_SOURCE_v0.1.39",
+  "generated_at": "2026-08-05",
+  "registry": "registry/PARENT_STANDARD_REGISTRY.json",
+  "authority_layer_order": [
+    "STD",
+    "PRG",
+    "SPL"
+  ],
+  "execution_surface_order": [
+    "STD",
+    "PRG",
+    "SPL",
+    "CMP"
+  ],
+  "artifacts": [
+    {
+      "family": "STSF",
+      "kind": "STD",
+      "path": "std/STD-STSF-004_v7.8.23_reconstructed.txt",
+      "sha256": "f18ae791c059c1056a243b07ccc9cdda10455c79534ebd9979ee3ecf0930de9f"
+    },
+    {
+      "family": "STSF",
+      "kind": "PRG",
+      "path": "prg/PRG-STSF-CORE-001_v0.1.17.py",
+      "sha256": "e9c9b3a4faaa0096a79ca9caf50dcf3ac6a0f8254b577bb3a3a1495e4c4f8789"
+    },
+    {
+      "family": "STSF",
+      "kind": "SPL",
+      "path": "spl/SPL-STSF-CORE-001_v0.2.3.txt",
+      "sha256": "a9118a1861b0e97222749a08ed3c8ae13a21207da291c64531fd95e67def60f2"
+    },
+    {
+      "family": "STSF",
+      "kind": "ENTRYPOINT",
+      "path": "stsf.py",
+      "sha256": "a3ed5443fc6636a0e1801903601c6c6e63136fd7c16404c583f5bfcb51d7515a"
+    },
+    {
+      "family": "PRG",
+      "kind": "STD",
+      "path": "std/STD-PRG-001_v0.3.1.txt",
+      "sha256": "d6b5340d35ff5a2cbff85986080969d371002ce3d478a2ceed5f7ff164165c82"
+    },
+    {
+      "family": "PRG",
+      "kind": "PRG",
+      "path": "prg/PRG-PRG-001_v0.2.1.py",
+      "sha256": "de5867edebf45911da67c4591308a2e75c86335bbe01796b4c7c8cd56f2c227f"
+    },
+    {
+      "family": "PRG",
+      "kind": "SPL",
+      "path": "spl/SPL-PRG-001_v0.2.2.txt",
+      "sha256": "1097bf3463cbbf47d42c7bda32e9bd6420201116af1f7fc862435255f97708ab"
+    },
+    {
+      "family": "PRG",
+      "kind": "ENTRYPOINT",
+      "path": "prg.py",
+      "sha256": "4e7d0d9d35b4d1835afe8599d6ae5d45b249383fb1396e400eeddb72c937416e"
+    },
+    {
+      "family": "SPL",
+      "kind": "STD",
+      "path": "std/STD-SPL-001_v0.3.1.txt",
+      "sha256": "78512fe2a6c7fffb1c3aaa13f76e78c85dc9b40e6a01c678c97ad7063c52acfb"
+    },
+    {
+      "family": "SPL",
+      "kind": "PRG",
+      "path": "prg/PRG-SPL-001_v0.2.2.py",
+      "sha256": "8a6938ca06586a38aa3948f0426590bba26aec12108c798ffab2786a178b2791"
+    },
+    {
+      "family": "SPL",
+      "kind": "SPL",
+      "path": "spl/SPL-SPL-001_v0.2.2.txt",
+      "sha256": "deb8e8afee691c0f817bd2f572b42f7775e64c4315bc8ac25a8699a06637228a"
+    },
+    {
+      "family": "SPL",
+      "kind": "ENTRYPOINT",
+      "path": "spl.py",
+      "sha256": "e36b139e2617688464520bc15731045e4cadd4f3ddaa3d6545f822dfaf361753"
+    },
+    {
+      "family": "CMP",
+      "kind": "STD",
+      "path": "std/STD-CMP-001_v1.1.0.txt",
+      "sha256": "1721b4c0b13534b27d5e51e33f22b49c1901e277186505d5856556762cc34f00"
+    },
+    {
+      "family": "CMP",
+      "kind": "PRG",
+      "path": "prg/PRG-CMP-001_v1.1.0.py",
+      "sha256": "e52ede08cb70a232c6eb630583156abb94012a3736aa4eff7a11ee54fd14ed91"
+    },
+    {
+      "family": "CMP",
+      "kind": "SPL",
+      "path": "spl/SPL-CMP-001_v1.1.0.txt",
+      "sha256": "06eb9e5707998585ade5c4bd4809ef72c3c9ee809f1713ed8e89cd35ad94257a"
+    },
+    {
+      "family": "CMP",
+      "kind": "ENTRYPOINT",
+      "path": "cmp.py",
+      "sha256": "19a0c354998708800c916f8656fcef66ff86b9413b778158b82db42447e0bbe1"
+    },
+    {
+      "family": "CMP",
+      "kind": "ADAPTER",
+      "path": "cmp/cmp",
+      "sha256": "65b6d8cb389cf8dab2e584b9bbde28e6053a25d5587ba7f108659d1cdd9ae961"
+    }
+  ],
+  "included_tools": [
+    {
+      "identifier": "STD-VALIDATE-001",
+      "runtime": "tools/STD-VALIDATE-001_v0.1.5/prg/PRG-VALIDATE-001_v0.1.16.py",
+      "binding": "tools/STD-VALIDATE-001_v0.1.5/SOURCE_SYSTEM_BINDING.json"
+    }
+  ],
+  "source_system_binding": "SOURCE_SYSTEM_BINDING.json",
+  "status": "SEALED_BLUEPRINT_REQUIRES_DVA_PUBLICATION"
+}

@@ -1,0 +1,1 @@
+R16: complete separate path-schema projections, optional content type checks, PRG/reason/validation binding checks and CMP host-adapter function inventory coverage. Preserve all negative path vectors and add binding negatives.

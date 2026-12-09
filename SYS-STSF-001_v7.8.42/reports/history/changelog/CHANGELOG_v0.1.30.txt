@@ -1,0 +1,7 @@
+STSF_SOURCE_v0.1.30
+- Repaired the fifth identified governing-standard defect without changing STSF authority version 7.8.23.
+- Kept IFACE_GENERATE_CURRENT_STATE_ARTIFACTS side-effect-free and made it return complete artifact payloads instead of path-only success records.
+- Generated entries now carry Base64 exact bytes, SHA-256, byte length, media type, encoding, artifact identifier, and declared destination path.
+- Defined closed payload mappings for canonical AST and each intrinsic record-family sidecar.
+- Incremented the included validator implementation from PRG-VALIDATE-001_v0.1.8.py to PRG-VALIDATE-001_v0.1.9.py while retaining STD-VALIDATE-001 authority version 0.1.5.
+- Added regression probes for payload content, digest, length, and side-effect-free path semantics.

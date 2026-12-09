@@ -1,0 +1,176 @@
+{
+  "package": "STSF_SOURCE_v0.1.23",
+  "generated_utc": "2026-06-19T17:08:11.594563+00:00",
+  "python": "3.13.5",
+  "platform": "Linux",
+  "cti_status": "CTI_EXTERNAL_UNAVAILABLE",
+  "result": {
+    "package": "STSF_SOURCE_v0.1.23",
+    "operation": "stsf.validate",
+    "status": "PASS_WITH_MANIFEST_REBUILD_REQUIRED",
+    "duration_seconds": 2.56,
+    "gates": [
+      {
+        "gate": "ROOT_PROFILE",
+        "status": "PASS"
+      },
+      {
+        "gate": "DOCUMENT_VALIDATION",
+        "status": "PASS",
+        "results": [
+          {
+            "artifact": "spl/SPL-COMPUTE-PYTHON-001_v0.1.0.txt",
+            "status": "PASS",
+            "errors": []
+          },
+          {
+            "artifact": "spl/SPL-PRG-001_v0.2.1.txt",
+            "status": "PASS",
+            "errors": []
+          },
+          {
+            "artifact": "spl/SPL-SPL-001_v0.2.1.txt",
+            "status": "PASS",
+            "errors": []
+          },
+          {
+            "artifact": "spl/SPL-STSF-CORE-001_v0.2.1.txt",
+            "status": "PASS",
+            "errors": []
+          },
+          {
+            "artifact": "std/STD-COMPUTE-001_v1.0.0.txt",
+            "status": "PASS",
+            "errors": []
+          },
+          {
+            "artifact": "std/STD-PRG-001_v0.3.0.txt",
+            "status": "PASS",
+            "errors": []
+          },
+          {
+            "artifact": "std/STD-SPL-001_v0.2.1.txt",
+            "status": "PASS",
+            "errors": []
+          },
+          {
+            "artifact": "std/STD-STSF-004_v7.8.23_reconstructed.txt",
+            "status": "PASS",
+            "errors": []
+          }
+        ]
+      },
+      {
+        "gate": "REGISTRY_VALIDATION",
+        "status": "PASS",
+        "active_count": 12
+      },
+      {
+        "gate": "PRG_VALIDATION",
+        "status": "PASS",
+        "results": [
+          {
+            "identifier": "PRG-STSF-CORE-001",
+            "status": "PASS",
+            "errors": []
+          },
+          {
+            "identifier": "PRG-PRG-001",
+            "status": "PASS",
+            "errors": []
+          },
+          {
+            "identifier": "PRG-SPL-001",
+            "status": "PASS",
+            "errors": []
+          },
+          {
+            "identifier": "PRG-COMPUTE-001",
+            "status": "PASS",
+            "errors": []
+          }
+        ]
+      },
+      {
+        "gate": "COMPUTE_VALIDATION",
+        "status": "PASS",
+        "vectors": [
+          {
+            "vector": "binary_round_trip",
+            "status": "PASS",
+            "detail": ""
+          },
+          {
+            "vector": "receipt_exact_fields",
+            "status": "PASS",
+            "detail": ""
+          },
+          {
+            "vector": "empty_payload",
+            "status": "PASS",
+            "detail": ""
+          },
+          {
+            "vector": "invalid_hash_format",
+            "status": "PASS",
+            "detail": "ERR_COMPUTE_HASH_FORMAT"
+          },
+          {
+            "vector": "hash_mismatch",
+            "status": "PASS",
+            "detail": "ERR_COMPUTE_HASH_MISMATCH"
+          },
+          {
+            "vector": "semantic_job_id_rejected",
+            "status": "PASS",
+            "detail": "ERR_COMPUTE_JOB_ID"
+          },
+          {
+            "vector": "missing_adapter",
+            "status": "PASS",
+            "detail": "ERR_COMPUTE_ADAPTER_MISSING"
+          },
+          {
+            "vector": "nonexecutable_adapter",
+            "status": "PASS",
+            "detail": "ERR_COMPUTE_ADAPTER_MISSING"
+          },
+          {
+            "vector": "adapter_nonzero",
+            "status": "PASS",
+            "detail": "ERR_COMPUTE_ADAPTER_FAILED"
+          },
+          {
+            "vector": "prior_output_preserved_on_failure",
+            "status": "PASS",
+            "detail": ""
+          },
+          {
+            "vector": "metadata_isolation",
+            "status": "PASS",
+            "detail": "adapter argv is executable only; payload uses stdin; no explicit env mapping"
+          }
+        ]
+      },
+      {
+        "gate": "MANIFEST_VALIDATION",
+        "status": "FAIL"
+      },
+      {
+        "gate": "RESIDUE",
+        "status": "PASS"
+      }
+    ],
+    "errors": [
+      {
+        "code": "MANIFEST_COVERAGE_MISMATCH",
+        "missing": [
+          "tools/STD-VALIDATE-001_v0.1.5/manifest/MANIFEST.sha256"
+        ],
+        "extra": []
+      }
+    ],
+    "cti_status": "CTI_EXTERNAL_UNAVAILABLE",
+    "note": "All non-manifest gates passed. Root manifest was rebuilt afterward to include the nested validator manifest."
+  }
+}

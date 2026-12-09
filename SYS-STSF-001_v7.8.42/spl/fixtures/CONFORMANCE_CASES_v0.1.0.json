@@ -1,0 +1,28 @@
+{
+  "schema": "SPL_CONFORMANCE_CASES/v1",
+  "accepted": [
+    {"path": "spl/fixtures/accept/001_hello.spl", "entry": "main", "args": [15], "result": 10, "state": {}, "output": ["10"]},
+    {"path": "spl/fixtures/accept/002_state_counter.spl", "entry": "main", "args": [4], "result": 4, "state": {"counter": 4}, "output": []},
+    {"path": "spl/fixtures/accept/003_records_and_enums.spl", "entry": "main", "args": [], "result": 8, "state": {}, "output": []},
+    {"path": "spl/fixtures/accept/004_options.spl", "entry": "main", "args": [], "result": 5, "state": {}, "output": []},
+    {"path": "spl/fixtures/accept/005_bounded_loop.spl", "entry": "main", "args": [], "result": 3, "state": {}, "output": ["1", "2", "3"]},
+    {"path": "spl/fixtures/accept/006_validation.spl", "entry": "main", "args": [2], "result": 2, "state": {}, "output": []}
+  ],
+  "rejected": [
+    {"path": "spl/fixtures/reject/001_wildcard_import.spl", "code": "ERR-PRG-SPL-002"},
+    {"path": "spl/fixtures/reject/002_forward_reference.spl", "code": "ERR-PRG-SPL-003"},
+    {"path": "spl/fixtures/reject/003_shadowing.spl", "code": "ERR-PRG-SPL-004"},
+    {"path": "spl/fixtures/reject/004_pure_state_read.spl", "code": "ERR-PRG-SPL-009"},
+    {"path": "spl/fixtures/reject/005_pure_effect_call.spl", "code": "ERR-PRG-SPL-009"},
+    {"path": "spl/fixtures/reject/006_unbounded_loop.spl", "code": "ERR-PRG-SPL-002"},
+    {"path": "spl/fixtures/reject/007_unproven_bound.spl", "code": "ERR-PRG-SPL-006"},
+    {"path": "spl/fixtures/reject/008_nonexhaustive_option.spl", "code": "ERR-PRG-SPL-007"},
+    {"path": "spl/fixtures/reject/009_heterogeneous_list.spl", "code": "ERR-PRG-SPL-007"},
+    {"path": "spl/fixtures/reject/010_missing_record_field.spl", "code": "ERR-PRG-SPL-007"}
+  ],
+  "runtime_errors": [
+    {"path": "spl/fixtures/runtime_division_zero.spl", "entry": "main", "args": [], "code": "ERR-PRG-SPL-012-001"},
+    {"path": "spl/fixtures/runtime_index_error.spl", "entry": "main", "args": [], "code": "ERR-PRG-SPL-012-002"},
+    {"path": "spl/fixtures/runtime_validation_failure.spl", "entry": "main", "args": [-1], "code": "ERR-PRG-SPL-012-005"}
+  ]
+}

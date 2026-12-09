@@ -1,0 +1,54 @@
+SPL TROUBLESHOOTING
+IDENTIFIER: SPL-TROUBLESHOOTING-001
+VERSION: 0.1.0
+
+ERR_SPL_MANIFEST
+The STSF package manifest does not match the extracted package. Use the untouched verified archive.
+
+ERR-PRG-SPL-001
+Check invalid characters, string escapes, comments, and leading-zero integers.
+
+ERR-PRG-SPL-002
+Check module/import/export order, braces, semicolons, and grammar.
+
+ERR-PRG-SPL-003
+Declare the symbol earlier, remove duplicate names, and avoid shadowing.
+
+ERR-PRG-SPL-004
+Ensure non-Unit functions return on a reachable path and external verified functions have no body.
+
+ERR-PRG-SPL-005
+Validation blocks must be nonempty, Boolean, pure, and ordered require-before-ensure.
+
+ERR-PRG-SPL-006
+Use `bounded[N] for item in LIST`. N must be a non-negative compile-time Int and LIST must have a source-provable length <= N.
+
+ERR-PRG-SPL-007
+Check declared types, list homogeneity, record fields, Option context, match result types, and operator types.
+
+ERR-PRG-SPL-008
+Use a named function, positional arguments, exact arity, and matching types.
+
+ERR-PRG-SPL-009
+Pure functions cannot read/write state or call effect functions. Assignment targets must be declared state.
+
+ERR-PRG-SPL-012-001
+Integer division used zero as divisor.
+
+ERR-PRG-SPL-012-002
+List index was outside 0..length-1.
+
+ERR-PRG-SPL-012-003
+An external verified function was unregistered or its host callable failed.
+
+ERR-PRG-SPL-012-004
+The program executed an explicit reject statement.
+
+ERR-PRG-SPL-012-005
+A runtime validation clause evaluated false.
+
+IR HASH MISMATCH
+Do not hand-edit compiled IR. Recompile from source.
+
+COMMAND RETURNS 2
+The CLI command or arguments are invalid. Run `./spl.py --help`.

@@ -1,0 +1,38 @@
+{
+  "package": "SYS-STSF-001_v7.8.34",
+  "package_version": "7.8.34",
+  "status": "REVIEW_INCOMPLETE",
+  "change_scope": "R10 / F03 stage 2: native logical source-system validation and read-only filesystem/JSON adapters in stsf.py",
+  "conformance_claim": "NONE",
+  "release_claim": "REVIEW_BUILD_ONLY",
+  "governing_standard": {
+    "identifier": "STD-STSF-001",
+    "version": "7.8.31",
+    "path": "std/STD-STSF-001_v7.8.31_reconstructed_REVIEW.txt"
+  },
+  "source_baseline": {
+    "package": "SYS-STSF-001_v7.8.33 R09",
+    "sha256": "963345034567e5f4c8fc9d50ee5d388854e4b418549bc00358db111ad130bda2"
+  },
+  "verification_at_package_construction": "NOT_RUN; final native evidence is emitted externally against the sealed candidate",
+  "finding_states": {
+    "F01": "TEXT_VERSION_CONTRACT_REPAIRED; EXACT_VERSION_VALIDATOR_RECONSTRUCTION_PENDING",
+    "F02": "IDENTITY_ADMISSION_REPAIRED; FINAL_NATIVE_EVIDENCE_EXTERNAL",
+    "F03": "PARTIAL_NATIVE_DOCUMENT_AND_SOURCE_SYSTEM; SELF_TEST_RETIREMENT_AND_VERSION_RECONSTRUCTION_OPEN",
+    "F04": "OPEN",
+    "F05": "OPEN",
+    "F06": "OPEN",
+    "F07": "OPEN",
+    "F08": "OPEN",
+    "F09": "OPEN"
+  },
+  "known_limits": [
+    "Native document and source-system evaluators preserve legacy STSF 7.8.23 semantics. The governing STD remains 7.8.31 and is not certified. Self-test and historical callers still require the separate validator pending migration and retirement. Known logical role/authority/path/selection repairs remain open.",
+    "Later authority/runtime/source-system checks remain incomplete; admission success is not complete-system conformance.",
+    "Bundled validator still evaluates STSF 7.8.23 and cannot certify the new 7.8.31 STD.",
+    "Core PRG/SPL and dependent standards remain unreconstructed; all R06 function registration bytes are preserved as legacy claims.",
+    "Transition descriptor retains its 18-field shape; closed descriptor reconstruction remains pending.",
+    "Full function traceability, six integral artifacts, boundary repairs and self-test repair remain pending.",
+    "Other carried-forward current evidence is historical in scope and does not certify this candidate."
+  ]
+}

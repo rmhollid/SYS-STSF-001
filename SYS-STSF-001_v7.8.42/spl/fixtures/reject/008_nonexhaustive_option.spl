@@ -1,0 +1,5 @@
+module invalid.option_case;
+export { main };
+pure fn main(value: Option[Int]) -> Int {
+    return match value { case None => 0; };
+}

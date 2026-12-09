@@ -1,0 +1,55 @@
+STSF_SOURCE CHANGELOG
+CURRENT PACKAGE: v0.1.19
+
+v0.1.19
+- Expanded STD-PRG-001 from a seed placeholder into a complete draft parent standard.
+- Added PRG authority binding, function-contract, mutation-control, self-hosting, validation, failure-mode, security, and versioning requirements.
+- Updated the active PRG parent binding and parent-standard registry to reference STD-PRG-001_v0.2.0.
+
+v0.1.18
+- Repaired current-state package-version references so README, changelog, manifest, and registries identify STSF_SOURCE_v0.1.18.
+- Preserved historical version references inside prior audit and validation evidence.
+
+v0.1.17
+- Updated all root entrypoints to disable Python bytecode generation during governed execution.
+- Added a non-mutation verification requirement for validation runs.
+- Confirmed root validation leaves no __pycache__ directories or .pyc files.
+
+v0.1.16
+- Replaced accumulated repair notes in read me.txt with a concise current-state operator document.
+- Added this versioned changelog as the separate historical record.
+- Updated package-version references in root registries.
+
+v0.1.15
+- Moved superseded PRG-STSF core versions from active prg/ into archive/prg/.
+- Kept only the active PRG-STSF binding in prg/.
+- Established retention of the last three superseded PRG-STSF versions.
+
+v0.1.14
+- Registered STD-VALIDATE-001 as an independent, self-contained, self-hosting included tool.
+- Preserved tool-local bundled-standard authority.
+- Limited root compliance scope to tool presence and callable-interface registration.
+
+v0.1.13
+- Added validate commands to std.py, prg.py, and spl.py.
+
+v0.1.12
+- Added tools/ as the root tool container.
+- Included STD-VALIDATE-001_v0.1.5.
+- Added registry/TOOLS_REGISTRY.json.
+
+v0.1.11
+- Moved the parent-standard registry into registry/.
+
+v0.1.10
+- Added the parent-standard registry for STSF, PRG, SPL, and CMP families.
+
+v0.1.9
+- Expanded CMP into a draft parent standard and bindings.
+- Updated root validation for std.py, prg.py, spl.py, cmp.py, and required folders.
+
+v0.1.8
+- Introduced the corrected root-layer surface derived from v0.1.7.
+
+v0.1.7
+- Original retained STSF source package baseline.

@@ -1,0 +1,10 @@
+STSF_SOURCE_v0.1.25
+- Retained STD-STSF-004 v7.8.23 and corrected subordinate terminology: STD, PRG, and SPL are the authority layers; CMP is a governed non-authority execution surface included in the core.
+- Added manifest-first validation to block active package code execution after any manifest failure.
+- Replaced PRG and SPL arbitrary-path execution with active-registry family resolution.
+- Changed PRG validation to static AST and contract inspection rather than module import.
+- Hardened CMP adapter resolution against symbolic-link escape and inherited environment disclosure.
+- Added CMP adapter timeout, result-size limit, output-authority boundary, and input/output conflict controls.
+- Reduced PRG-CMP public exports to the single cmp function and strengthened program-adapter receipt validation.
+- Added adversarial core-security and CMP behavior tests.
+- Archived superseded active standards, bindings, profiles, evidence, and changelog records.

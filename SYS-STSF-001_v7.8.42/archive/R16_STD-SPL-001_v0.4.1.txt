@@ -1,0 +1,360 @@
+# 1. DOCUMENT_METADATA
+NAME: STSF_SPL_LANGUAGE_SUBSYSTEM_PARENT_STANDARD
+CATEGORY: PARENT_STANDARD
+IDENTIFIER: STD-SPL-001
+VERSION: 0.4.0
+STATUS: DRAFT
+AUTHOR: Robert Michael Holliday
+AUTHORITATIVE_BODY: STSF_GOVERNANCE_AUTHORITY
+LAST_UPDATED: 2026-08-05
+COMPATIBILITY: STSF==7.8.31
+PROFILE_CLAIMS: ["STSF_BASE_PROFILE"]
+
+# 2. PURPOSE_SCOPE
+STD-SPL-001 defines the parent standard for the SPL programming-language subsystem inside the self-contained STSF root system.
+
+SPL is the language and runtime-binding layer below STD and PRG. It does not create governing truth and does not override PRG mappings. SPL expresses approved program behavior through a deterministic, bounded, auditable language surface.
+
+This standard governs:
+- SPL language authority and reference material
+- lexical, grammar, type, expression, statement, function, validation, state, module, and execution semantics
+- compiler and semantic-analysis behavior
+- canonical intermediate representation
+- reference runtime and host registry
+- common-function library
+- user and operator instructions
+- conformance fixtures, examples, and regression tests
+- bootstrap and self-hosting planning material
+- SPL runtime-binding descriptions
+- SPL traceability to PRG and STD authority
+- SPL validation and failure behavior
+
+This version reconstructs the complete bounded SPL core from recovered PRG-SPL-001 v0.4.0 and PRG-SPL-SYS-001 v1.0.0 design evidence. It does not claim identity with unrecovered later drafts.
+
+# 3. DEFINITIONS
+SPL:
+The deterministic, explicit, bounded programming language governed by the active SPL language reference.
+
+SPL LANGUAGE REFERENCE:
+The complete package-local description of lexical forms, grammar, static semantics, runtime semantics, common functions, failures, and conformance.
+
+SPL COMPILER:
+The package-local program that tokenizes, parses, validates, type-checks, and emits canonical SPL IR.
+
+CANONICAL SPL IR:
+A deterministic JSON representation of accepted SPL source containing source identity, AST, semantic analysis, and compiler identity.
+
+REFERENCE RUNTIME:
+The deterministic tree-walking evaluator used to execute canonical SPL IR and verify runtime semantics.
+
+COMMON FUNCTION:
+A package-governed function made visible through an explicit SPL import and classified as pure or effectful.
+
+HOST REGISTRY:
+An explicit mapping from an `external verified` SPL function name to a host callable. Absence of an exact registration fails closed.
+
+MODULE STATE:
+The explicit runtime mapping for module-level SPL `state` declarations.
+
+LANGUAGE BINDING:
+The SPL artifact that binds a PRG program surface to SPL language and runtime behavior.
+
+STAGE-0 BINDING:
+The package-local Python host implementation used to bootstrap and test the SPL compiler and runtime. The host implementation is not SPL language authority.
+
+RECONSTRUCTED MATERIAL:
+Material created from recovered design evidence when the exact later source artifact was not recovered. Reconstructed material SHALL be labeled and SHALL NOT be represented as the missing historical original.
+
+# 4. SYSTEM_OVERVIEW
+The STSF authority layers are:
+
+std -> prg -> spl
+
+STD defines parent authority. PRG maps authority into callable program/function surfaces. SPL supplies language semantics, compiler behavior, canonical IR, runtime binding, and executable expression.
+
+The restored SPL subsystem contains:
+1. parent and language-binding standards
+2. complete language and error references
+3. compiler frontend
+4. static semantic validator and type checker
+5. canonical IR emitter and profile
+6. reference runtime with ModuleState and HostRegistry
+7. common-function catalog and implementations
+8. command-line operator interface
+9. positive, negative, IR, and runtime conformance fixtures
+10. user instructions, examples, troubleshooting, and bootstrap plan
+
+CMP may execute governed components beneath the STD/PRG/SPL authority chain but is not SPL authority.
+
+# 5. ARCHITECTURE
+## 5.1 AUTHORITY_POSITION
+SPL SHALL remain below PRG in the authority chain.
+
+SPL language semantics SHALL be defined by SPL-layer material governed through this parent standard.
+
+PRG implementation material MAY implement SPL compilation and execution but SHALL NOT silently widen the SPL language.
+
+## 5.2 REQUIRED_REFERENCE_SECTION
+The active package SHALL contain:
+- spl/reference/SPL-LANGUAGE-REFERENCE-001_v0.1.0_reconstructed.txt
+- spl/reference/SPL-LEXICAL-REFERENCE-001_v0.1.0.txt
+- spl/reference/SPL-GRAMMAR-REFERENCE-001_v0.1.0.txt
+- spl/reference/SPL-TYPE-SEMANTICS-REFERENCE-001_v0.1.0.txt
+- spl/reference/SPL-ERROR-REFERENCE-001_v0.1.0.txt
+- spl/docs/SPL-USER-GUIDE-001_v0.1.0.txt
+- spl/docs/SPL-COMPILER-RUNTIME-GUIDE-001_v0.1.0.txt
+- spl/docs/SPL-TROUBLESHOOTING-001_v0.1.0.txt
+- spl/stdlib/SPL-COMMON-FUNCTIONS-001_v0.1.0.txt
+- spl/stdlib/SPL-COMMON-FUNCTIONS-001_v0.1.0.json
+- spl/profiles/PRG-IR-PROFILE-001_v0.1.0_reconstructed.txt
+- spl/profiles/PRG-RUNTIME-BINDING-001_v0.1.0_reconstructed.txt
+- spl/profiles/SPL-IR-SCHEMA-001_v0.1.0.json
+- spl/system/PRG-SPL-SYS-001_v1.0.0_reconstructed.txt
+- spl/bootstrap/SPL-SELF-HOSTING-PLAN-001_v0.1.0.txt
+- spl/reconstruction/SPL-RECONSTRUCTION-PROVENANCE-001_v0.1.0.txt
+- spl/reconstruction/SPL-RECONSTRUCTION-LIMITS-001_v0.1.0.txt
+
+## 5.3 COMPILER_PIPELINE
+The compiler SHALL perform, in order:
+1. strict UTF-8 source intake
+2. deterministic lexical analysis
+3. deterministic recursive-descent parsing
+4. source-order and namespace validation
+5. type and effect validation
+6. bounded-loop proof validation
+7. canonical AST construction
+8. canonical semantic-analysis construction
+9. canonical JSON IR emission
+10. SHA-256 binding of source and IR
+
+No execution SHALL occur during compilation.
+
+## 5.4 STATIC_SEMANTIC_MODEL
+Static analysis SHALL enforce:
+- exactly one module declaration
+- imports before exports and declarations
+- explicit imports and exports
+- no wildcard imports
+- no shadowing
+- no forward references
+- explicit types for module declarations and function signatures
+- pure/effect separation
+- explicit module state
+- state mutation only in effect functions
+- bounded iteration with source-visible proof
+- complete record initialization
+- exhaustive option and enum matches
+- validation clauses that are Boolean and pure
+- positional calls with exact arity
+
+## 5.5 CANONICAL_IR_MODEL
+Canonical IR SHALL:
+- use schema `SPL_CANONICAL_IR/v1`
+- identify compiler and language profile
+- bind exact source bytes by SHA-256 and byte length
+- contain the canonical AST
+- contain canonical semantic analysis
+- contain an IR SHA-256 computed over canonical JSON excluding the `ir_sha256` member
+- use UTF-8, lexicographically sorted keys, no insignificant whitespace, and no non-finite numbers
+
+## 5.6 REFERENCE_RUNTIME_MODEL
+The reference runtime SHALL:
+- evaluate one module deterministically
+- initialize constants and state in source order
+- evaluate expressions left-to-right
+- short-circuit Boolean operators
+- execute bounded loops only within the validated bound
+- enforce validation statements before continuing
+- isolate module state in ModuleState
+- resolve `external verified` calls only through HostRegistry
+- reject missing host bindings
+- detect pure-function state mutation
+- emit deterministic runtime failures
+
+## 5.7 COMMON_FUNCTION_MODEL
+Common functions SHALL be imported explicitly from package-governed modules.
+
+Every common function SHALL declare:
+- module
+- name
+- parameter types
+- return type
+- purity/effect classification
+- deterministic semantics
+- failure behavior
+
+## 5.8 BINDING_AND_BOOTSTRAP_MODEL
+The Python implementation under `prg/spl_core/` is a stage-0 host implementation of the compiler and runtime.
+
+The stage-0 implementation SHALL be package-local, offline, deterministic, testable, and replaceable by a future self-hosted compiler without altering language authority.
+
+The self-hosting plan SHALL remain planning material until a compiler written in SPL produces byte-identical canonical IR across two bootstrap generations.
+
+# 6. INTERFACE_DEFINITIONS
+IFACE_SPL_DESCRIBE:
+Emits SPL purpose, active binding, reference inventory, compiler identity, and runtime identity.
+
+IFACE_SPL_LIST:
+Lists registered SPL bindings and restored language-subsystem surfaces.
+
+IFACE_SPL_VALIDATE:
+Verifies the package manifest, active bindings, complete reference inventory, compiler/runtime self-test, and conformance suite.
+
+IFACE_SPL_CHECK_SOURCE:
+Input: exact SPL source bytes.
+Output: PASS with module/source/IR hashes or FAIL with deterministic SPL error records.
+Side effects: none.
+
+IFACE_SPL_COMPILE_SOURCE:
+Input: exact SPL source bytes and source label.
+Output: canonical SPL IR.
+Side effects: none unless an operator adapter explicitly writes the returned IR.
+
+IFACE_SPL_RUN_SOURCE:
+Input: accepted SPL source, entry function name, JSON-compatible positional arguments, and optional explicit HostRegistry.
+Output: result, final ModuleState, and captured common-function output.
+
+IFACE_SPL_RUN_IR:
+Input: canonical verified SPL IR, entry function name, positional arguments, and optional HostRegistry.
+Output: the same runtime result shape as IFACE_SPL_RUN_SOURCE.
+
+IFACE_SPL_COMMON_FUNCTIONS:
+Emits the canonical common-function catalog.
+
+IFACE_SPL_REFERENCE:
+Resolves or prints the package-local SPL language reference path.
+
+# 7. DATA_MODELS
+SPLCompilerResult SHALL contain:
+- schema
+- compiler identifier and version
+- language identifier and profile
+- IR profile identifier
+- source name, SHA-256, and byte length
+- module name
+- canonical AST
+- canonical semantic analysis
+- IR SHA-256
+
+SPLRuntimeResult SHALL contain:
+- status
+- module
+- entry
+- result
+- final state
+- ordered captured output
+
+SPLFunctionRecord SHALL contain:
+- module
+- name
+- ordered parameter types
+- return type
+- effect classification
+- description
+
+SPLConformanceResult SHALL contain:
+- status
+- accepted fixture counts
+- rejected fixture counts
+- runtime vector counts
+- failed case records
+- compiler and runtime identities
+
+# 8. ALGORITHMIC_FORMALISM
+SPL subsystem validation SHALL follow this sequence:
+1. Verify the complete root manifest before importing active SPL implementation modules.
+2. Resolve the active SPL family through registry/PARENT_STANDARD_REGISTRY.json.
+3. Validate the active SPL binding against exact parent STD, parent PRG, and entrypoint paths.
+4. Verify every required reference, documentation, profile, standard-library, example, fixture, and test path.
+5. Execute the compiler/runtime conformance runner in a bounded package-local subprocess.
+6. Require every accepted fixture to compile.
+7. Require every rejected fixture to fail with the expected error family.
+8. Require every runtime vector to produce the expected result, state, output, or runtime error.
+9. Verify canonical IR reproducibility by compiling the same source twice and comparing exact bytes and hashes.
+10. Emit PASS only when all required surfaces and behavior checks pass.
+
+# 9. DEPENDENCIES
+DEPENDS_ON: STD-STSF-001_v7.8.31
+DEPENDS_ON: STD-PRG-001_v0.3.2
+DEPENDS_ON: registry/PARENT_STANDARD_REGISTRY.json
+DEPENDS_ON: Python 3 standard library for stage-0 compiler/runtime hosting
+
+Recovered reconstruction evidence:
+- PRG-SPL-001 v0.4.0 complete language specification draft
+- PRG-SPL-SYS-001 v1.0.0 system architecture draft
+
+# 10. CONSTRAINTS
+SPL SHALL NOT:
+- override STD authority
+- invent active PRG mappings
+- activate draft behavior as accepted production authority
+- silently mutate source during checking or compilation
+- create hidden runtime residue during validation
+- bypass root package manifest validation
+- execute arbitrary filesystem paths or unregistered STSF entrypoints
+- infer imports, effects, state, host capabilities, or unbounded iteration
+- represent reconstructed material as an unrecovered original
+- claim self-hosting before bootstrap evidence exists
+
+# 11. FAILURE_MODES
+ERR_SPL_MANIFEST
+Root package manifest is absent or invalid.
+
+ERR_SPL_REFERENCE_INCOMPLETE
+One or more required SPL reference surfaces are absent or unregistered.
+
+ERR_SPL_CONFORMANCE_FAILED
+Compiler, semantic, IR, or runtime conformance tests fail.
+
+ERR-PRG-SPL-001 through ERR-PRG-SPL-012-005
+Language lexical, syntax, semantic, call, effect, bounded-loop, and runtime failures defined by the error reference.
+
+ERR_SPL_HOST_BINDING_MISSING
+An `external verified` function has no exact HostRegistry binding.
+
+ERR_SPL_IR_HASH
+Canonical IR fails its hash binding.
+
+ERR_SPL_BOOTSTRAP_UNPROVEN
+A self-hosting or activation claim lacks required bootstrap evidence.
+
+# 12. SECURITY_CONSIDERATIONS
+SPL is an execution path. The implementation must remain explicit, offline, deterministic, bounded, package-local, and subordinate to STD and PRG authority.
+
+Compilation SHALL have no execution side effects.
+
+Runtime host access SHALL occur only through explicit common functions or exact HostRegistry bindings.
+
+Unbounded loops, hidden mutable state, wildcard imports, shadowing, forward references, implicit effects, and undeclared external linkage are forbidden.
+
+# 13. VALIDATION_CRITERIA
+A conforming SPL subsystem SHALL demonstrate:
+- complete required reference inventory
+- deterministic tokenization and parsing
+- static rejection of invalid source
+- canonical byte-identical IR generation
+- explicit type and effect checking
+- bounded-loop proof enforcement
+- ModuleState isolation
+- HostRegistry fail-closed behavior
+- common-function catalog/implementation agreement
+- positive and negative conformance fixtures
+- runtime vectors for success and failure behavior
+- active binding traceability to exact STD and PRG paths
+- no runtime residue after validation
+- no self-hosting claim without bootstrap proof
+
+# 14. IMPLEMENTATION_GUIDELINES
+NON_NORMATIVE: true
+
+Keep the language small, explicit, and auditable. Prefer deterministic rejection to implementation-defined behavior.
+
+Add language features only through versioned reference and conformance updates.
+
+Retain recovered historical drafts as provenance evidence, not as silently promoted authority.
+
+# 15. VERSIONING_POLICY
+v0.1.0: Seed parent placeholder.
+v0.2.0: Binding/bootstrap parent standard.
+v0.3.1: Manifest-first, registry-bound execution correction.
+v0.4.0: Restores the complete reconstructed SPL language subsystem, reference section, compiler, semantic validator, canonical IR, runtime, common functions, instructions, fixtures, and bootstrap planning surface.

@@ -1,0 +1,16 @@
+SPL LEXICAL REFERENCE
+IDENTIFIER: SPL-LEXICAL-REFERENCE-001
+VERSION: 0.1.1
+GOVERNED_BY: std/STD-SPL-001_v0.4.2.txt
+
+1. Encoding: strict UTF-8.
+2. Newlines: LF or CRLF are accepted as whitespace; strings may not contain raw newlines.
+3. Identifier: [A-Za-z_][A-Za-z0-9_]* excluding reserved keywords.
+4. Integer: 0 or [1-9][0-9]*. Sign is a unary operator.
+5. Boolean: true or false.
+6. String: double-quoted; permitted escapes are \\, \", \n, \r, \t.
+7. Comments: // to end of line; /* ... */ non-nested block comment.
+8. Delimiters: ( ) { } [ ] , : ; .
+9. Operators: = -> => + - * / == != < <= > >= && || !
+10. Longest match applies. Keywords take precedence over identifiers.
+11. Invalid characters, invalid escapes, nested comments, leading-zero integers, and unterminated tokens fail with ERR-PRG-SPL-001.

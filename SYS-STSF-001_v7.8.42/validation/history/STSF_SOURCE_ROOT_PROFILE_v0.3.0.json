@@ -1,0 +1,40 @@
+{
+  "profile_id": "STSF_SOURCE_ROOT_PROFILE",
+  "version": "0.3.0",
+  "required_directories": [
+    "std",
+    "prg",
+    "spl",
+    "cmp",
+    "registry",
+    "tools",
+    "validation",
+    "reports",
+    "archive"
+  ],
+  "required_entrypoints": [
+    "stsf.py",
+    "std.py",
+    "prg.py",
+    "spl.py",
+    "cmp.py"
+  ],
+  "active_standard_glob": "std/STD-*.txt",
+  "cmp_adapter": "cmp/cmp",
+  "package": "STSF_SOURCE_v0.1.24",
+  "required_registries": [
+    "registry/PARENT_STANDARD_REGISTRY.json",
+    "registry/TOOLS_REGISTRY.json"
+  ],
+  "canonical_family_registry": "registry/PARENT_STANDARD_REGISTRY.json",
+  "manifest_policy": {
+    "json_excludes": [
+      "MANIFEST.json",
+      "MANIFEST.sha256"
+    ],
+    "sha256_excludes": [
+      "MANIFEST.sha256"
+    ],
+    "sha256_covers_manifest_json": true
+  }
+}

@@ -13,3 +13,6 @@
 *.tar.gz binary
 *.tgz binary
 *.zip binary
+
+# Preserve the bytes covered by the source package manifest.
+/SYS-STSF-001_v7.8.42/** -text !eol

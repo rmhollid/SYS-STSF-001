@@ -1,0 +1,6 @@
+STSF_SOURCE_v0.1.48 RELEASE AUDIT
+
+STATUS: SEALED_BLUEPRINT_PRE_DVA
+SCOPE: Numeric lower-bound repair for counts, ordinals, byte lengths, and source line coordinates.
+AUTHORITY: STD-STSF-004 v7.8.23 unchanged.
+VALIDATION: Final DVA candidate and published archive require independent verification evidence outside this package.

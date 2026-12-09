@@ -1,0 +1,7 @@
+STSF_SOURCE_v0.1.34
+- Repaired the ninth identified governing-standard defect without changing STSF authority version 7.8.23.
+- Defined three named profiles consistently: two document-conformance profiles and one source-system package-context profile.
+- Clarified that physical package conformance is evaluated only through IFACE_VALIDATE_SOURCE_SYSTEM.
+- Confirmed that the package-context profile and STSF_CODEBASE_PROFILE do not imply one another.
+- Retained PRG-VALIDATE-001_v0.1.12 because it already recognizes all three profile identifiers.
+- Preserved the tenth identified minimal-root SPL omission for separate repair.

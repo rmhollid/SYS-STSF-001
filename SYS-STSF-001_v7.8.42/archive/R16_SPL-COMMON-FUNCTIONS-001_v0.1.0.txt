@@ -1,0 +1,60 @@
+SPL COMMON FUNCTIONS
+IDENTIFIER: SPL-COMMON-FUNCTIONS-001
+VERSION: 0.1.0
+GOVERNED_BY: std/STD-SPL-001_v0.4.0.txt
+
+spl.core.io
+- print(String) -> Unit [effect]
+  Write one text line to standard output.
+- print_int(Int) -> Unit [effect]
+  Write one integer line to standard output.
+
+spl.core.list
+- append(List[T], T) -> List[T] [pure]
+  Return a new list with one appended item.
+- first(List[T]) -> Option[T] [pure]
+  First element as Option.
+- is_empty(List[T]) -> Bool [pure]
+  Test whether a list is empty.
+- length(List[T]) -> Int [pure]
+  List element count.
+
+spl.core.math
+- abs(Int) -> Int [pure]
+  Absolute integer value.
+- clamp(Int, Int, Int) -> Int [pure]
+  Clamp an integer to inclusive bounds.
+- max(Int, Int) -> Int [pure]
+  Larger integer.
+- min(Int, Int) -> Int [pure]
+  Smaller integer.
+
+spl.core.option
+- is_some(Option[T]) -> Bool [pure]
+  Test whether an option is Some.
+- unwrap_or(Option[T], T) -> T [pure]
+  Return contained value or fallback.
+
+spl.core.string
+- concat(String, String) -> String [pure]
+  Concatenate two strings.
+- contains(String, String) -> Bool [pure]
+  Test substring presence.
+- length(String) -> Int [pure]
+  Unicode scalar sequence length.
+- starts_with(String, String) -> Bool [pure]
+  Test prefix presence.
+
+spl.core.validation
+- all(List[Bool]) -> Bool [pure]
+  True when every Boolean is true.
+- any(List[Bool]) -> Bool [pure]
+  True when any Boolean is true.
+
+IMPORT RULES
+Every function is imported explicitly, for example:
+import spl.core.math { clamp };
+
+PURE functions have no ModuleState or HostRegistry effects.
+EFFECT functions are permitted only from effect SPL functions.
+All list and option functions return new immutable values.

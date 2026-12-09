@@ -1,0 +1,12 @@
+{
+  "package": "STSF_SOURCE_v0.1.13",
+  "repair_target": "add validate commands to std.py, prg.py, and spl.py",
+  "source_base": "STSF_SOURCE_v0.1.12",
+  "changes": [
+    "std.py now supports describe, list, and validate",
+    "prg.py now supports describe, list, and validate",
+    "spl.py now supports describe, list, and validate",
+    "layer validators check required STSF, PRG, SPL, and CMP family bindings"
+  ],
+  "status": "completed"
+}

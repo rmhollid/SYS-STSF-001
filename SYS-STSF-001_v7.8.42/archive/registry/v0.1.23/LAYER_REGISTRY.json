@@ -1,0 +1,29 @@
+{
+  "registry_id": "LAYER_REGISTRY",
+  "version": "0.1.0",
+  "package_version": "STSF_SOURCE_v0.1.23",
+  "layer_order": [
+    "STD",
+    "PRG",
+    "SPL",
+    "CMP"
+  ],
+  "layers": {
+    "STD": {
+      "directory": "std",
+      "entrypoint": "std.py"
+    },
+    "PRG": {
+      "directory": "prg",
+      "entrypoint": "prg.py"
+    },
+    "SPL": {
+      "directory": "spl",
+      "entrypoint": "spl.py"
+    },
+    "CMP": {
+      "directory": "cmp",
+      "entrypoint": "cmp.py"
+    }
+  }
+}

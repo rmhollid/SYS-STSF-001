@@ -1,0 +1,67 @@
+# 1. DOCUMENT_METADATA
+NAME: "SPL_LAYER_PYTHON_BINDING"
+CATEGORY: "SPL_LANGUAGE_BINDING"
+IDENTIFIER: "SPL-SPL-001"
+VERSION: "0.2.1"
+STATUS: "DRAFT"
+AUTHOR: "Robert Michael Holliday"
+AUTHORITATIVE_BODY: "STSF Governance Authority"
+LAST_UPDATED: "2026-06-19"
+COMPATIBILITY: "STSF==7.8.23"
+PROFILE_CLAIMS: ["STSF_BASE_PROFILE"]
+
+# 2. PURPOSE_SCOPE
+Defines the stage-0 Python language/runtime binding for SPL self-validation and binding resolution.
+
+# 3. DEFINITIONS
+Binding
+A bounded language/runtime description that connects an approved PRG implementation to its executable host surface.
+
+Stage-0 Runtime
+The deterministic Python operator surface used while native SPL execution is not claimed.
+
+# 4. SYSTEM_OVERVIEW
+This binding is subordinate to `std/STD-SPL-001_v0.3.0.txt` and `prg/PRG-SPL-001_v0.2.1.py`. It does not create authority, widen scope, or activate undeclared behavior.
+
+# 5. ARCHITECTURE
+The binding resolves through `spl.py` using the Python 3 standard runtime. Source remains package-local and offline.
+
+# 6. INTERFACE_DEFINITIONS
+The binding supports local describe, validate, resolve, and execute behavior only where the parent PRG exposes those operations.
+
+# 7. DATA_MODELS
+BindingRecord contains identifier, version, parent standard, parent PRG, runtime, entrypoint, compatibility, and failure policy.
+
+# 8. ALGORITHMIC_FORMALISM
+Resolution verifies the parent paths, runtime availability, entrypoint existence, and declared compatibility before execution.
+
+# 9. DEPENDENCIES
+Python 3 and the STSF package-local parent artifacts.
+
+# 10. CONSTRAINTS
+The binding shall not use hidden execution, network access, shell interpretation, authority escalation, or unregistered entrypoints.
+
+# 11. FAILURE_MODES
+ERR_SPL_PARENT_MISSING
+A declared parent artifact is absent.
+
+ERR_SPL_ENTRYPOINT_MISSING
+The declared entrypoint is absent.
+
+ERR_SPL_RUNTIME_UNAVAILABLE
+The declared runtime is unavailable.
+
+ERR_SPL_AUTHORITY
+Execution exceeds the declared parent authority.
+
+# 12. SECURITY_CONSIDERATIONS
+Execution remains local, explicit, auditable, and bounded to declared package paths.
+
+# 13. VALIDATION_CRITERIA
+The binding passes when its parent STD and PRG exist, its entrypoint exists, its runtime resolves, and its document validates against STSF 7.8.23.
+
+# 14. IMPLEMENTATION_GUIDELINES
+A future native SPL runtime may replace the stage-0 Python bridge without changing parent authority.
+
+# 15. VERSIONING_POLICY
+Version 0.2.1 is the reconstructed STSF 7.8.23 binding. Any required interface or runtime-contract change requires a minor or major increment according to compatibility impact.

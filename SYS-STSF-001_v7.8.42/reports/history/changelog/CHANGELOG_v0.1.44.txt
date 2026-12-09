@@ -1,0 +1,19 @@
+STSF_SOURCE_v0.1.44 CHANGELOG
+DATE: 2026-08-05
+SCOPE: source-system SPL document compliance propagation
+
+CORRECTED
+- A source system can no longer be classified COMPLIANT when its supplied SPL document is valid but NON_COMPLIANT.
+- Source-system compliance now requires both the parent standard document and SPL language document to be COMPLIANT.
+- SPL invalidity remains a CRITICAL source-system failure under VAL-STSF-025.
+- A valid but noncompliant SPL document makes the source system NON_COMPLIANT without duplicating the embedded document findings as source-system defects.
+- Native validator self-test and root validation include a focused legacy-SPL regression.
+
+CHANGED
+- STSF root program: PRG-STSF-CORE-001 v0.1.21 -> v0.1.22.
+- STSF root SPL binding: SPL-STSF-CORE-001 v0.2.7 -> v0.2.8.
+- Validator runtime: PRG-VALIDATE-001 v0.1.19 -> v0.1.20.
+
+UNCHANGED AUTHORITY
+- STD-STSF-004 remains v7.8.23.
+- STD-VALIDATE-001 remains v0.1.5.

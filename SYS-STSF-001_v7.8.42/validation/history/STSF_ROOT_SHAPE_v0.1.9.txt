@@ -1,0 +1,32 @@
+STSF_ROOT_SHAPE_v0.1.9
+
+Required root files:
+- stsf.py
+- std.py
+- prg.py
+- spl.py
+- cmp.py
+- read me.txt
+- MANIFEST.json
+- MANIFEST.sha256
+
+Required directories:
+- std/
+- prg/
+- spl/
+- validation/
+- reports/
+
+Required layer families:
+- STSF
+- PRG
+- SPL
+- CMP
+
+Required family binding pattern:
+- std/STD-{FAMILY}-*.txt
+- prg/PRG-{FAMILY}-*.py
+- spl/SPL-{FAMILY}-*.txt
+
+Status:
+This root shape reflects the corrected STSF self-contained/self-hosting model.

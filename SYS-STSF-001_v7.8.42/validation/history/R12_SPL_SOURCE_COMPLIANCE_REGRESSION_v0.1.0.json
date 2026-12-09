@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "checks": 8,
+  "source_system_result": {
+    "source_system_validity_classification": "VALID",
+    "source_system_compliance_classification": "NON_COMPLIANT",
+    "defects": [],
+    "parent_document_validation_result": {
+      "structural_acceptance_status": "STRUCTURALLY_ACCEPTED",
+      "validity_classification": "VALID",
+      "compliance_classification": "COMPLIANT",
+      "exact_version_status": "EXACT_VERSION",
+      "archival_status": "ACTIVE_EVALUATION",
+      "defects": [],
+      "hash_computation_status": "SUCCEEDED",
+      "canonical_hash": "571b8603a9ef222090b0228dc2b189532f63f4534f2bc29bbf37c6e210561a57",
+      "canonical_ast_digest": "571b8603a9ef222090b0228dc2b189532f63f4534f2bc29bbf37c6e210561a57",
+      "validation_output_mode": "standard",
+      "canonical_evidence_mode": "standard"
+    },
+    "spl_document_validation_result": {
+      "structural_acceptance_status": "STRUCTURALLY_ACCEPTED",
+      "validity_classification": "VALID",
+      "compliance_classification": "NON_COMPLIANT",
+      "exact_version_status": "LEGACY",
+      "archival_status": "ACTIVE_EVALUATION",
+      "defects": [],
+      "hash_computation_status": "SUCCEEDED",
+      "canonical_hash": "d71f9238cb986d6e72649df90d46f2bbfc8480bb83a05626d4c0110f8ff73d36",
+      "canonical_ast_digest": "d71f9238cb986d6e72649df90d46f2bbfc8480bb83a05626d4c0110f8ff73d36",
+      "validation_output_mode": "standard",
+      "canonical_evidence_mode": "standard"
+    }
+  }
+}

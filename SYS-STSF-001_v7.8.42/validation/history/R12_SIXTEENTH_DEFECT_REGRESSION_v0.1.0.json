@@ -1,0 +1,83 @@
+{
+  "package": "STSF_SOURCE_v0.1.50",
+  "scope": "numeric lower bounds for counts ordinals lengths and source lines",
+  "status": "PASS",
+  "check_count": 15,
+  "checks": [
+    {
+      "check": "root_standard_numeric_minimums_complete",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "tool_standard_numeric_minimums_complete",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "severity_counts_zero_valid",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "severity_counts_negative_invalid",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "summary_count_one_valid",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "summary_count_zero_invalid",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "canonical_stream_zero_length_valid",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "canonical_stream_negative_length_invalid",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "generated_artifact_negative_length_invalid",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "canonical_section_zero_ordinal_invalid",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "parsed_section_zero_line_invalid",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "parsed_section_reverse_range_invalid",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "parsed_subsection_zero_line_invalid",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "record_candidate_zero_line_invalid",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "record_candidate_reverse_range_invalid",
+      "status": "PASS",
+      "detail": null
+    }
+  ]
+}

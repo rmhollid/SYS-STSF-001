@@ -1,0 +1,37 @@
+{
+  "package": "SYS-STSF-001_v7.8.31",
+  "package_version": "7.8.31",
+  "status": "REVIEW_INCOMPLETE",
+  "change_scope": "R07 / F01 ONLY: reconcile core STD version schemas and exact-version constants; preserve all runtime implementations and R06 records",
+  "conformance_claim": "NONE",
+  "release_claim": "REVIEW_BUILD_ONLY",
+  "governing_standard": {
+    "identifier": "STD-STSF-001",
+    "version": "7.8.31",
+    "path": "std/STD-STSF-001_v7.8.31_reconstructed_REVIEW.txt"
+  },
+  "source_baseline": {
+    "package": "SYS-STSF-001_v7.8.30 R06",
+    "sha256": "980414fb05b90b4b8244ad7caf743a26bc2c0f7bdc786b6797e1c247fbd6c3be"
+  },
+  "verification_at_package_construction": "NOT_RUN; final native evidence is emitted externally against the sealed candidate",
+  "finding_states": {
+    "F01": "TEXT_VERSION_CONTRACT_REPAIRED; EXACT_VERSION_VALIDATOR_RECONSTRUCTION_PENDING",
+    "F02": "OPEN",
+    "F03": "OPEN",
+    "F04": "OPEN",
+    "F05": "OPEN",
+    "F06": "OPEN",
+    "F07": "OPEN",
+    "F08": "OPEN",
+    "F09": "OPEN"
+  },
+  "known_limits": [
+    "Kernel still expects package 7.8.27; native package validation remains blocked by MANIFEST_IDENTITY_MISMATCH.",
+    "Bundled validator still evaluates STSF 7.8.23 and cannot certify the new 7.8.31 STD.",
+    "Core PRG/SPL and dependent standards remain unreconstructed; all R06 function registration bytes are preserved as legacy claims.",
+    "Transition descriptor retains its 18-field shape; closed descriptor reconstruction remains pending.",
+    "Full function traceability, six integral artifacts, boundary repairs and self-test repair remain pending.",
+    "Other carried-forward current evidence is historical in scope and does not certify this candidate."
+  ]
+}

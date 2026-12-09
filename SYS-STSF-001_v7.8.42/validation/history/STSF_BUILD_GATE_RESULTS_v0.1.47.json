@@ -1,0 +1,70 @@
+{
+  "package": "STSF_SOURCE_v0.1.47",
+  "operation": "stsf.validate",
+  "status": "PASS",
+  "gate_count": 15,
+  "gates": [
+    {
+      "gate": "MANIFEST_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "ROOT_SAFETY",
+      "status": "PASS"
+    },
+    {
+      "gate": "PARENT_REGISTRY_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "PRG_STATIC_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "STD_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "PRG_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "SPL_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "CMP_RUNTIME_TESTS",
+      "status": "PASS"
+    },
+    {
+      "gate": "CORE_SECURITY_TESTS",
+      "status": "PASS"
+    },
+    {
+      "gate": "SPL_SOURCE_COMPLIANCE_TESTS",
+      "status": "PASS"
+    },
+    {
+      "gate": "RECORD_PLACEMENT_TESTS",
+      "status": "PASS"
+    },
+    {
+      "gate": "CANONICAL_AUDIT_REQUEST_TESTS",
+      "status": "PASS"
+    },
+    {
+      "gate": "SUMMARY_LOCATION_TESTS",
+      "status": "PASS"
+    },
+    {
+      "gate": "NORMALIZATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "RESIDUE",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "evidence_scope": "sealed blueprint pre-DVA; final candidate independently verified outside package"
+}

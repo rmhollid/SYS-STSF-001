@@ -1,0 +1,19 @@
+{
+  "report_id": "STSF_NAME_VERSION_NORMALIZATION_AUDIT",
+  "version": "0.1.21",
+  "package": "STSF_SOURCE_v0.1.21",
+  "date": "2026-06-18",
+  "scope": "active name and version normalization",
+  "governing_stsf": "STD-STSF-004_v7.8.23_reconstructed.txt",
+  "cti_execution": false,
+  "historical_identity_rewrite": false,
+  "status": "PASS",
+  "verified_checks": [
+    "active filename/internal-version agreement",
+    "registry reference resolution",
+    "Python compilation",
+    "root entrypoint validation",
+    "STD-VALIDATE self-test",
+    "runtime residue check"
+  ]
+}

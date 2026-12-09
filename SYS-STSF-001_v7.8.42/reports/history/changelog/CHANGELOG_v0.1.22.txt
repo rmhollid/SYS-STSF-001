@@ -1,0 +1,7 @@
+STSF_SOURCE v0.1.22
+- Replaced provisional STD-CMP/PRG-CMP/SPL-CMP active chain with STD-COMPUTE-001, PRG-COMPUTE-001, and SPL-COMPUTE-PYTHON-001.
+- Added canonical cmp/ host adapter surface and compute tests.
+- Repaired STD-PRG-001 metadata and incremented it to v0.3.0.
+- Separated authority, layer, family, and active-artifact registries.
+- Replaced shallow root validation with strict standards, semantic registry, layer, and compute validation.
+- Moved inherited reports and validation records into history boundaries.

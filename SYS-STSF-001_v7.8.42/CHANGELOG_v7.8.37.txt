@@ -1,0 +1,1 @@
+R13: reconstruct all active family STD/PRG/SPL bindings for governing STSF 7.8.31; complete per-function PRG registration and exact source binding; retire the separate validator and historical current evidence; generate all six integral surfaces. Native sealed-candidate validation is required before release.

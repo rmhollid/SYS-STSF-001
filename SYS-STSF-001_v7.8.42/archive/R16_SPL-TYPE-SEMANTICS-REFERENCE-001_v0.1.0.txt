@@ -1,0 +1,42 @@
+SPL TYPE AND SEMANTICS REFERENCE
+IDENTIFIER: SPL-TYPE-SEMANTICS-REFERENCE-001
+VERSION: 0.1.0
+GOVERNED_BY: std/STD-SPL-001_v0.4.0.txt
+
+PRIMITIVES
+Int: arbitrary-precision signed integer at runtime; source literals are unsigned and unary minus forms negatives.
+Bool: true or false.
+String: Unicode text decoded from strict UTF-8.
+Unit: one value, written ().
+
+COMPOSITES
+List[T]: immutable ordered list of homogeneous T values.
+Option[T]: None or Some(T).
+Record: nominal named immutable field collection.
+Enum: nominal named set of nullary variants.
+Type aliases: transparent.
+
+FUNCTIONS
+Every function has ordered positional parameters, explicit return type, and pure/effect classification.
+Pure functions cannot read/write state or call effect functions.
+Effect functions may access state and approved host surfaces.
+
+STATE
+Only module-level `state` is mutable. Assignment replaces the entire state value. Local bindings, parameters, constants, record fields, and list elements are immutable.
+
+CALLS
+Arguments evaluate left-to-right. Arity and types must match exactly, subject to T substitution for governed common functions.
+
+MATCH
+Option matches require None and Some exactly once.
+Enum matches require every variant exactly once.
+All arms must have the same result type.
+
+BOUNDED LOOPS
+The compiler must prove list length <= declared compile-time bound. Runtime checks the bound again.
+
+RUNTIME ORDER
+Imports resolve first. Module declarations initialize in source order. Function operands and arguments evaluate left-to-right. Boolean && and || short-circuit.
+
+FAILURE
+Division by zero, invalid index, failed validation, reject, missing host binding, and external host failure are deterministic SPL runtime errors.

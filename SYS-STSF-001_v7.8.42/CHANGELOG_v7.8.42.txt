@@ -1,0 +1,1 @@
+R18: preserve emitted-only canonical metadata identity; correct current regression output package labels and verify absent optional fields remain absent. All software validation and external adversarial checks are bound to the sealed candidate.

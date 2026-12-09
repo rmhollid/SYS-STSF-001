@@ -1,0 +1,24 @@
+STSF_SOURCE_v0.1.36 RELEASE AUDIT
+STATUS: PASS_PENDING_FINAL_ARCHIVE_VERIFICATION
+CTI_STATUS: VALIDATED_DECISION_SUPPORT_ONLY
+
+GOVERNING AUTHORITY
+- STD-STSF-004 remains authority version 7.8.23 with STATUS REVIEW.
+- This reconstruction repairs only the missing SPL semantic and authority-binding checks in IFACE_VALIDATE_SOURCE_SYSTEM.
+
+ELEVENTH DEFECT REPAIR
+- SPL language bytes are validated independently through IFACE_VALIDATE_DOCUMENT.
+- Intrinsically invalid SPL material is a CRITICAL source-system defect under VAL-STSF-025.
+- Missing parent STD or PRG source references are MAJOR source-system defects under VAL-STSF-026.
+- Source-system output includes spl_document_validation_result when SPL validation is attempted.
+- The included validator runtime is PRG-VALIDATE-001_v0.1.13.
+
+SCOPE CONTROL
+- Active PRG, SPL, and CMP family standards and runtimes changed: 0.
+- Included validator authority remains 0.1.5.
+- CTI supplied validated decision support and no mutation authority.
+- DVA alone shall mutate the verified baseline archive.
+
+PUBLICATION CONDITION
+- DVA inspect, plan, apply, and independent verify shall PASS.
+- The DVA-produced archive shall pass manifest, native package, focused SPL-validation, exact-scope, and residue verification.
