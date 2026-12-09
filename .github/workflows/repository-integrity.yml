@@ -12,63 +12,147 @@ permissions:
 jobs:
   repository-integrity:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-      - name: Verify archive integrity and safety
+      - name: Verify source inventory and run native validation
         shell: bash
         run: |
           python3 - <<'PY'
-          from pathlib import Path
+          from pathlib import Path, PurePosixPath
           import hashlib
+          import json
+          import os
+          import re
+          import subprocess
           import tarfile
-          import sys
 
-          failures = []
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
 
-          archives = sorted(Path(".").glob("*.tar.gz"))
-          for archive in archives:
+          def safe_path(name):
+              return isinstance(name, str) and bool(name) and all(
+                  part not in ("", ".", "..") for part in name.split("/")
+              ) and "\\" not in name and not PurePosixPath(name).is_absolute()
+
+          def digest(path):
+              with path.open("rb") as stream:
+                  return hashlib.file_digest(stream, "sha256").hexdigest()
+
+          def inventory(root):
+              files = set()
+              for path in root.rglob("*"):
+                  require(not path.is_symlink(), f"Unexpected link: {path}")
+                  require(path.is_file() or path.is_dir(), f"Unexpected entry: {path}")
+                  if path.is_file():
+                      files.add(path.relative_to(root).as_posix())
+              return files
+
+          def verify(root):
+              require(root.is_dir() and not root.is_symlink(), f"Invalid package root: {root}")
+              files = inventory(root)
+              require({"MANIFEST.json", "MANIFEST.sha256"} <= files,
+                      f"Missing manifests: {root}")
+              hashes = {}
+              for row in (root / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
+                  match = re.fullmatch(r"([0-9a-f]{64})  (.+)", row)
+                  require(match is not None, f"Malformed hash row: {root}")
+                  expected, name = match.groups()
+                  require(safe_path(name) and name not in hashes, f"Unsafe or duplicate path: {name}")
+                  hashes[name] = expected
+              require(set(hashes) == files - {"MANIFEST.sha256"},
+                      f"SHA-256 inventory mismatch: {root}")
+              for name, expected in sorted(hashes.items()):
+                  require(digest(root / name) == expected, f"SHA-256 mismatch: {root / name}")
+              manifest = json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))
+              declared = manifest.get("files")
+              require(isinstance(declared, list) and all(safe_path(p) for p in declared),
+                      f"Invalid JSON inventory: {root}")
+              require(len(declared) == len(set(declared)) and
+                      set(declared) == files - {"MANIFEST.json", "MANIFEST.sha256"},
+                      f"JSON inventory mismatch: {root}")
+              require(manifest.get("package") == root.name and
+                      manifest.get("version") == root.name.removeprefix("SYS-STSF-001_v"),
+                      f"Manifest identity mismatch: {root}")
+              print(f"{root}: {len(hashes)} manifest hashes verified", flush=True)
+              return digest(root / "MANIFEST.sha256")
+
+          # Verify root transport archives when present; their absence is not
+          # a substitute for verifying the tracked source packages.
+          for archive in sorted(Path(".").glob("*.tar.gz")):
               sidecar = Path(str(archive) + ".sha256")
-              if not sidecar.is_file():
-                  failures.append(f"{archive}: missing {sidecar.name}")
-                  continue
+              require(archive.is_file() and not archive.is_symlink() and
+                      sidecar.is_file() and not sidecar.is_symlink(),
+                      f"Missing or unsafe archive/sidecar: {archive}")
+              expected = sidecar.read_text(encoding="utf-8").split()
+              require(bool(expected) and re.fullmatch(r"[0-9a-f]{64}", expected[0])
+                      and digest(archive) == expected[0], f"Archive digest mismatch: {archive}")
+              with tarfile.open(archive, "r:gz") as tar:
+                  seen = set()
+                  for member in tar:
+                      require(safe_path(member.name) and member.name not in seen and
+                              (member.isfile() or member.isdir()),
+                              f"Unsafe or duplicate archive member: {member.name}")
+                      seen.add(member.name)
 
-              expected = sidecar.read_text(encoding="utf-8").strip().split()[0].lower()
-              actual = hashlib.sha256(archive.read_bytes()).hexdigest()
-              if expected != actual:
-                  failures.append(f"{archive}: SHA-256 mismatch")
-                  continue
+          packages = []
+          for root in Path(".").glob("SYS-STSF-001_v*"):
+              match = re.fullmatch(r"SYS-STSF-001_v([0-9]+)\.([0-9]+)\.([0-9]+)", root.name)
+              require(match is not None and root.is_dir() and not root.is_symlink(),
+                      f"Invalid versioned package: {root}")
+              version = tuple(map(int, match.groups()))
+              require(root.name == "SYS-STSF-001_v" + ".".join(map(str, version)),
+                      f"Noncanonical version: {root}")
+              packages.append((version, root))
+          require(bool(packages), "No versioned STSF source packages found")
+          packages.sort()
+          active = packages[-1][1]
+          # Historical Git imports may omit empty directories. Verify their
+          # file integrity, but do not present them as current conformance.
+          baseline = {root: verify(root) for _, root in packages}
+          print(f"Active package: {active}", flush=True)
 
-              try:
-                  with tarfile.open(archive, "r:gz") as tf:
-                      for member in tf.getmembers():
-                          p = Path(member.name)
-                          if p.is_absolute() or ".." in p.parts:
-                              failures.append(f"{archive}: unsafe path {member.name!r}")
-                          if member.issym() or member.islnk() or member.isdev() or member.isfifo():
-                              failures.append(f"{archive}: special/link entry not accepted: {member.name!r}")
-              except Exception as exc:
-                  failures.append(f"{archive}: cannot inspect archive: {exc}")
+          for directory in ("std", "prg", "spl", "cmp", "registry", "tools",
+                            "validation", "reports", "archive", "artifacts"):
+              require((active / directory).is_dir(), f"Missing active directory: {directory}")
+          binding = json.loads((active / "SOURCE_SYSTEM_BINDING.json").read_text(encoding="utf-8"))
+          require(binding.get("system_root_name") == active.name and
+                  binding.get("runnable_entrypoint") == "stsf.py",
+                  "Active source-system identity mismatch")
+          for name in ("stsf.py", "std.py", "prg.py", "spl.py", "cmp.py"):
+              entry = active / name
+              require(entry.is_file() and os.access(entry, os.X_OK), f"Missing executable: {entry}")
 
-          # When canonical source-system authority containers are present,
-          # require the complete minimal authority set rather than a partial import.
-          authority = [Path("std"), Path("prg"), Path("spl")]
-          present = [p.exists() for p in authority]
-          if any(present) and not all(present):
-              failures.append("partial authority import: std/, prg/, and spl/ must appear together")
+          # Native validation includes source-system validation and self-test.
+          # Preserve the native result outside the sealed source tree.
+          report = Path(os.environ["RUNNER_TEMP"]) / "stsf-native-validation.json"
+          with report.open("wb") as output:
+              result = subprocess.run(["./stsf.py", "validate"], cwd=active, stdout=output,
+                                      timeout=600, check=False)
+          require(result.returncode == 0, f"Native validation exited {result.returncode}; see {report}")
+          native = json.loads(report.read_text(encoding="utf-8"))
+          gates = native.get("gates")
+          require(native.get("package") == active.name and
+                  native.get("operation") == "stsf.validate" and native.get("status") == "PASS"
+                  and isinstance(gates, list) and bool(gates)
+                  and all(isinstance(g, dict) and g.get("status") == "PASS" for g in gates),
+                  "Native validation did not report complete PASS")
+          print(f"Native validation: {len(gates)} gates PASS", flush=True)
 
-          if all(present):
-              if not Path("SOURCE_SYSTEM_BINDING.json").is_file():
-                  failures.append("imported authority tree is missing SOURCE_SYSTEM_BINDING.json")
-              if not Path("MANIFEST.sha256").is_file():
-                  failures.append("imported authority tree is missing MANIFEST.sha256")
-
-          if failures:
-              print("STSF repository integrity check failed:")
-              for failure in failures:
-                  print(f" - {failure}")
-              sys.exit(1)
-
-          print("STSF repository integrity check passed.")
+          for root, original in baseline.items():
+              require(verify(root) == original, f"Manifest changed during validation: {root}")
+          print("Repository integrity PASS; native active-package validation PASS.")
           PY
+
+      - name: Preserve native validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stsf-native-validation
+          path: ${{ runner.temp }}/stsf-native-validation.json
+          if-no-files-found: warn
