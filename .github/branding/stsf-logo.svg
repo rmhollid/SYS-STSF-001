@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="224" height="224" viewBox="0 0 224 224" role="img" aria-labelledby="title desc">
-<title id="title">STSF logo</title><desc id="desc">Three connected horizontal layers and a dotted compute connection.</desc>
-<rect x="2" y="2" width="220" height="220" rx="40" fill="#101d30" stroke="#36536d" stroke-width="4"/>
-<path d="M40 40H160V65H40ZM40 88H160V113H40ZM40 136H160V161H40Z" fill="#eff6ff"/>
-<path d="M53 65V88M100 113V136" stroke="#5eead4" stroke-width="10"/>
-<path d="M160 148.5H180V184H100V161" fill="none" stroke="#5eead4" stroke-width="5" stroke-dasharray="7 7" stroke-linecap="round"/>
-<circle cx="100" cy="184" r="6" fill="#5eead4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title description">
+<title id="title">STSF identification mark</title>
+<desc id="description">STSF wordmark on a square graphite identification plate.</desc>
+<rect width="256" height="256" fill="#111315"/>
+<rect x="1" y="1" width="254" height="254" fill="none" stroke="#2B3035" stroke-width="2"/>
+<g font-family="DejaVu Sans Mono, Consolas, monospace" fill="#D9DEE2">
+<rect x="24" y="30" width="4" height="12" fill="#C48A32"/>
+<text x="36" y="41" font-size="13">SYS-STSF-001</text>
+<text x="24" y="146" font-size="80" font-weight="700" letter-spacing="-3">STSF</text>
+<path d="M24 170H232" stroke="#2B3035" stroke-width="2"/>
+<text x="24" y="194" font-size="12">STD / PRG / SPL / CMP</text>
+</g>
 </svg>
