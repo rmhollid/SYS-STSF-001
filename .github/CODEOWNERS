@@ -7,11 +7,12 @@
 /COMMERCIAL-LICENSING.md @rmhollid
 /SECURITY.md @rmhollid
 /CONTRIBUTING.md @rmhollid
+/docs/ @rmhollid
 
-# Canonical authority containers once imported
-/std/ @rmhollid
-/prg/ @rmhollid
-/spl/ @rmhollid
-/SOURCE_SYSTEM_BINDING.json @rmhollid
-/MANIFEST.sha256 @rmhollid
-/stsf.py @rmhollid
+# Versioned source-system trees, including authority, execution, manifests,
+# registries, validation, tools, historical records and operator entrypoints.
+/SYS-STSF-001_v*/ @rmhollid
+
+# Original transport archives and checksum sidecars, when published.
+/SYS-STSF-001_v*.tar.gz @rmhollid
+/SYS-STSF-001_v*.tar.gz.sha256 @rmhollid
