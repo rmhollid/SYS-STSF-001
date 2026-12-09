@@ -14,7 +14,7 @@ Contributions are welcome, but repository contribution does not itself modify ST
 
 By submitting a contribution, you represent that you have the right to submit it.
 
-Unless a separate written agreement applies, submitted contributions are offered for inclusion under the repository's current licensing model. Commercial licensing remains reserved separately.
+Unless a separate written agreement applies, new contributions are offered for inclusion under the [MIT License](LICENSE.md). Existing third-party and separately licensed material is unaffected.
 
 ## Canonical changes
 

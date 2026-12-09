@@ -14,13 +14,7 @@ Archive SHA-256
 
 ## Access and licensing
 
-STSF is intended to remain publicly accessible and useful for personal, educational, research, evaluation, and other noncommercial purposes.
-
-**Commercial use is not granted by the public license. Commercial use requires a separate paid written license from the applicable STSF rights holder.**
-
-See [LICENSE.md](LICENSE.md) and [COMMERCIAL-LICENSING.md](COMMERCIAL-LICENSING.md).
-
-This repository is therefore source-available under a noncommercial-use model; the presence of public source does not imply unrestricted commercial-use rights.
+First-party STSF material in this repository is available under the [MIT License](LICENSE.md), including for commercial use. [Licensing scope and prior releases](COMMERCIAL-LICENSING.md) explains what is not covered.
 
 ## Authority boundary
 

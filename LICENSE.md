@@ -1,17 +1,21 @@
-# STSF INTERIM NONCOMMERCIAL LICENSE v0.2
+MIT License
 
-Copyright (c) 2026 Robert Michael Holliday. All rights reserved.
+Copyright (c) 2026 Robert Michael Holliday
 
-Permission is granted to access, study, copy, modify, and redistribute the covered STSF materials **only for noncommercial purposes**, provided that this license, attribution, provenance, and version information are preserved.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-**Commercial use is prohibited unless separately authorized in writing by Robert Michael Holliday under a paid commercial license.** This includes commercial products, services, hosting, consulting, integration, resale, relicensing, and other revenue-generating use materially based on the covered STSF materials or derivatives.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Modification or redistribution does not grant authority to represent a work as an official, canonical, certified, validated, or STSF-compliant release.
-
-No trademark, certification, endorsement, or commercial rights are granted by this license.
-
-THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, TO THE MAXIMUM EXTENT PERMITTED BY LAW.
-
-All rights not expressly granted are reserved.
-
-This is an interim license. A later comprehensive STSF license may replace it for future distributions.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
