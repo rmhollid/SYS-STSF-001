@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">STSF — Simplified Technical Standard Formatting</title><desc id="desc">Standards, software and conformance. STD to PRG to SPL, with governed CMP execution.</desc>
+<rect width="1200" height="320" rx="18" fill="#101d30"/>
+<path d="M0 24Q0 0 24 0H1176Q1200 0 1200 24V26H0Z" fill="#5eead4"/>
+<g opacity=".18" stroke="#6483a0" stroke-width="1" fill="none"><path d="M1010 27V320M1060 27V320M1110 27V320M1160 27V320M960 80H1200M960 130H1200M960 180H1200M960 230H1200M960 280H1200"/></g>
+<g transform="translate(46 57) scale(.91)">
+<rect x="2" y="2" width="220" height="220" rx="32" fill="#14263d" stroke="#36536d" stroke-width="3"/>
+<path d="M40 40H160V65H40ZM40 88H160V113H40ZM40 136H160V161H40Z" fill="#eff6ff"/>
+<path d="M53 65V88M100 113V136" stroke="#5eead4" stroke-width="10"/>
+<path d="M160 148.5H180V184H100V161" fill="none" stroke="#5eead4" stroke-width="5" stroke-dasharray="7 7" stroke-linecap="round"/>
+<circle cx="100" cy="184" r="6" fill="#5eead4"/>
+</g>
+<path d="M280 58V263" stroke="#36536d" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="320" y="82" fill="#5eead4" font-size="18" font-weight="700" letter-spacing="3">SYS-STSF-001</text>
+<text x="315" y="161" fill="#f4f8fc" font-size="86" font-weight="700" letter-spacing="3">STSF</text>
+<text x="320" y="205" fill="#e2eaf3" font-size="29" font-weight="600">Simplified Technical Standard Formatting</text>
+<text x="320" y="239" fill="#adbed0" font-size="20">Standards. Software. Conformance.</text>
+<g font-size="17" font-weight="700" fill="#e2eaf3"><text x="320" y="285">STD</text><text x="420" y="285">PRG</text><text x="520" y="285">SPL</text><text x="640" y="285">CMP</text></g>
+<g fill="none" stroke="#5eead4" stroke-width="2"><path d="M366 279H405L399 273M405 279L399 285M466 279H505L499 273M505 279L499 285"/><path d="M568 279H625L619 273M625 279L619 285" stroke-dasharray="5 4"/></g>
+</g>
+</svg>

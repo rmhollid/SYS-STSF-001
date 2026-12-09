@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="224" viewBox="0 0 224 224" role="img" aria-labelledby="title desc">
+<title id="title">STSF logo</title><desc id="desc">Three connected horizontal layers and a dotted compute connection.</desc>
+<rect x="2" y="2" width="220" height="220" rx="40" fill="#101d30" stroke="#36536d" stroke-width="4"/>
+<path d="M40 40H160V65H40ZM40 88H160V113H40ZM40 136H160V161H40Z" fill="#eff6ff"/>
+<path d="M53 65V88M100 113V136" stroke="#5eead4" stroke-width="10"/>
+<path d="M160 148.5H180V184H100V161" fill="none" stroke="#5eead4" stroke-width="5" stroke-dasharray="7 7" stroke-linecap="round"/>
+<circle cx="100" cy="184" r="6" fill="#5eead4"/>
+</svg>

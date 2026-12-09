@@ -1,5 +1,7 @@
 # STSF — Simplified Technical Standard Formatting
 
+![STSF — Standards, software and conformance](.github/branding/stsf-banner.svg)
+
 **Human-readable standards. Machine-operable specifications. Traceable program behavior.**
 
 | Source package | Governing STSF version | License |
