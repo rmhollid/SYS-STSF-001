@@ -8,7 +8,7 @@
 | :---: | :---: | :---: |
 | [v7.8.42](SYS-STSF-001_v7.8.42/) | [v7.8.31 · REVIEW](SYS-STSF-001_v7.8.42/std/STD-STSF-001_v7.8.31_reconstructed_REVIEW.txt) | [MIT](LICENSE.md) |
 
-[Architecture](#architecture) · [Getting started](#getting-started) · [SPL example](#a-small-spl-example) · [Generated artifacts](#machine-operable-artifacts) · [Version and integrity](#version-and-integrity)
+[Technical guide](docs/STSF-TECHNICAL-GUIDE_v0.1.0.md) · [Architecture](#architecture) · [Getting started](#getting-started) · [SPL example](#a-small-spl-example) · [Generated artifacts](#machine-operable-artifacts) · [Version and integrity](#version-and-integrity)
 
 ---
 
@@ -33,6 +33,8 @@ The objective is to make technical specifications understandable to people and u
 | Traceability | Produce machine-operable indexes for requirements, interfaces, validation rules and their links. |
 
 ## Architecture
+
+For an illustrated walkthrough of document processing, SPL compilation, CMP and validation, see the [technical guide](docs/STSF-TECHNICAL-GUIDE_v0.1.0.md).
 
 ```mermaid
 flowchart TD
