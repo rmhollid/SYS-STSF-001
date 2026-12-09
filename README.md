@@ -8,7 +8,7 @@ STSF is a deterministic, self-hosting system for defining technical standards, b
 | --- | --- | --- |
 | [7.8.43](SYS-STSF-001_v7.8.43/) | [7.8.31 / REVIEW](SYS-STSF-001_v7.8.43/std/STD-STSF-001_v7.8.31_reconstructed_REVIEW.txt) | [MIT](LICENSE.md) |
 
-[Technical guide](docs/STSF-TECHNICAL-GUIDE_v0.1.2.md) / [Operator guide](SYS-STSF-001_v7.8.43/read%20me.txt) / [Changes](SYS-STSF-001_v7.8.43/CHANGELOG_v7.8.43.txt)
+[Technical guide](docs/STSF-TECHNICAL-GUIDE_v0.1.3.md) / [Operator guide](SYS-STSF-001_v7.8.43/read%20me.txt) / [Changes](SYS-STSF-001_v7.8.43/CHANGELOG_v7.8.43.txt)
 
 ## 01 / System
 
@@ -35,7 +35,7 @@ DOCUMENT --> PARSE --> CANONICAL AST --> JSON --> SHA-256
                                (separate generation)
 ```
 
-Evaluation context is excluded from intrinsic identity. See the [technical guide](docs/STSF-TECHNICAL-GUIDE_v0.1.2.md) for the full explanatory process and implementation references.
+Evaluation context is excluded from intrinsic identity. See the [technical guide](docs/STSF-TECHNICAL-GUIDE_v0.1.3.md) for the full explanatory process and implementation references.
 
 ## 03 / Operator entry
 
@@ -90,7 +90,9 @@ Recorded source archive SHA-256 (not a digest of GitHub-generated archives):
 4863a574d053d73a1e1d1d27877744ce2a6ffb54574ac6324ce60d523fe0009a
 ```
 
-Native validation evidence must be bound to the sealed package digest. The build record states that sealed-candidate tests were pending at construction. This repository presentation does not certify conformance.
+The [GitHub native validation run](https://github.com/rmhollid/SYS-STSF-001/actions/runs/48325613445) completed successfully against commit `c92a16a5e16d8cd3d4bee00307a6cc0fd1e1b7a4`. Its active package tree is `bd1f336da886dc1a73e4dd259bedeeb8d0cc1a3b`. The run verified both tracked package inventories, executed native validation of v7.8.43 and preserved the [native validation output](https://github.com/rmhollid/SYS-STSF-001/actions/runs/48325613445/artifacts/16295317002) (subject to GitHub artifact retention). The build-status record remains unchanged; native validation PASS is not independent exact-version certification.
+
+**Known review issue:** The active SPL parent standard's filename declares v0.4.2 while its internal metadata declares v0.4.0. The package remains `REVIEW_INCOMPLETE`; the discrepancy has not been repaired. Independent validation against governing STSF 7.8.31 remains outstanding.
 
 ## 06 / Stewardship
 
