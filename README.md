@@ -8,19 +8,11 @@ STSF is a deterministic, self-hosting system for defining technical standards, b
 | --- | --- | --- |
 | [7.8.42](SYS-STSF-001_v7.8.42/) | [7.8.31 / REVIEW](SYS-STSF-001_v7.8.42/std/STD-STSF-001_v7.8.31_reconstructed_REVIEW.txt) | [MIT](LICENSE.md) |
 
-[Technical guide](docs/STSF-TECHNICAL-GUIDE_v0.1.1.md) / [Operator guide](SYS-STSF-001_v7.8.42/read%20me.txt) / [Changes](SYS-STSF-001_v7.8.42/CHANGELOG_v7.8.42.txt)
+[Technical guide](docs/STSF-TECHNICAL-GUIDE_v0.1.2.md) / [Operator guide](SYS-STSF-001_v7.8.42/read%20me.txt) / [Changes](SYS-STSF-001_v7.8.42/CHANGELOG_v7.8.42.txt)
 
 ## 01 / System
 
-```text
-STD    Governing authority
- |
-PRG    Program and function contracts
- |
-SPL    Language and runtime binding
- :
-CMP    Governed compute execution
-```
+![STD to PRG to SPL authority chain; CMP is governed execution](docs/diagrams/authority.svg)
 
 STD → PRG → SPL is the authority chain. CMP operates beneath it and does not create independent authority.
 
@@ -43,7 +35,7 @@ DOCUMENT --> PARSE --> CANONICAL AST --> JSON --> SHA-256
                                (separate generation)
 ```
 
-Evaluation context is excluded from intrinsic identity. See the [technical guide](docs/STSF-TECHNICAL-GUIDE_v0.1.1.md) for the full explanatory process and implementation references.
+Evaluation context is excluded from intrinsic identity. See the [technical guide](docs/STSF-TECHNICAL-GUIDE_v0.1.2.md) for the full explanatory process and implementation references.
 
 ## 03 / Operator entry
 
