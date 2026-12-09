@@ -1,0 +1,211 @@
+{
+  "package": "STSF_SOURCE_v0.1.50",
+  "scope": "summary defect-location grouping ordering deduplication and truncation",
+  "status": "PASS",
+  "check_count": 10,
+  "checks": [
+    {
+      "check": "standard_same_0",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "standard_exact_1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "standard_unicode_2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "standard_shall_3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "exact_grouping",
+      "status": "PASS",
+      "detail": [
+        {
+          "location": "/metadata/A",
+          "highest_severity": "CRITICAL",
+          "count": 2
+        },
+        {
+          "location": "/metadata/Z",
+          "highest_severity": "MAJOR",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "check": "severity_counts_distinct",
+      "status": "PASS",
+      "detail": {
+        "CRITICAL": 1,
+        "MAJOR": 2,
+        "MINOR": 0,
+        "INFORMATIONAL": 0
+      }
+    },
+    {
+      "check": "no_truncation",
+      "status": "PASS",
+      "detail": 80
+    },
+    {
+      "check": "empty_exact",
+      "status": "PASS",
+      "detail": {
+        "structural_acceptance_status": "STRUCTURALLY_ACCEPTED",
+        "validity_classification": "INVALID",
+        "compliance_classification": "NON_COMPLIANT",
+        "exact_version_status": "EXACT_VERSION",
+        "archival_status": "ACTIVE_EVALUATION",
+        "hash_computation_status": "SUCCEEDED",
+        "validation_output_mode": "summary",
+        "canonical_evidence_mode": "summary",
+        "canonical_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "canonical_ast_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "defect_counts_by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0,
+          "INFORMATIONAL": 0
+        },
+        "defect_location_evidence": []
+      }
+    },
+    {
+      "check": "cli_summary_closed_shape",
+      "status": "PASS",
+      "detail": {
+        "validation_output_mode": "summary",
+        "validation_summary_result": {
+          "archival_status": "ACTIVE_EVALUATION",
+          "canonical_evidence_mode": "summary",
+          "compliance_classification": "NON_COMPLIANT",
+          "defect_counts_by_severity": {
+            "CRITICAL": 9,
+            "INFORMATIONAL": 0,
+            "MAJOR": 0,
+            "MINOR": 0
+          },
+          "defect_location_evidence": [
+            {
+              "count": 1,
+              "highest_severity": "CRITICAL",
+              "location": "/document"
+            },
+            {
+              "count": 1,
+              "highest_severity": "CRITICAL",
+              "location": "/metadata/AUTHOR"
+            },
+            {
+              "count": 1,
+              "highest_severity": "CRITICAL",
+              "location": "/metadata/AUTHORITATIVE_BODY"
+            },
+            {
+              "count": 1,
+              "highest_severity": "CRITICAL",
+              "location": "/metadata/CATEGORY"
+            },
+            {
+              "count": 1,
+              "highest_severity": "CRITICAL",
+              "location": "/metadata/COMPATIBILITY"
+            },
+            {
+              "count": 1,
+              "highest_severity": "CRITICAL",
+              "location": "/metadata/IDENTIFIER"
+            },
+            {
+              "count": 1,
+              "highest_severity": "CRITICAL",
+              "location": "/metadata/LAST_UPDATED"
+            },
+            {
+              "count": 1,
+              "highest_severity": "CRITICAL",
+              "location": "/metadata/STATUS"
+            },
+            {
+              "count": 1,
+              "highest_severity": "CRITICAL",
+              "location": "/metadata/VERSION"
+            }
+          ],
+          "exact_version_status": "MISMATCHED_VERSION",
+          "hash_computation_status": "NOT_ATTEMPTED",
+          "structural_acceptance_status": "STRUCTURALLY_REJECTED",
+          "validation_output_mode": "summary",
+          "validity_classification": "INVALID"
+        }
+      }
+    },
+    {
+      "check": "cli_summary_order_and_counts",
+      "status": "PASS",
+      "detail": {
+        "locations": [
+          {
+            "count": 1,
+            "highest_severity": "CRITICAL",
+            "location": "/document"
+          },
+          {
+            "count": 1,
+            "highest_severity": "CRITICAL",
+            "location": "/metadata/AUTHOR"
+          },
+          {
+            "count": 1,
+            "highest_severity": "CRITICAL",
+            "location": "/metadata/AUTHORITATIVE_BODY"
+          },
+          {
+            "count": 1,
+            "highest_severity": "CRITICAL",
+            "location": "/metadata/CATEGORY"
+          },
+          {
+            "count": 1,
+            "highest_severity": "CRITICAL",
+            "location": "/metadata/COMPATIBILITY"
+          },
+          {
+            "count": 1,
+            "highest_severity": "CRITICAL",
+            "location": "/metadata/IDENTIFIER"
+          },
+          {
+            "count": 1,
+            "highest_severity": "CRITICAL",
+            "location": "/metadata/LAST_UPDATED"
+          },
+          {
+            "count": 1,
+            "highest_severity": "CRITICAL",
+            "location": "/metadata/STATUS"
+          },
+          {
+            "count": 1,
+            "highest_severity": "CRITICAL",
+            "location": "/metadata/VERSION"
+          }
+        ],
+        "counts": {
+          "CRITICAL": 9,
+          "INFORMATIONAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        }
+      }
+    }
+  ]
+}

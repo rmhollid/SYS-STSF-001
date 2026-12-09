@@ -1,0 +1,15 @@
+{
+  "package": "STSF_SOURCE_v0.1.12",
+  "repair": "include STD-VALIDATE-001_v0.1.5 validation program in tools folder",
+  "source_archive": "/mnt/data/STD-VALIDATE-001_v0.1.5.tar.gz",
+  "source_sha256": "b105dc42ac761f53e966d584c067b6bfc3d451926581fa0f06711bfa3ffeb0ab",
+  "changes": [
+    "created tools/",
+    "copied STD-VALIDATE-001_v0.1.5 package into tools/",
+    "updated stsf.py and PRG-STSF core validation shape",
+    "updated parent registry",
+    "added tools registry",
+    "rebuilt manifests"
+  ],
+  "status": "complete"
+}

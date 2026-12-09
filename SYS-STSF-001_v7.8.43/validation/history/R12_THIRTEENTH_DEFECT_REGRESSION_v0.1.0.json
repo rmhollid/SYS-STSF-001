@@ -1,0 +1,125 @@
+{
+  "package": "STSF_SOURCE_v0.1.50",
+  "scope": "intrinsic record semantic placement",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "record_present_once",
+      "status": "PASS",
+      "detail": 1
+    },
+    {
+      "check": "record_under_requirement_heading",
+      "status": "PASS",
+      "detail": {
+        "requirement_heading": 82789,
+        "record": 84037,
+        "interface_heading": 84824
+      }
+    },
+    {
+      "check": "current_standard_compliant",
+      "status": "PASS",
+      "detail": {
+        "archival_status": "ACTIVE_EVALUATION",
+        "canonical_ast_digest": "571b8603a9ef222090b0228dc2b189532f63f4534f2bc29bbf37c6e210561a57",
+        "canonical_evidence_mode": "standard",
+        "canonical_hash": "571b8603a9ef222090b0228dc2b189532f63f4534f2bc29bbf37c6e210561a57",
+        "compliance_classification": "COMPLIANT",
+        "defects": [],
+        "exact_version_status": "EXACT_VERSION",
+        "hash_computation_status": "SUCCEEDED",
+        "structural_acceptance_status": "STRUCTURALLY_ACCEPTED",
+        "validation_output_mode": "standard",
+        "validity_classification": "VALID"
+      }
+    },
+    {
+      "check": "misplaced_record_rejected",
+      "status": "PASS",
+      "detail": {
+        "returncode": 0,
+        "placement_defects": [
+          {
+            "auto_fix_allowed": false,
+            "defect_id": "DEFECT-7921A1539EFC82DC7BF7BF8C",
+            "error_code": "ERR_STSF_RECORD_SET",
+            "expected": "heading=Requirement Records",
+            "location": "/record/requirements/REQ-STSF-CORE-LAYER-001/placement",
+            "message": "Intrinsic record instance appears under the wrong third-level semantic family heading.",
+            "observed": "heading=Validation Rule Records",
+            "remediation_class": "SEMANTIC",
+            "rule_id": "VAL-STSF-010",
+            "severity": "MAJOR"
+          }
+        ]
+      }
+    },
+    {
+      "check": "misplaced_record_noncompliant",
+      "status": "PASS",
+      "detail": {
+        "archival_status": "ACTIVE_EVALUATION",
+        "canonical_ast_digest": "e53e1bd920216d6584c45979a01f0883668e0e9a1123ec86cd25f7c88aea0837",
+        "canonical_evidence_mode": "standard",
+        "canonical_hash": "e53e1bd920216d6584c45979a01f0883668e0e9a1123ec86cd25f7c88aea0837",
+        "compliance_classification": "NON_COMPLIANT",
+        "defects": [
+          {
+            "auto_fix_allowed": false,
+            "defect_id": "DEFECT-7921A1539EFC82DC7BF7BF8C",
+            "error_code": "ERR_STSF_RECORD_SET",
+            "expected": "heading=Requirement Records",
+            "location": "/record/requirements/REQ-STSF-CORE-LAYER-001/placement",
+            "message": "Intrinsic record instance appears under the wrong third-level semantic family heading.",
+            "observed": "heading=Validation Rule Records",
+            "remediation_class": "SEMANTIC",
+            "rule_id": "VAL-STSF-010",
+            "severity": "MAJOR"
+          },
+          {
+            "auto_fix_allowed": false,
+            "defect_id": "DEFECT-07EE51CE871405F3A3FDCBD5",
+            "error_code": "ERR_STSF_TRACEABILITY",
+            "expected": "Each traceability record links a declared requirement to declared validation or artifact surfaces deterministically.",
+            "location": "/record/traceability",
+            "message": "Traceability records are unresolved or non-deterministic.",
+            "observed": "TRACE-STSF-006:source_requirement_id=REQ-STSF-CORE-LAYER-001; TRACE-STSF-007:source_requirement_id=REQ-STSF-CORE-LAYER-001; TRACE-STSF-008:source_requirement_id=REQ-STSF-CORE-LAYER-001; TRACE-STSF-009:source_requirement_id=REQ-STSF-CORE-LAYER-001; TRACE-STSF-010:source_requirement_id=REQ-STSF-CORE-LAYER-001; TRACE-STSF-013:source_requirement_id=REQ-STSF-CORE-LAYER-001; TRACE-STSF-014:source_requirement_id=REQ-STSF-CORE-LAYER-001",
+            "remediation_class": "SEMANTIC",
+            "rule_id": "VAL-STSF-012",
+            "severity": "MAJOR"
+          }
+        ],
+        "exact_version_status": "EXACT_VERSION",
+        "hash_computation_status": "SUCCEEDED",
+        "structural_acceptance_status": "STRUCTURALLY_ACCEPTED",
+        "validation_output_mode": "standard",
+        "validity_classification": "VALID"
+      }
+    },
+    {
+      "check": "misplaced_record_excluded_from_canonical_records",
+      "status": "PASS",
+      "detail": [
+        {
+          "failure_code": "ERR_STSF_RECORD_SET",
+          "implementation_class": "record_extraction_and_profile_validation",
+          "priority": "CRITICAL",
+          "rationale": "Self-hosting codebase-profile conformance requires actual record instances for every intrinsic record family and complete materialized integral surface coverage.",
+          "requirement_id": "REQ-STSF-CODEBASE-001",
+          "statement": "A self-hosting STSF document claiming STSF_CODEBASE_PROFILE SHALL instantiate requirement, interface, artifact, traceability, and validation-rule records sufficient to support deterministic materialized integral surface generation.",
+          "testability": "EXACT"
+        },
+        {
+          "failure_code": "ERR_STSF_DOCUMENT_BYTE_DECODING",
+          "implementation_class": "byte_boundary_and_utf8_validation",
+          "priority": "CRITICAL",
+          "rationale": "A byte-preserving logical interface is required to represent and deterministically reject invalid UTF-8 rather than hiding decoding outside the governed interface.",
+          "requirement_id": "REQ-STSF-INPUT-001",
+          "statement": "Document parsing and validation SHALL receive the exact candidate byte sequence through canonical RFC 4648 Base64 and SHALL apply strict UTF-8 decoding before normalization.",
+          "testability": "EXACT"
+        }
+      ]
+    }
+  ]
+}

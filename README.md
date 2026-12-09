@@ -6,9 +6,9 @@ STSF is a deterministic, self-hosting system for defining technical standards, b
 
 | Package | Governing standard | License |
 | --- | --- | --- |
-| [7.8.42](SYS-STSF-001_v7.8.42/) | [7.8.31 / REVIEW](SYS-STSF-001_v7.8.42/std/STD-STSF-001_v7.8.31_reconstructed_REVIEW.txt) | [MIT](LICENSE.md) |
+| [7.8.43](SYS-STSF-001_v7.8.43/) | [7.8.31 / REVIEW](SYS-STSF-001_v7.8.43/std/STD-STSF-001_v7.8.31_reconstructed_REVIEW.txt) | [MIT](LICENSE.md) |
 
-[Technical guide](docs/STSF-TECHNICAL-GUIDE_v0.1.2.md) / [Operator guide](SYS-STSF-001_v7.8.42/read%20me.txt) / [Changes](SYS-STSF-001_v7.8.42/CHANGELOG_v7.8.42.txt)
+[Technical guide](docs/STSF-TECHNICAL-GUIDE_v0.1.2.md) / [Operator guide](SYS-STSF-001_v7.8.43/read%20me.txt) / [Changes](SYS-STSF-001_v7.8.43/CHANGELOG_v7.8.43.txt)
 
 ## 01 / System
 
@@ -18,11 +18,11 @@ STD → PRG → SPL is the authority chain. CMP operates beneath it and does not
 
 | Surface | Function | Source |
 | --- | --- | --- |
-| STD | Requirements, interfaces and constraints | [std/](SYS-STSF-001_v7.8.42/std/) |
-| PRG | Callable behavior and STD traceability | [prg/](SYS-STSF-001_v7.8.42/prg/) |
-| SPL | Compiler, language semantics and reference runtime | [spl/](SYS-STSF-001_v7.8.42/spl/) |
-| CMP | Context-minimized compute and payload integrity | [cmp/](SYS-STSF-001_v7.8.42/cmp/) |
-| Validation | Document and source-system conformance | [stsf.py](SYS-STSF-001_v7.8.42/stsf.py) |
+| STD | Requirements, interfaces and constraints | [std/](SYS-STSF-001_v7.8.43/std/) |
+| PRG | Callable behavior and STD traceability | [prg/](SYS-STSF-001_v7.8.43/prg/) |
+| SPL | Compiler, language semantics and reference runtime | [spl/](SYS-STSF-001_v7.8.43/spl/) |
+| CMP | Context-minimized compute and payload integrity | [cmp/](SYS-STSF-001_v7.8.43/cmp/) |
+| Validation | Document and source-system conformance | [stsf.py](SYS-STSF-001_v7.8.43/stsf.py) |
 
 ## 02 / Document processing
 
@@ -43,7 +43,7 @@ Use a compatible Unix-like environment with Git and Python 3.
 
 ```sh
 git clone https://github.com/rmhollid/SYS-STSF-001.git
-cd SYS-STSF-001/SYS-STSF-001_v7.8.42
+cd SYS-STSF-001/SYS-STSF-001_v7.8.43
 ./stsf.py validate
 ./stsf.py self-test
 ```
@@ -59,18 +59,18 @@ Invoke the executable directly; ordinary `python3 stsf.py` is rejected by its is
 
 Replace FILE with a governed document path. The SPL example clamps 15 to 10, prints the result and returns it. These are documented entry points, not a claim of a newly executed test.
 
-[Operator reference](SYS-STSF-001_v7.8.42/read%20me.txt) / [SPL user guide](SYS-STSF-001_v7.8.42/spl/docs/SPL-USER-GUIDE-001_v0.1.1.txt) / [Examples](SYS-STSF-001_v7.8.42/spl/examples/)
+[Operator reference](SYS-STSF-001_v7.8.43/read%20me.txt) / [SPL user guide](SYS-STSF-001_v7.8.43/spl/docs/SPL-USER-GUIDE-001_v0.1.1.txt) / [Examples](SYS-STSF-001_v7.8.43/spl/examples/)
 
 ## 04 / Machine-operable records
 
 | Artifact | Content |
 | --- | --- |
-| [spec.ast.json](SYS-STSF-001_v7.8.42/artifacts/spec.ast.json) | Canonical specification |
-| [requirements.index.json](SYS-STSF-001_v7.8.42/artifacts/requirements.index.json) | Requirements |
-| [interfaces.index.json](SYS-STSF-001_v7.8.42/artifacts/interfaces.index.json) | Interfaces |
-| [validation-rules.index.json](SYS-STSF-001_v7.8.42/artifacts/validation-rules.index.json) | Validation rules |
-| [traceability.json](SYS-STSF-001_v7.8.42/artifacts/traceability.json) | Traceability |
-| [artifact-manifest.json](SYS-STSF-001_v7.8.42/artifacts/artifact-manifest.json) | Artifact identity and integrity |
+| [spec.ast.json](SYS-STSF-001_v7.8.43/artifacts/spec.ast.json) | Canonical specification |
+| [requirements.index.json](SYS-STSF-001_v7.8.43/artifacts/requirements.index.json) | Requirements |
+| [interfaces.index.json](SYS-STSF-001_v7.8.43/artifacts/interfaces.index.json) | Interfaces |
+| [validation-rules.index.json](SYS-STSF-001_v7.8.43/artifacts/validation-rules.index.json) | Validation rules |
+| [traceability.json](SYS-STSF-001_v7.8.43/artifacts/traceability.json) | Traceability |
+| [artifact-manifest.json](SYS-STSF-001_v7.8.43/artifacts/artifact-manifest.json) | Artifact identity and integrity |
 
 ## 05 / Version and evidence
 
@@ -78,16 +78,16 @@ Package version and governing-standard version are distinct. Current conformance
 
 | Record | Source |
 | --- | --- |
-| Package manifest | [MANIFEST.json](SYS-STSF-001_v7.8.42/MANIFEST.json) |
-| File hashes | [MANIFEST.sha256](SYS-STSF-001_v7.8.42/MANIFEST.sha256) |
-| Binding | [SOURCE_SYSTEM_BINDING.json](SYS-STSF-001_v7.8.42/SOURCE_SYSTEM_BINDING.json) |
-| Build status | [VERIFICATION_EXTERNAL](SYS-STSF-001_v7.8.42/reports/current/STSF_7.8.42_BUILD_STATUS.json) |
-| Historical evidence | [reports/history/](SYS-STSF-001_v7.8.42/reports/history/) |
+| Package manifest | [MANIFEST.json](SYS-STSF-001_v7.8.43/MANIFEST.json) |
+| File hashes | [MANIFEST.sha256](SYS-STSF-001_v7.8.43/MANIFEST.sha256) |
+| Binding | [SOURCE_SYSTEM_BINDING.json](SYS-STSF-001_v7.8.43/SOURCE_SYSTEM_BINDING.json) |
+| Build status | [VERIFICATION_EXTERNAL](SYS-STSF-001_v7.8.43/reports/current/STSF_7.8.43_BUILD_STATUS.json) |
+| Historical evidence | [reports/history/](SYS-STSF-001_v7.8.43/reports/history/) |
 
 Recorded source archive SHA-256 (not a digest of GitHub-generated archives):
 
 ```text
-94c6842ca116b70f5c984877b0d4313c1f45761180abdbcf3a03ef8dbd917a2e
+4863a574d053d73a1e1d1d27877744ce2a6ffb54574ac6324ce60d523fe0009a
 ```
 
 Native validation evidence must be bound to the sealed package digest. The build record states that sealed-candidate tests were pending at construction. This repository presentation does not certify conformance.

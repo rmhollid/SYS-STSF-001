@@ -1,0 +1,64 @@
+SPL USER GUIDE
+IDENTIFIER: SPL-USER-GUIDE-001
+VERSION: 0.1.0
+
+GOAL
+Write, check, compile, and run deterministic SPL modules from the STSF core package.
+
+QUICK START
+
+1. Inspect the active language:
+   ./spl.py describe
+   ./spl.py reference
+
+2. Check a source file without executing it:
+   ./spl.py check spl/examples/hello.spl
+
+3. Compile to canonical IR:
+   ./spl.py compile spl/examples/hello.spl --output /tmp/hello.spl.ir.json
+
+4. Run source:
+   ./spl.py run spl/examples/hello.spl --entry main --args '[15]'
+
+5. Run compiled IR:
+   ./spl.py run-ir /tmp/hello.spl.ir.json --entry main --args '[15]'
+
+6. Run the complete conformance suite:
+   ./spl.py self-test
+
+SOURCE FILE SHAPE
+
+module example.name;
+import spl.core.math { clamp };
+import spl.core.io { print_int };
+export { main };
+
+effect fn main(value: Int) -> Int {
+    let limited: Int = clamp(value, 0, 10);
+    print_int(limited);
+    return limited;
+}
+
+RULES TO REMEMBER
+- Declare symbols before using them.
+- Do not reuse visible names.
+- Import every common function explicitly.
+- Mark every function pure or effect.
+- State is module-level and mutable only from effect functions.
+- Use only bounded for loops.
+- Use exact positional arguments.
+- Match every enum variant or both Option cases.
+- Compile before expecting runtime behavior.
+
+OUTPUT
+The run command emits one JSON object containing status, module, entry, result, final state, and captured output.
+
+EXTERNAL VERIFIED FUNCTIONS
+The command-line runtime does not invent host bindings. A Python caller must construct HostRegistry and register exact names before executing source that declares `external verified` functions.
+
+REFERENCE PATHS
+- Language: spl/reference/SPL-LANGUAGE-REFERENCE-001_v0.1.0_reconstructed.txt
+- Grammar: spl/reference/SPL-GRAMMAR-REFERENCE-001_v0.1.0.txt
+- Common functions: spl/stdlib/SPL-COMMON-FUNCTIONS-001_v0.1.0.txt
+- Compiler/runtime: spl/docs/SPL-COMPILER-RUNTIME-GUIDE-001_v0.1.0.txt
+- Troubleshooting: spl/docs/SPL-TROUBLESHOOTING-001_v0.1.0.txt

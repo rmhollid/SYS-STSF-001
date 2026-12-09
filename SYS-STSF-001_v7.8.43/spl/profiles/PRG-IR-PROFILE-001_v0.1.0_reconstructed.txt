@@ -1,0 +1,43 @@
+PRG CANONICAL IR PROFILE
+IDENTIFIER: PRG-IR-PROFILE-001
+VERSION: 0.1.0
+STATUS: PROVISIONAL_FUNCTIONAL_RECONSTRUCTION
+AUTHOR: Robert Michael Holliday
+
+PURPOSE
+Define the canonical intermediate representation used by the reconstructed SPL compiler.
+
+SCHEMA
+SPL_CANONICAL_IR/v1
+
+REQUIRED FIELDS
+schema
+compiler.identifier
+compiler.version
+language.identifier
+language.profile
+ir_profile
+source.name
+source.sha256
+source.byte_length
+module
+ast
+analysis
+ir_sha256
+
+CANONICALIZATION
+- UTF-8
+- object keys sorted lexicographically
+- arrays remain schema order
+- no insignificant whitespace
+- no NaN or infinity
+- direct Unicode output
+
+HASH
+`ir_sha256` equals SHA-256 of canonical JSON for the complete IR object before `ir_sha256` is inserted.
+
+AUTHORITY
+IR represents compiler output. It does not broaden source authority, invent host capability, or prove runtime activation.
+
+VALIDATION
+A runtime must verify schema and hash before execution.

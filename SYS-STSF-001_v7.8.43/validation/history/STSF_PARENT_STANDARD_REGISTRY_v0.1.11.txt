@@ -1,0 +1,4 @@
+STSF_PARENT_STANDARD_REGISTRY_v0.1.11
+STATUS: PASS
+Registry location corrected to registry/PARENT_STANDARD_REGISTRY.json.
+std/PARENT_STANDARD_REGISTRY.json removed.

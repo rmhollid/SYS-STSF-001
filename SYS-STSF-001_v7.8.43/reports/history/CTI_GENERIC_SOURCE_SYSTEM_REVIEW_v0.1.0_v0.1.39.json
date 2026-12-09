@@ -1,0 +1,13 @@
+{
+  "artifact": "CTI_GENERIC_SOURCE_SYSTEM_REVIEW_v0.1.0",
+  "cti_standard": "STD-CTI-001_v3.2.1",
+  "implementation": "PRG-CTI-001_v0.2.1",
+  "status": "VALIDATED",
+  "answer": "Yes",
+  "goal_status": "GOAL_SATISFIED",
+  "mutation_authorized": false,
+  "execution_authorized": false,
+  "input_sha256": "8eca1281d8db4ab092aa3975245a908cbc607904d64c3205c73bc56c03e53198",
+  "result_sha256": "0f1509fed5f7d0b0e663f89abe0ad5b83b8ec9182e8f1d747471e715425b7317",
+  "validation_sha256": "6fd7f616ec2f8baf7d674c2bc4d74eb698ef134689b1c1243935350b9f5fa8d6"
+}

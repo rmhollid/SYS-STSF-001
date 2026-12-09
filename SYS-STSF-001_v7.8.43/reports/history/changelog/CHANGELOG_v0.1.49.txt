@@ -1,0 +1,14 @@
+STSF_SOURCE_v0.1.49 CHANGELOG
+
+SCOPE
+- Repair canonical byte-sequence hexadecimal encoding so every emitted representation encodes complete bytes without changing STSF authority version 7.8.23.
+
+CHANGES
+- Replaced permissive hexadecimal patterns with exact two-hexadecimal-digit byte-pair patterns.
+- Defined positive even character length and exactly two lowercase hexadecimal characters per byte.
+- Added runtime complete-byte conformance enforcement, validator self-test probes, focused regression, and root validation gate.
+
+IMPLEMENTATION VERSIONS
+- PRG-STSF-CORE-001 v0.1.26 -> v0.1.27.
+- SPL-STSF-CORE-001 v0.2.12 -> v0.2.13.
+- PRG-VALIDATE-001 v0.1.24 -> v0.1.25.

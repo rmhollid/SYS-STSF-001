@@ -1,0 +1,19 @@
+SYS-STSF-001_v7.8.43
+GOVERNING STANDARD: STD-STSF-001 7.8.31
+Validation implementation: stsf.py. No separate validation program is active.
+
+./stsf.py validate
+./stsf.py self-test
+./stsf.py validate-document FILE --mode summary
+./stsf.py canonical FILE --mode audit
+./stsf.py validate-source-system [ROOT]
+./stsf.py validate-source-system --input-json FILE_OR_DASH
+
+Current conformance is exact-version only. Archival/legacy documents are not
+current PASS. Package mutation remains an external standalone DVA operation.
+STD defines authority; PRG binds each implemented function to an exact STD
+reason; SPL governs language material; CMP provides the compute surface.
+The closed source descriptor supplies routing only, not execution authority.
+All six generated integral artifacts are under artifacts/. Native validation
+outputs are external evidence bound to the sealed package SHA-256. Historical
+source and prior reports are under archive/ and reports/history/.

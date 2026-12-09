@@ -1,0 +1,15 @@
+STSF_SOURCE_v0.1.45 CHANGELOG
+
+SCOPE
+- Repair intrinsic record semantic placement without changing STSF authority version 7.8.23.
+
+CHANGES
+- Moved REQ-STSF-CORE-LAYER-001 unchanged from Validation Rule Records to Requirement Records.
+- Declared exact third-level record-family placement for governing-standard intrinsic records.
+- Misplaced records violate VAL-STSF-010 and do not enter canonical record output.
+- Added validator self-tests and package regression coverage.
+
+IMPLEMENTATION VERSIONS
+- PRG-STSF-CORE-001 v0.1.22 -> v0.1.23.
+- SPL-STSF-CORE-001 v0.2.8 -> v0.2.9.
+- PRG-VALIDATE-001 v0.1.20 -> v0.1.21.

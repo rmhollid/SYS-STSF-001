@@ -1,0 +1,83 @@
+{
+  "package": "STSF_SOURCE_v0.1.26",
+  "generated_at": "2026-08-05",
+  "status": "PASS",
+  "cti_status": "NOT_REQUIRED_FOR_EXACT_CLERICAL_CORRECTION",
+  "evidence_phase": "PRE_FINAL_SEAL_SOURCE_STATE",
+  "self_reference_note": "This record is manifest-covered. Final sealed-archive validation is emitted as external independent evidence after DVA application.",
+  "results": [
+    {
+      "gate": "MANIFEST_VALIDATION",
+      "status": "PASS",
+      "execution_blocked": false
+    },
+    {
+      "gate": "ROOT_SAFETY",
+      "status": "PASS"
+    },
+    {
+      "gate": "PARENT_REGISTRY_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "PRG_STATIC_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "STD_VALIDATION",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "std.py",
+        "validate"
+      ]
+    },
+    {
+      "gate": "PRG_VALIDATION",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "prg.py",
+        "validate"
+      ]
+    },
+    {
+      "gate": "SPL_VALIDATION",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "spl.py",
+        "validate"
+      ]
+    },
+    {
+      "gate": "CMP_RUNTIME_TESTS",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "cmp/tests/test_cmp_cli.py"
+      ]
+    },
+    {
+      "gate": "CORE_SECURITY_TESTS",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "validation/test_core_security.py"
+      ]
+    },
+    {
+      "gate": "NORMALIZATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "RESIDUE",
+      "status": "PASS"
+    }
+  ]
+}

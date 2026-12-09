@@ -1,0 +1,4 @@
+module runtime.index_error;
+export { main };
+const VALUES: List[Int] = [1];
+pure fn main() -> Int { return VALUES[2]; }

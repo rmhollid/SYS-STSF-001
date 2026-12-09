@@ -1,0 +1,15 @@
+STSF_SOURCE_v0.1.48 CHANGELOG
+
+SCOPE
+- Repair numeric lower-bound semantics for counts, ordinals, byte lengths, and one-based source line coordinates without changing STSF authority version 7.8.23.
+
+CHANGES
+- Added nonnegative minima to severity counts and byte lengths.
+- Added positive minima to summary-location counts, canonical and parsed section ordinals, and source line coordinates.
+- Defined one-based line ranges and required end lines not to precede start lines.
+- Aligned validator conformance helpers, self-test probes, focused regression, and root validation gate.
+
+IMPLEMENTATION VERSIONS
+- PRG-STSF-CORE-001 v0.1.25 -> v0.1.26.
+- SPL-STSF-CORE-001 v0.2.11 -> v0.2.12.
+- PRG-VALIDATE-001 v0.1.23 -> v0.1.24.

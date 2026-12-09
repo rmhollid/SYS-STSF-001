@@ -1,0 +1,305 @@
+{
+  "accepted": {
+    "passed": 6,
+    "total": 6
+  },
+  "checks": {
+    "passed": 24,
+    "total": 24
+  },
+  "compiler": "prg-comp-001_v0.1.0-reconstructed",
+  "language_profile": "SPL_CORE_1.0_RECONSTRUCTED",
+  "rejected": {
+    "passed": 10,
+    "total": 10
+  },
+  "results": [
+    {
+      "case": "reference_inventory",
+      "details": {
+        "missing": [],
+        "required_count": 17
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "common_function_catalog",
+      "details": {
+        "module_count": 6
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "accepted:spl/fixtures/accept/001_hello.spl",
+      "details": {
+        "check": {
+          "errors": [],
+          "ir_sha256": "39e4165bbc80b56d240c47db8e7a26c88b5e53b4f311eaf32510687e26cc2b6d",
+          "module": "examples.hello",
+          "source": "spl/fixtures/accept/001_hello.spl",
+          "source_sha256": "1c28c3890372b54fb8126e8e09c991ae935ff9b017436a22fc15158253ac7acd",
+          "status": "PASS"
+        },
+        "runtime": {
+          "entry": "main",
+          "module": "examples.hello",
+          "output": [
+            "10"
+          ],
+          "result": 10,
+          "state": {},
+          "status": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "accepted:spl/fixtures/accept/002_state_counter.spl",
+      "details": {
+        "check": {
+          "errors": [],
+          "ir_sha256": "32d773eeed0709a334ef384ac82e4dfa948d22144a9e7479895531a1891bcdab",
+          "module": "examples.state_counter",
+          "source": "spl/fixtures/accept/002_state_counter.spl",
+          "source_sha256": "f487bcea902576748533c825f4cf9d6cdbe0012a9915e6da267863189e0843dd",
+          "status": "PASS"
+        },
+        "runtime": {
+          "entry": "main",
+          "module": "examples.state_counter",
+          "output": [],
+          "result": 4,
+          "state": {
+            "counter": 4
+          },
+          "status": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "accepted:spl/fixtures/accept/003_records_and_enums.spl",
+      "details": {
+        "check": {
+          "errors": [],
+          "ir_sha256": "6c0a409fb9fa119e9265403a920fbadbb4f37cdf4e8ee7f56ef6190886b46c13",
+          "module": "examples.records_and_enums",
+          "source": "spl/fixtures/accept/003_records_and_enums.spl",
+          "source_sha256": "5435bd28d3dec3ac7eb1f5216f48a37ebc3350b231484dda46c47780b4d6e297",
+          "status": "PASS"
+        },
+        "runtime": {
+          "entry": "main",
+          "module": "examples.records_and_enums",
+          "output": [],
+          "result": 8,
+          "state": {},
+          "status": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "accepted:spl/fixtures/accept/004_options.spl",
+      "details": {
+        "check": {
+          "errors": [],
+          "ir_sha256": "bc7700b3ab834def5e6781c3aeda0b318b8e387fdd9510714d238c3a449e5370",
+          "module": "examples.options",
+          "source": "spl/fixtures/accept/004_options.spl",
+          "source_sha256": "23a8280e8fea7f7b7aa16cfd4fbd4b97348ca39200c65665dfe4e2a4a2e54623",
+          "status": "PASS"
+        },
+        "runtime": {
+          "entry": "main",
+          "module": "examples.options",
+          "output": [],
+          "result": 5,
+          "state": {},
+          "status": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "accepted:spl/fixtures/accept/005_bounded_loop.spl",
+      "details": {
+        "check": {
+          "errors": [],
+          "ir_sha256": "92d4a01a5609fa0adb892410e955f74236067df3a204c3507f21b3eec7ff1677",
+          "module": "examples.bounded_loop",
+          "source": "spl/fixtures/accept/005_bounded_loop.spl",
+          "source_sha256": "04b4c87d6f0ee2b4f334546849817806b75f209be36e0de074e650f58621e2ee",
+          "status": "PASS"
+        },
+        "runtime": {
+          "entry": "main",
+          "module": "examples.bounded_loop",
+          "output": [
+            "1",
+            "2",
+            "3"
+          ],
+          "result": 3,
+          "state": {},
+          "status": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "accepted:spl/fixtures/accept/006_validation.spl",
+      "details": {
+        "check": {
+          "errors": [],
+          "ir_sha256": "286f59bbe9aa1e81b69674e13bb23cdae02d9b4114bd208a97757713c7f967e2",
+          "module": "examples.validation",
+          "source": "spl/fixtures/accept/006_validation.spl",
+          "source_sha256": "3f21541f4a7718aa3d35ee6b27a144f41d780a79aa98a41d42b821b9aff7ce52",
+          "status": "PASS"
+        },
+        "runtime": {
+          "entry": "main",
+          "module": "examples.validation",
+          "output": [],
+          "result": 2,
+          "state": {},
+          "status": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "rejected:spl/fixtures/reject/001_wildcard_import.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-002",
+        "expected": "ERR-PRG-SPL-002"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "rejected:spl/fixtures/reject/002_forward_reference.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-003",
+        "expected": "ERR-PRG-SPL-003"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "rejected:spl/fixtures/reject/003_shadowing.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-004",
+        "expected": "ERR-PRG-SPL-004"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "rejected:spl/fixtures/reject/004_pure_state_read.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-009",
+        "expected": "ERR-PRG-SPL-009"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "rejected:spl/fixtures/reject/005_pure_effect_call.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-009",
+        "expected": "ERR-PRG-SPL-009"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "rejected:spl/fixtures/reject/006_unbounded_loop.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-002",
+        "expected": "ERR-PRG-SPL-002"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "rejected:spl/fixtures/reject/007_unproven_bound.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-006",
+        "expected": "ERR-PRG-SPL-006"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "rejected:spl/fixtures/reject/008_nonexhaustive_option.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-007",
+        "expected": "ERR-PRG-SPL-007"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "rejected:spl/fixtures/reject/009_heterogeneous_list.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-007",
+        "expected": "ERR-PRG-SPL-007"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "rejected:spl/fixtures/reject/010_missing_record_field.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-007",
+        "expected": "ERR-PRG-SPL-007"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "runtime:spl/fixtures/runtime_division_zero.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-012-001",
+        "expected": "ERR-PRG-SPL-012-001"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "runtime:spl/fixtures/runtime_index_error.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-012-002",
+        "expected": "ERR-PRG-SPL-012-002"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "runtime:spl/fixtures/runtime_validation_failure.spl",
+      "details": {
+        "actual": "ERR-PRG-SPL-012-005",
+        "expected": "ERR-PRG-SPL-012-005"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "external_verified_boundary",
+      "details": {
+        "missing_binding_code": "ERR-PRG-SPL-012-003"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "ir_integrity",
+      "details": {
+        "load": true,
+        "tamper_rejected": true
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "no_package_mutation",
+      "details": {
+        "residue": []
+      },
+      "status": "PASS"
+    }
+  ],
+  "runtime_errors": {
+    "passed": 3,
+    "total": 3
+  },
+  "schema": "SPL_CONFORMANCE_RESULT/v1",
+  "status": "PASS"
+}

@@ -1,0 +1,5 @@
+STSF_SOURCE_v0.1.35
+- Repaired the tenth identified governing-standard defect without changing STSF authority version 7.8.23.
+- Added SPL consistently to every minimal operator-root definition, example, interface description, validation record, constraint, failure list, and implementation guideline.
+- Confirmed that the active validator runtime already enforces std, prg, and spl, so PRG-VALIDATE-001_v0.1.12 remains unchanged.
+- Preserved all remaining governing-standard defects for individual review.

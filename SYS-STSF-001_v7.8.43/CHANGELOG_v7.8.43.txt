@@ -1,0 +1,3 @@
+SYS-STSF-001 v7.8.43 REVIEW_INCOMPLETE
+
+Scope: remove obsolete empty directory entries from the retired standalone validator, CMP schemas and current validation evidence; retain required tools/ with a descriptive non-authoritative stub. Manual empty-directory deletion explicitly authorized by the operator. All regular-file changes performed through DVA v0.2.11, limited to the stub, package identity, versioned profile, registries, build status, changelog and manifests. Governing STSF remains 7.8.31. Historical records preserved. No conformance certification is asserted.

@@ -1,0 +1,79 @@
+{
+  "package": "STSF_SOURCE_v0.1.28",
+  "generated_at": "2026-08-05",
+  "status": "PASS",
+  "cti_status": "VALIDATED_DECISION_SUPPORT_ONLY",
+  "evidence_phase": "PRE_FINAL_SEAL_SOURCE_STATE",
+  "self_reference_note": "This record is manifest-covered. Final sealed-archive validation is emitted as external independent evidence after DVA application.",
+  "results": [
+    {
+      "gate": "MANIFEST_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "ROOT_SAFETY",
+      "status": "PASS"
+    },
+    {
+      "gate": "PARENT_REGISTRY_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "PRG_STATIC_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "STD_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "PRG_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "SPL_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "CMP_RUNTIME_TESTS",
+      "status": "PASS"
+    },
+    {
+      "gate": "CORE_SECURITY_TESTS",
+      "status": "PASS"
+    },
+    {
+      "gate": "NORMALIZATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "RESIDUE",
+      "status": "PASS"
+    },
+    {
+      "gate": "VALIDATOR_SELF_TEST",
+      "status": "PASS",
+      "probe_count": 19
+    },
+    {
+      "gate": "SOURCE_SYSTEM_EXPLICIT_INPUT",
+      "status": "PASS"
+    },
+    {
+      "gate": "SOURCE_SYSTEM_ROOT_ADAPTER",
+      "status": "PASS"
+    },
+    {
+      "gate": "SOURCE_SYSTEM_MISSING_CONTENT_REJECTION",
+      "status": "PASS"
+    },
+    {
+      "gate": "SOURCE_SYSTEM_CONTENT_HASH_REJECTION",
+      "status": "PASS"
+    },
+    {
+      "gate": "SOURCE_SYSTEM_DETACHED_INPUT",
+      "status": "PASS"
+    }
+  ]
+}

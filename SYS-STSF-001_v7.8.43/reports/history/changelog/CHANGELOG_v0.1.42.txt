@@ -1,0 +1,23 @@
+STSF_SOURCE_v0.1.42 CHANGELOG
+DATE: 2026-08-05
+SCOPE: inherited Python import-environment closure
+
+CORRECTED
+- Canonical Python entrypoints now launch directly through a fixed-environment isolated runtime before package code begins.
+- Non-isolated invocation is rejected.
+- Package-created Python subprocesses invoke executable package paths with fixed minimal environments.
+- CMP verifies the root manifest before importing package-local runtime code.
+- Security regressions cover hostile PYTHONPATH, hostile sitecustomize, subprocess isolation, and non-isolated invocation rejection.
+
+CHANGED
+- STSF root program: PRG-STSF-CORE-001 v0.1.19 -> v0.1.20.
+- STSF root SPL binding: SPL-STSF-CORE-001 v0.2.5 -> v0.2.6.
+- SPL program: PRG-SPL-001 v0.3.0 -> v0.3.1.
+- SPL language binding: SPL-SPL-001 v0.3.0 -> v0.3.1.
+- Validator runtime: PRG-VALIDATE-001 v0.1.17 -> v0.1.18.
+
+UNCHANGED AUTHORITY
+- STD-STSF-004 remains v7.8.23.
+- STD-PRG-001 remains v0.3.1.
+- STD-SPL-001 remains v0.4.0.
+- STD-CMP-001 remains v1.1.0.

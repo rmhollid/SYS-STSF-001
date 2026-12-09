@@ -1,0 +1,40 @@
+{
+  "package": "STSF_SOURCE_v0.1.24",
+  "generated_at": "2026-06-19",
+  "status": "PASS",
+  "cti_status": "CTI_EXTERNAL_UNAVAILABLE",
+  "results": [
+    {
+      "gate": "STD_VALIDATION",
+      "status": "PASS",
+      "returncode": 0,
+      "command": "python3 std.py validate",
+      "stdout": "{\n  \"layer\": \"STD\",\n  \"status\": \"PASS\",\n  \"results\": [\n    {\n      \"artifact\": \"std/STD-CMP-001_v1.0.0.txt\",\n      \"status\": \"PASS\",\n      \"stdout\": \"{\\\"action\\\":\\\"validate\\\",\\\"ok\\\":true,\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validation_summary_result\\\":{\\\"archival_status\\\":\\\"ACTIVE_EVALUATION\\\",\\\"canonical_ast_digest\\\":\\\"e12296f57096e972105c5f1896f7ce5ea48271bfb2587e3d9a9999ef35886e47\\\",\\\"canonical_evidence_mode\\\":\\\"summary\\\",\\\"canonical_hash\\\":\\\"e12296f57096e972105c5f1896f7ce5ea48271bfb2587e3d9a9999ef35886e47\\\",\\\"compliance_classification\\\":\\\"COMPLIANT\\\",\\\"defect_counts_by_severity\\\":{\\\"CRITICAL\\\":0,\\\"INFORMATIONAL\\\":0,\\\"MAJOR\\\":0,\\\"MINOR\\\":0},\\\"defect_location_evidence\\\":[],\\\"exact_version_status\\\":\\\"EXACT_VERSION\\\",\\\"hash_computation_status\\\":\\\"SUCCEEDED\\\",\\\"structural_acceptance_status\\\":\\\"STRUCTURALLY_ACCEPTED\\\",\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validity_classification\\\":\\\"VALID\\\"}}\\n\",\n      \"stderr\": \"\"\n    },\n    {\n      \"artifact\": \"std/STD-PRG-001_v0.3.0.txt\",\n      \"status\": \"PASS\",\n      \"stdout\": \"{\\\"action\\\":\\\"validate\\\",\\\"ok\\\":true,\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validation_summary_result\\\":{\\\"archival_status\\\":\\\"ACTIVE_EVALUATION\\\",\\\"canonical_ast_digest\\\":\\\"f9b1899611a9a5243fc38a49bab51f3af0e59cece9ce6b49ed479dd38d578f37\\\",\\\"canonical_evidence_mode\\\":\\\"summary\\\",\\\"canonical_hash\\\":\\\"f9b1899611a9a5243fc38a49bab51f3af0e59cece9ce6b49ed479dd38d578f37\\\",\\\"compliance_classification\\\":\\\"COMPLIANT\\\",\\\"defect_counts_by_severity\\\":{\\\"CRITICAL\\\":0,\\\"INFORMATIONAL\\\":0,\\\"MAJOR\\\":0,\\\"MINOR\\\":0},\\\"defect_location_evidence\\\":[],\\\"exact_version_status\\\":\\\"EXACT_VERSION\\\",\\\"hash_computation_status\\\":\\\"SUCCEEDED\\\",\\\"structural_acceptance_status\\\":\\\"STRUCTURALLY_ACCEPTED\\\",\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validity_classification\\\":\\\"VALID\\\"}}\\n\",\n      \"stderr\": \"\"\n    },\n    {\n      \"artifact\": \"std/STD-SPL-001_v0.3.0.txt\",\n      \"status\": \"PASS\",\n      \"stdout\": \"{\\\"action\\\":\\\"validate\\\",\\\"ok\\\":true,\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validation_summary_result\\\":{\\\"archival_status\\\":\\\"ACTIVE_EVALUATION\\\",\\\"canonical_ast_digest\\\":\\\"832c0c0e7e501a4368a75dd2fc787c94e9fbf2ba5d92b71cde1ae7cc56c79885\\\",\\\"canonical_evidence_mode\\\":\\\"summary\\\",\\\"canonical_hash\\\":\\\"832c0c0e7e501a4368a75dd2fc787c94e9fbf2ba5d92b71cde1ae7cc56c79885\\\",\\\"compliance_classification\\\":\\\"COMPLIANT\\\",\\\"defect_counts_by_severity\\\":{\\\"CRITICAL\\\":0,\\\"INFORMATIONAL\\\":0,\\\"MAJOR\\\":0,\\\"MINOR\\\":0},\\\"defect_location_evidence\\\":[],\\\"exact_version_status\\\":\\\"EXACT_VERSION\\\",\\\"hash_computation_status\\\":\\\"SUCCEEDED\\\",\\\"structural_acceptance_status\\\":\\\"STRUCTURALLY_ACCEPTED\\\",\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validity_classification\\\":\\\"VALID\\\"}}\\n\",\n      \"stderr\": \"\"\n    },\n    {\n      \"artifact\": \"std/STD-STSF-004_v7.8.23_reconstructed.txt\",\n      \"status\": \"PASS\",\n      \"stdout\": \"{\\\"action\\\":\\\"validate\\\",\\\"ok\\\":true,\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validation_summary_result\\\":{\\\"archival_status\\\":\\\"ACTIVE_EVALUATION\\\",\\\"canonical_ast_digest\\\":\\\"a491ec2e86842d77449a6361b4ff1a12c62c6b2f42f76749d0a97f0d5bf55df1\\\",\\\"canonical_evidence_mode\\\":\\\"summary\\\",\\\"canonical_hash\\\":\\\"a491ec2e86842d77449a6361b4ff1a12c62c6b2f42f76749d0a97f0d5bf55df1\\\",\\\"compliance_classification\\\":\\\"COMPLIANT\\\",\\\"defect_counts_by_severity\\\":{\\\"CRITICAL\\\":0,\\\"INFORMATIONAL\\\":0,\\\"MAJOR\\\":0,\\\"MINOR\\\":0},\\\"defect_location_evidence\\\":[],\\\"exact_version_status\\\":\\\"EXACT_VERSION\\\",\\\"hash_computation_status\\\":\\\"SUCCEEDED\\\",\\\"structural_acceptance_status\\\":\\\"STRUCTURALLY_ACCEPTED\\\",\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validity_classification\\\":\\\"VALID\\\"}}\\n\",\n      \"stderr\": \"\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "gate": "PRG_VALIDATION",
+      "status": "PASS",
+      "returncode": 0,
+      "command": "python3 prg.py validate",
+      "stdout": "{\n  \"layer\": \"PRG\",\n  \"status\": \"PASS\",\n  \"results\": [\n    {\n      \"identifier\": \"PRG-STSF-CORE-001\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    },\n    {\n      \"identifier\": \"PRG-PRG-001\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    },\n    {\n      \"identifier\": \"PRG-SPL-001\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    },\n    {\n      \"identifier\": \"PRG-CMP-001\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "gate": "SPL_VALIDATION",
+      "status": "PASS",
+      "returncode": 0,
+      "command": "python3 spl.py validate",
+      "stdout": "{\n  \"layer\": \"SPL\",\n  \"status\": \"PASS\",\n  \"results\": [\n    {\n      \"family\": \"STSF\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    },\n    {\n      \"family\": \"PRG\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    },\n    {\n      \"family\": \"SPL\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    },\n    {\n      \"family\": \"CMP\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "gate": "CMP_RUNTIME_TESTS",
+      "status": "PASS",
+      "returncode": 0,
+      "command": "python3 cmp/tests/test_cmp_cli.py",
+      "stdout": "PASS\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+STSF_SOURCE_v0.1.37 RELEASE AUDIT
+STATUS: PASS_PENDING_FINAL_ARCHIVE_VERIFICATION
+CTI_STATUS: VALIDATED_DECISION_SUPPORT_ONLY
+
+GOVERNING AUTHORITY
+- STD-STSF-004 remains authority version 7.8.23 with STATUS REVIEW.
+- This reconstruction repairs only the incomplete self-hosting validation-rule record set.
+
+TWELFTH DEFECT REPAIR
+- The intrinsic validation-rule inventory contains all 26 canonical rules exactly once.
+- Each intrinsic rule record matches the canonical severity and error_code.
+- Generated artifacts/validation-rules.index.json contains the complete 26-rule set.
+- The included validator runtime is PRG-VALIDATE-001_v0.1.14.
+
+SCOPE CONTROL
+- Active PRG, SPL, and CMP family authority documents and runtimes changed: 0.
+- Included validator authority remains 0.1.5.
+- CTI supplied validated decision support and no mutation authority.
+- DVA alone shall mutate the verified baseline archive.

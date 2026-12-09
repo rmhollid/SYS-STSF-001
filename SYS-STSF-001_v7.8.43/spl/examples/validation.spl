@@ -1,0 +1,10 @@
+module examples.validation;
+export { main };
+
+pure fn main(value: Int) -> Int {
+    validate {
+        require value >= 0;
+        ensure value >= 0;
+    }
+    return value;
+}

@@ -1,0 +1,70 @@
+# 1. DOCUMENT_METADATA
+NAME: "STSF_CORE_PYTHON_BINDING"
+CATEGORY: "SPL_LANGUAGE_BINDING"
+IDENTIFIER: "SPL-STSF-CORE-001"
+VERSION: "0.2.14"
+STATUS: "DRAFT"
+AUTHOR: "Robert Michael Holliday"
+AUTHORITATIVE_BODY: "STSF Governance Authority"
+LAST_UPDATED: "2026-08-05"
+COMPATIBILITY: "STSF==7.8.23"
+PROFILE_CLAIMS: ["STSF_BASE_PROFILE"]
+
+# 2. PURPOSE_SCOPE
+Defines the Python stage-0 binding for the STSF root operator while the active SPL family supplies the reconstructed in-house language, compiler, canonical IR, and reference runtime.
+
+# 3. DEFINITIONS
+Binding
+A bounded language/runtime description that connects an approved PRG implementation to its executable host surface.
+
+Stage-0 Runtime
+The deterministic Python operator surface used while native SPL execution is not claimed.
+
+# 4. SYSTEM_OVERVIEW
+This binding is subordinate to `std/STD-STSF-004_v7.8.23_reconstructed.txt` and `prg/PRG-STSF-CORE-001_v0.1.28.py`. It does not create authority, widen scope, or activate undeclared behavior.
+
+# 5. ARCHITECTURE
+The binding resolves through `stsf.py` using a fixed-environment isolated Python 3 runtime (`-I -S -B -X utf8`) through direct executable invocation. Source remains package-local and offline.
+
+# 6. INTERFACE_DEFINITIONS
+The binding supports only operations declared by its active PRG contract. Resolution occurs through `registry/PARENT_STANDARD_REGISTRY.json` rather than a caller-supplied filesystem path.
+
+# 7. DATA_MODELS
+BindingRecord contains identifier, version, parent standard path, parent PRG path, runtime, entrypoint, compatibility, adapter when applicable, and failure policy.
+
+# 8. ALGORITHMIC_FORMALISM
+Resolution verifies the complete package manifest, every registered included-tool manifest against its own package tree, resolves the exact active family record, validates parent paths and compatibility, and only then permits execution.
+
+# 9. DEPENDENCIES
+Python 3 and the STSF package-local parent artifacts.
+
+# 10. CONSTRAINTS
+The binding shall not use hidden execution, network access, shell interpretation, authority escalation, inherited Python import state, inherited unbounded execution context, arbitrary filesystem entrypoints, or unregistered bindings.
+
+# 11. FAILURE_MODES
+ERR_SPL_MANIFEST
+The package manifest is missing or invalid.
+
+ERR_SPL_PARENT_MISSING
+A declared parent artifact is absent.
+
+ERR_SPL_ENTRYPOINT_MISSING
+The declared entrypoint is absent.
+
+ERR_SPL_RUNTIME_UNAVAILABLE
+The declared runtime is unavailable.
+
+ERR_SPL_AUTHORITY
+Execution exceeds the declared parent authority or active registry binding.
+
+# 12. SECURITY_CONSIDERATIONS
+Execution remains local, explicit, auditable, manifest-verified, and bounded to declared package paths and the active registry record.
+
+# 13. VALIDATION_CRITERIA
+The binding passes when its root manifest protects every nested manifest, each registered nested manifest independently covers and verifies its tool package, parent STD and PRG exist, its active entrypoint exists, its runtime resolves, arbitrary-path execution is rejected, and its document validates against STSF 7.8.23.
+
+# 14. IMPLEMENTATION_GUIDELINES
+A future native SPL runtime may replace the stage-0 Python bridge without changing parent authority or registry-bound execution requirements.
+
+# 15. VERSIONING_POLICY
+Version 0.2.12 binds the listed active parent artifacts and records the restored SPL language subsystem. Any required interface or runtime-contract change requires a minor or major increment according to compatibility impact.

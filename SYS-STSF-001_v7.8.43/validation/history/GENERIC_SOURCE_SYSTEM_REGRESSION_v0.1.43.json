@@ -1,0 +1,68 @@
+{
+  "core_source_system_result": {
+    "defects": [],
+    "parent_document_validation_result": {
+      "archival_status": "ACTIVE_EVALUATION",
+      "canonical_ast_digest": "e18f2e7e86637a41820a3ae72184b150c3f6d2f4a6fc0b061710098b0d2cfe90",
+      "canonical_evidence_mode": "standard",
+      "canonical_hash": "e18f2e7e86637a41820a3ae72184b150c3f6d2f4a6fc0b061710098b0d2cfe90",
+      "compliance_classification": "COMPLIANT",
+      "defects": [],
+      "exact_version_status": "EXACT_VERSION",
+      "hash_computation_status": "SUCCEEDED",
+      "structural_acceptance_status": "STRUCTURALLY_ACCEPTED",
+      "validation_output_mode": "standard",
+      "validity_classification": "VALID"
+    },
+    "source_system_compliance_classification": "COMPLIANT",
+    "source_system_validity_classification": "VALID",
+    "spl_document_validation_result": {
+      "archival_status": "ACTIVE_EVALUATION",
+      "canonical_ast_digest": "7646b751e29ec15890ea6dd9dfdd481d713b7f7e5fe74fac2239c6fc2707e01a",
+      "canonical_evidence_mode": "standard",
+      "canonical_hash": "7646b751e29ec15890ea6dd9dfdd481d713b7f7e5fe74fac2239c6fc2707e01a",
+      "compliance_classification": "COMPLIANT",
+      "defects": [],
+      "exact_version_status": "EXACT_VERSION",
+      "hash_computation_status": "SUCCEEDED",
+      "structural_acceptance_status": "STRUCTURALLY_ACCEPTED",
+      "validation_output_mode": "standard",
+      "validity_classification": "VALID"
+    }
+  },
+  "focused_regression": "validation/test_generic_source_system.py PASS",
+  "package": "STSF_SOURCE_v0.1.43",
+  "status": "PASS",
+  "validator_runtime": "PRG-VALIDATE-001_v0.1.19.py",
+  "validator_source_system_result": {
+    "defects": [],
+    "parent_document_validation_result": {
+      "archival_status": "ACTIVE_EVALUATION",
+      "canonical_ast_digest": "c5807ad3f7e013f9020be42dcdc895928e09bb2f03e38f3450d941afb6ac55c4",
+      "canonical_evidence_mode": "standard",
+      "canonical_hash": "c5807ad3f7e013f9020be42dcdc895928e09bb2f03e38f3450d941afb6ac55c4",
+      "compliance_classification": "COMPLIANT",
+      "defects": [],
+      "exact_version_status": "EXACT_VERSION",
+      "hash_computation_status": "SUCCEEDED",
+      "structural_acceptance_status": "STRUCTURALLY_ACCEPTED",
+      "validation_output_mode": "standard",
+      "validity_classification": "VALID"
+    },
+    "source_system_compliance_classification": "COMPLIANT",
+    "source_system_validity_classification": "VALID",
+    "spl_document_validation_result": {
+      "archival_status": "ACTIVE_EVALUATION",
+      "canonical_ast_digest": "24e1a03ef296e38284bd350b997364a5f61f60cd748a53f6c4e1a2bc71b28b35",
+      "canonical_evidence_mode": "standard",
+      "canonical_hash": "24e1a03ef296e38284bd350b997364a5f61f60cd748a53f6c4e1a2bc71b28b35",
+      "compliance_classification": "COMPLIANT",
+      "defects": [],
+      "exact_version_status": "EXACT_VERSION",
+      "hash_computation_status": "SUCCEEDED",
+      "structural_acceptance_status": "STRUCTURALLY_ACCEPTED",
+      "validation_output_mode": "standard",
+      "validity_classification": "VALID"
+    }
+  }
+}

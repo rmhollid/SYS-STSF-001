@@ -1,0 +1,3 @@
+module invalid.list;
+export { main };
+pure fn main() -> List[Int] { return [1, true]; }

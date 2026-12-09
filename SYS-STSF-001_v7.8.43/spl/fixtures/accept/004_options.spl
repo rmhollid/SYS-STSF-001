@@ -1,0 +1,13 @@
+module examples.options;
+export { main };
+
+pure fn value_or_zero(value: Option[Int]) -> Int {
+    return match value {
+        case None => 0;
+        case Some(v) => v;
+    };
+}
+
+pure fn main() -> Int {
+    return value_or_zero(Some(5));
+}

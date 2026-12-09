@@ -1,0 +1,9 @@
+module examples.state_counter;
+export { main };
+
+state counter: Int = 0;
+
+effect fn main(step: Int) -> Int {
+    counter = counter + step;
+    return counter;
+}

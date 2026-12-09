@@ -1,0 +1,313 @@
+{
+  "checks": [
+    {
+      "detail": [],
+      "name": "core_valid",
+      "ok": true
+    },
+    {
+      "detail": [],
+      "name": "core_compliant",
+      "ok": true
+    },
+    {
+      "detail": [],
+      "name": "validator_package_valid",
+      "ok": true
+    },
+    {
+      "detail": "('Host adapter: capture one filesystem package as a closed logical interface input.', False, ('strict',), 'source-system root must be a regular directory and not a symlink', None, 'invalid source-system binding descriptor: ', '; ', <code object <genexpr> at 0x7f86b2e6a340, file \"/mnt/data/_stsf_v0146_work/blueprint/STSF_SOURCE_v0.1.46/tools/STD-VALIDATE-001_v0.1.5/prg/PRG-VALIDATE-001_v0.1.22.py\", line 2552>, 'materialized_integral_surface_paths', ('max_files', 'excluded_manifest_rel'), 'prg_source_path', 'prg_source', 'runnable_entrypoint', 0, 'operator_entrypoint', 'human_access_document', 'parent_standard_path', 'std_authority', 'spl_language_path', 'spl_language', 'materialized_integral_surface', 'other', 'SHA-256', ('path', 'file_role', 'hash_algorithm', 'hash_value'), 'parent_authority', <code object read_bound at 0x7f86b2e94990, file \"/mnt/data/_stsf_v0146_work/blueprint/STSF_SOURCE_v0.1.46/tools/STD-VALIDATE-001_v0.1.5/prg/PRG-VALIDATE-001_v0.1.22.py\", line 2583>, 'system_root_name', 'file_inventory', 'std_container', 'prg_container', 'spl_container', 'parent_standard_document_bytes_base64', 'prg_source_bytes_base64', 'spl_language_bytes_base64', 'target_stsf_version', 'archival_mode', ('rel', 'str', 'return', 'str'))",
+      "name": "generic_no_identity_constants",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-66D4030FC4CEC83A444E3F79",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/root/rogue",
+          "message": "unknown top-level entry: rogue",
+          "observed": "ERR_STSF_SOURCE_ROOT_UNKNOWN_ENTRY at /source_system/root/rogue",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        }
+      ],
+      "name": "unknown_top_level_rejected",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-3C1BD57CE4B536170E23AFEA",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system",
+          "message": "missing required source-system fields: ['archival_mode', 'file_inventory', 'human_access_document', 'parent_standard_document_bytes_base64', 'parent_standard_path', 'prg_container', 'prg_source_bytes_base64', 'prg_source_path', 'runnable_entrypoint', 'spl_container', 'spl_language_bytes_base64', 'spl_language_path', 'std_container', 'system_root_name', 'target_stsf_version']",
+          "observed": "ERR_STSF_SOURCE_INPUT_REQUIRED at /source_system",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-3183490AE938E36BF36C8557",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/archival_mode",
+          "message": "archival_mode must be boolean",
+          "observed": "ERR_STSF_SOURCE_ARCHIVAL_MODE at /source_system/archival_mode",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-4CD07D2C355243204744A4CB",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/binding/SOURCE_SYSTEM_BINDING.json",
+          "message": "missing regular non-symlink SOURCE_SYSTEM_BINDING.json",
+          "observed": "ERR_STSF_SOURCE_BINDING_DESCRIPTOR_MISSING at /source_system/binding/SOURCE_SYSTEM_BINDING.json",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-1748D9279889187323A7D7C5",
+          "error_code": "ERR_STSF_INTEGRAL_SURFACE_AUTHORITY",
+          "expected": "Source-system input and package state satisfy VAL-STSF-019.",
+          "location": "/source_system/file_inventory",
+          "message": "file_inventory must be an array",
+          "observed": "ERR_STSF_SOURCE_INVENTORY_TYPE at /source_system/file_inventory",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-019",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-961F4C97149CF48B465D4FA9",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/human_access_document",
+          "message": "human_access_document does not resolve to exactly one inventory entry with role human_access_document",
+          "observed": "ERR_STSF_SOURCE_BOUND_PATH_MISSING at /source_system/human_access_document",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-1B398A9A011778637514FD46",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/human_access_document",
+          "message": "human_access_document must be a normalized relative path",
+          "observed": "ERR_STSF_SOURCE_PATH at /source_system/human_access_document",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-AF2128BFD49958D3D459F203",
+          "error_code": "ERR_STSF_LAYER_AUTHORITY",
+          "expected": "Source-system input and package state satisfy VAL-STSF-020.",
+          "location": "/source_system/parent_standard_document_bytes_base64",
+          "message": "parent_standard_document_bytes_base64 must be canonical Base64 for non-empty strict UTF-8 source bytes",
+          "observed": "ERR_STSF_SOURCE_TEXT at /source_system/parent_standard_document_bytes_base64",
+          "remediation_class": "SEMANTIC",
+          "rule_id": "VAL-STSF-020",
+          "severity": "CRITICAL"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-E974941FB9A453E8360B02B9",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/parent_standard_path",
+          "message": "parent_standard_path does not resolve to exactly one inventory entry with role std_authority",
+          "observed": "ERR_STSF_SOURCE_BOUND_PATH_MISSING at /source_system/parent_standard_path",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-1754369213FE61DF945ED250",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/parent_standard_path",
+          "message": "parent_standard_path must be a normalized relative path",
+          "observed": "ERR_STSF_SOURCE_PATH at /source_system/parent_standard_path",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-3E3E3DAC24D093BAB196B03E",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/prg_container",
+          "message": "prg_container must equal prg",
+          "observed": "ERR_STSF_SOURCE_PRG_CONTAINER at /source_system/prg_container",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-0336077627581AECC191A832",
+          "error_code": "ERR_STSF_LAYER_AUTHORITY",
+          "expected": "Source-system input and package state satisfy VAL-STSF-020.",
+          "location": "/source_system/prg_source_bytes_base64",
+          "message": "prg_source_bytes_base64 must be canonical Base64 for non-empty strict UTF-8 source bytes",
+          "observed": "ERR_STSF_SOURCE_TEXT at /source_system/prg_source_bytes_base64",
+          "remediation_class": "SEMANTIC",
+          "rule_id": "VAL-STSF-020",
+          "severity": "CRITICAL"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-BB9D778E2EA0B9AA98A8717A",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/prg_source_path",
+          "message": "prg_source_path does not resolve to exactly one inventory entry with role prg_source",
+          "observed": "ERR_STSF_SOURCE_BOUND_PATH_MISSING at /source_system/prg_source_path",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-70D696EC8FF2CF9996EEFC88",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/prg_source_path",
+          "message": "prg_source_path must be a normalized relative path",
+          "observed": "ERR_STSF_SOURCE_PATH at /source_system/prg_source_path",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-B720B7C453C6B1DB24C4ECA0",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/runnable_entrypoint",
+          "message": "runnable_entrypoint does not resolve to exactly one inventory entry with role operator_entrypoint",
+          "observed": "ERR_STSF_SOURCE_BOUND_PATH_MISSING at /source_system/runnable_entrypoint",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-DC05D91B416C0E778E12D392",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/runnable_entrypoint",
+          "message": "runnable_entrypoint must be a normalized relative path",
+          "observed": "ERR_STSF_SOURCE_PATH at /source_system/runnable_entrypoint",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-181C3B31FC3E87B61731FCFF",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/spl_container",
+          "message": "spl_container must equal spl",
+          "observed": "ERR_STSF_SOURCE_SPL_CONTAINER at /source_system/spl_container",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-70F48FC108E8A5394BCF56D6",
+          "error_code": "ERR_STSF_SPL_LANGUAGE_INVALID",
+          "expected": "Source-system input and package state satisfy VAL-STSF-025.",
+          "location": "/source_system/spl_language_bytes_base64",
+          "message": "spl_language_bytes_base64 must be canonical Base64 for non-empty strict UTF-8 source bytes",
+          "observed": "ERR_STSF_SOURCE_TEXT at /source_system/spl_language_bytes_base64",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-025",
+          "severity": "CRITICAL"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-FD9193BDE6ED3DFA2A31D1AD",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/spl_language_path",
+          "message": "spl_language_path does not resolve to exactly one inventory entry with role spl_language",
+          "observed": "ERR_STSF_SOURCE_BOUND_PATH_MISSING at /source_system/spl_language_path",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-EC1A2A65401CD14E60F65426",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/spl_language_path",
+          "message": "spl_language_path must be a normalized relative path",
+          "observed": "ERR_STSF_SOURCE_PATH at /source_system/spl_language_path",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-CF4D83786DD192C0FD35BB90",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/std_container",
+          "message": "std_container must equal std",
+          "observed": "ERR_STSF_SOURCE_STD_CONTAINER at /source_system/std_container",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-E2D2C139DDB3400BC3D5FF75",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/system_root_name",
+          "message": "system_root_name must be a non-empty string",
+          "observed": "ERR_STSF_SOURCE_ROOT_NAME at /source_system/system_root_name",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        },
+        {
+          "auto_fix_allowed": false,
+          "defect_id": "DEFECT-4C02F7EBC2750CE91A16EEDC",
+          "error_code": "ERR_STSF_OPERATOR_ROOT",
+          "expected": "Source-system input and package state satisfy VAL-STSF-018.",
+          "location": "/source_system/target_stsf_version",
+          "message": "target_stsf_version must equal 7.8.23",
+          "observed": "ERR_STSF_SOURCE_TARGET_VERSION at /source_system/target_stsf_version",
+          "remediation_class": "STRUCTURAL",
+          "rule_id": "VAL-STSF-018",
+          "severity": "MAJOR"
+        }
+      ],
+      "name": "missing_descriptor_rejected",
+      "ok": true
+    }
+  ],
+  "status": "PASS"
+}

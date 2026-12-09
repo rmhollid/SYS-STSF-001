@@ -1,0 +1,37 @@
+{
+  "package": "SYS-STSF-001_v7.8.32",
+  "package_version": "7.8.32",
+  "status": "REVIEW_INCOMPLETE",
+  "change_scope": "R08 / F02: release identity admission in stsf.py; family bootstrap routes; governing STD remains 7.8.31",
+  "conformance_claim": "NONE",
+  "release_claim": "REVIEW_BUILD_ONLY",
+  "governing_standard": {
+    "identifier": "STD-STSF-001",
+    "version": "7.8.31",
+    "path": "std/STD-STSF-001_v7.8.31_reconstructed_REVIEW.txt"
+  },
+  "source_baseline": {
+    "package": "SYS-STSF-001_v7.8.31 R07",
+    "sha256": "701432e742f1aec0f59d8d6472a899e656da5ed81071a29411189bcbbba0e7fd"
+  },
+  "verification_at_package_construction": "NOT_RUN; final native evidence is emitted externally against the sealed candidate",
+  "finding_states": {
+    "F01": "TEXT_VERSION_CONTRACT_REPAIRED; EXACT_VERSION_VALIDATOR_RECONSTRUCTION_PENDING",
+    "F02": "IDENTITY_ADMISSION_REPAIRED; FINAL_NATIVE_EVIDENCE_EXTERNAL",
+    "F03": "OPEN",
+    "F04": "OPEN",
+    "F05": "OPEN",
+    "F06": "OPEN",
+    "F07": "OPEN",
+    "F08": "OPEN",
+    "F09": "OPEN"
+  },
+  "known_limits": [
+    "Later authority/runtime/source-system checks remain incomplete; admission success is not complete-system conformance.",
+    "Bundled validator still evaluates STSF 7.8.23 and cannot certify the new 7.8.31 STD.",
+    "Core PRG/SPL and dependent standards remain unreconstructed; all R06 function registration bytes are preserved as legacy claims.",
+    "Transition descriptor retains its 18-field shape; closed descriptor reconstruction remains pending.",
+    "Full function traceability, six integral artifacts, boundary repairs and self-test repair remain pending.",
+    "Other carried-forward current evidence is historical in scope and does not certify this candidate."
+  ]
+}

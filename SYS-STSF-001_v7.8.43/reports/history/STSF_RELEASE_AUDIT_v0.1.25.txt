@@ -1,0 +1,36 @@
+STSF_SOURCE_v0.1.25 RELEASE AUDIT
+STATUS: PASS_PENDING_FINAL_ARCHIVE_VERIFICATION
+CTI_STATUS: CTI_EXTERNAL_UNAVAILABLE
+
+GOVERNING AUTHORITY
+- STD-STSF-004 v7.8.23 remains unchanged.
+- Authority layers are STD -> PRG -> SPL.
+- CMP remains included in the core as a governed non-authority execution surface.
+
+APPROVED REPAIRS
+- Manifest verification now precedes active package binding load or execution.
+- PRG validation uses static AST and contract inspection rather than importing active modules.
+- PRG execution resolves only active registry families and declared operations.
+- SPL execution resolves only active registry families and entrypoints.
+- CMP adapter resolution rejects symbolic links and path escape.
+- CMP adapter execution uses a fixed minimal environment, a 30-second timeout, and a 67,108,864-byte output limit.
+- CMP output cannot resolve inside the installation root or replace the input payload.
+- PRG-CMP exports only the single public cmp function.
+- Program CMP adapter verifies receipt job_id, payload path, and output digest.
+
+VALIDATION
+- Manifest-first gate: PASS
+- Root safety: PASS
+- Parent registry validation: PASS
+- Non-executing PRG static validation: PASS
+- Active STD documents: PASS
+- Active PRG bindings: PASS
+- Active SPL bindings: PASS
+- CMP runtime and isolation vectors: PASS
+- Adversarial manifest-before-execution tests: PASS
+- Obsolete active naming check: PASS
+- Runtime residue check: PASS
+
+PUBLICATION CONDITION
+- DVA plan, apply, and independent verify shall PASS.
+- The DVA-produced archive shall pass a fresh extraction, manifest verification, native validation, and independent adversarial tests.

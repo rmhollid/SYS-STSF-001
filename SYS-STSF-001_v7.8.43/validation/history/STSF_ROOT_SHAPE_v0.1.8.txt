@@ -1,0 +1,23 @@
+STSF_ROOT_SHAPE_v0.1.8
+
+Required root files:
+- std.py
+- prg.py
+- spl.py
+- cmp.py
+- read me.txt
+- MANIFEST.json
+- MANIFEST.sha256
+
+Required directories:
+- std/
+- prg/
+- spl/
+- validation/
+- reports/
+
+Required seed families:
+- STSF
+- PRG
+- SPL
+- CMP

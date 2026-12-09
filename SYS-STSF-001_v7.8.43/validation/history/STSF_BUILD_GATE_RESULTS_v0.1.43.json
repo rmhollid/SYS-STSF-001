@@ -1,0 +1,117 @@
+{
+  "cti_status": "CTI_EXTERNAL_UNAVAILABLE",
+  "duration_seconds": 1.699,
+  "errors": [],
+  "evidence_stage": "SEALED_BLUEPRINT_PRE_DVA",
+  "gates": [
+    {
+      "execution_blocked": false,
+      "gate": "MANIFEST_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "errors": [],
+      "gate": "ROOT_SAFETY",
+      "status": "PASS"
+    },
+    {
+      "errors": [],
+      "gate": "PARENT_REGISTRY_VALIDATION",
+      "status": "PASS"
+    },
+    {
+      "gate": "PRG_STATIC_VALIDATION",
+      "results": [
+        {
+          "errors": [],
+          "family": "STSF",
+          "status": "PASS"
+        },
+        {
+          "errors": [],
+          "family": "PRG",
+          "status": "PASS"
+        },
+        {
+          "errors": [],
+          "family": "SPL",
+          "status": "PASS"
+        },
+        {
+          "errors": [],
+          "family": "CMP",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "/mnt/data/_nested_manifest_work/blueprint/STSF_SOURCE_v0.1.43/std.py",
+        "validate"
+      ],
+      "gate": "STD_VALIDATION",
+      "returncode": 0,
+      "status": "PASS",
+      "stderr": "",
+      "stdout": "{\n  \"layer\": \"STD\",\n  \"status\": \"PASS\",\n  \"results\": [\n    {\n      \"artifact\": \"std/STD-CMP-001_v1.1.0.txt\",\n      \"status\": \"PASS\",\n      \"stdout\": \"{\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validation_summary_result\\\":{\\\"archival_status\\\":\\\"ACTIVE_EVALUATION\\\",\\\"canonical_ast_digest\\\":\\\"493f4e27793bd3cf7063f3c469d83bed8309fd03e2015525a734ce39d1b6bd8d\\\",\\\"canonical_evidence_mode\\\":\\\"summary\\\",\\\"canonical_hash\\\":\\\"493f4e27793bd3cf7063f3c469d83bed8309fd03e2015525a734ce39d1b6bd8d\\\",\\\"compliance_classification\\\":\\\"COMPLIANT\\\",\\\"defect_counts_by_severity\\\":{\\\"CRITICAL\\\":0,\\\"INFORMATIONAL\\\":0,\\\"MAJOR\\\":0,\\\"MINOR\\\":0},\\\"defect_location_evidence\\\":[],\\\"exact_version_status\\\":\\\"EXACT_VERSION\\\",\\\"hash_computation_status\\\":\\\"SUCCEEDED\\\",\\\"structural_acceptance_status\\\":\\\"STRUCTURALLY_ACCEPTED\\\",\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validity_classification\\\":\\\"VALID\\\"}}\\n\",\n      \"stderr\": \"\"\n    },\n    {\n      \"artifact\": \"std/STD-PRG-001_v0.3.1.txt\",\n      \"status\": \"PASS\",\n      \"stdout\": \"{\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validation_summary_result\\\":{\\\"archival_status\\\":\\\"ACTIVE_EVALUATION\\\",\\\"canonical_ast_digest\\\":\\\"34f181b777d1a156244eb09db31ce4531516b22dbc679d756f1adcdfcc226d93\\\",\\\"canonical_evidence_mode\\\":\\\"summary\\\",\\\"canonical_hash\\\":\\\"34f181b777d1a156244eb09db31ce4531516b22dbc679d756f1adcdfcc226d93\\\",\\\"compliance_classification\\\":\\\"COMPLIANT\\\",\\\"defect_counts_by_severity\\\":{\\\"CRITICAL\\\":0,\\\"INFORMATIONAL\\\":0,\\\"MAJOR\\\":0,\\\"MINOR\\\":0},\\\"defect_location_evidence\\\":[],\\\"exact_version_status\\\":\\\"EXACT_VERSION\\\",\\\"hash_computation_status\\\":\\\"SUCCEEDED\\\",\\\"structural_acceptance_status\\\":\\\"STRUCTURALLY_ACCEPTED\\\",\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validity_classification\\\":\\\"VALID\\\"}}\\n\",\n      \"stderr\": \"\"\n    },\n    {\n      \"artifact\": \"std/STD-SPL-001_v0.4.0.txt\",\n      \"status\": \"PASS\",\n      \"stdout\": \"{\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validation_summary_result\\\":{\\\"archival_status\\\":\\\"ACTIVE_EVALUATION\\\",\\\"canonical_ast_digest\\\":\\\"193a1d93753a8e2726ebefb00a12584a4af4a49f09cd9add9a1c3a1a7f22e3d8\\\",\\\"canonical_evidence_mode\\\":\\\"summary\\\",\\\"canonical_hash\\\":\\\"193a1d93753a8e2726ebefb00a12584a4af4a49f09cd9add9a1c3a1a7f22e3d8\\\",\\\"compliance_classification\\\":\\\"COMPLIANT\\\",\\\"defect_counts_by_severity\\\":{\\\"CRITICAL\\\":0,\\\"INFORMATIONAL\\\":0,\\\"MAJOR\\\":0,\\\"MINOR\\\":0},\\\"defect_location_evidence\\\":[],\\\"exact_version_status\\\":\\\"EXACT_VERSION\\\",\\\"hash_computation_status\\\":\\\"SUCCEEDED\\\",\\\"structural_acceptance_status\\\":\\\"STRUCTURALLY_ACCEPTED\\\",\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validity_classification\\\":\\\"VALID\\\"}}\\n\",\n      \"stderr\": \"\"\n    },\n    {\n      \"artifact\": \"std/STD-STSF-004_v7.8.23_reconstructed.txt\",\n      \"status\": \"PASS\",\n      \"stdout\": \"{\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validation_summary_result\\\":{\\\"archival_status\\\":\\\"ACTIVE_EVALUATION\\\",\\\"canonical_ast_digest\\\":\\\"e18f2e7e86637a41820a3ae72184b150c3f6d2f4a6fc0b061710098b0d2cfe90\\\",\\\"canonical_evidence_mode\\\":\\\"summary\\\",\\\"canonical_hash\\\":\\\"e18f2e7e86637a41820a3ae72184b150c3f6d2f4a6fc0b061710098b0d2cfe90\\\",\\\"compliance_classification\\\":\\\"COMPLIANT\\\",\\\"defect_counts_by_severity\\\":{\\\"CRITICAL\\\":0,\\\"INFORMATIONAL\\\":0,\\\"MAJOR\\\":0,\\\"MINOR\\\":0},\\\"defect_location_evidence\\\":[],\\\"exact_version_status\\\":\\\"EXACT_VERSION\\\",\\\"hash_computation_status\\\":\\\"SUCCEEDED\\\",\\\"structural_acceptance_status\\\":\\\"STRUCTURALLY_ACCEPTED\\\",\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validity_classification\\\":\\\"VALID\\\"}}\\n\",\n      \"stderr\": \"\"\n    }\n  ]\n}\n"
+    },
+    {
+      "command": [
+        "/mnt/data/_nested_manifest_work/blueprint/STSF_SOURCE_v0.1.43/prg.py",
+        "validate"
+      ],
+      "gate": "PRG_VALIDATION",
+      "returncode": 0,
+      "status": "PASS",
+      "stderr": "",
+      "stdout": "{\n  \"layer\": \"PRG\",\n  \"status\": \"PASS\",\n  \"execution_mode\": \"non-executing-AST-validation\",\n  \"results\": [\n    {\n      \"identifier\": \"PRG-STSF-CORE-001\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    },\n    {\n      \"identifier\": \"PRG-PRG-001\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    },\n    {\n      \"identifier\": \"PRG-SPL-001\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    },\n    {\n      \"identifier\": \"PRG-CMP-001\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    }\n  ]\n}\n"
+    },
+    {
+      "command": [
+        "/mnt/data/_nested_manifest_work/blueprint/STSF_SOURCE_v0.1.43/spl.py",
+        "validate"
+      ],
+      "gate": "SPL_VALIDATION",
+      "returncode": 0,
+      "status": "PASS",
+      "stderr": "",
+      "stdout": "{\n  \"layer\": \"SPL\",\n  \"results\": [\n    {\n      \"errors\": [],\n      \"family\": \"STSF\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"errors\": [],\n      \"family\": \"PRG\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"errors\": [],\n      \"family\": \"SPL\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"errors\": [],\n      \"family\": \"CMP\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"errors\": [],\n      \"family\": \"SPL_REFERENCE\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"errors\": [],\n      \"family\": \"SPL_LANGUAGE\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "command": [
+        "/mnt/data/_nested_manifest_work/blueprint/STSF_SOURCE_v0.1.43/cmp/tests/test_cmp_cli.py"
+      ],
+      "gate": "CMP_RUNTIME_TESTS",
+      "returncode": 0,
+      "status": "PASS",
+      "stderr": "",
+      "stdout": "PASS\n"
+    },
+    {
+      "command": [
+        "/mnt/data/_nested_manifest_work/blueprint/STSF_SOURCE_v0.1.43/validation/test_core_security.py"
+      ],
+      "gate": "CORE_SECURITY_TESTS",
+      "returncode": 0,
+      "status": "PASS",
+      "stderr": "",
+      "stdout": "PASS\n"
+    },
+    {
+      "artifacts": [],
+      "gate": "NORMALIZATION",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [],
+      "gate": "RESIDUE",
+      "status": "PASS"
+    }
+  ],
+  "nested_manifest_regression": "PASS",
+  "operation": "stsf.validate",
+  "package": "STSF_SOURCE_v0.1.43",
+  "status": "PASS",
+  "validator_self_test": "64/64 PASS"
+}

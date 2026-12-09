@@ -1,0 +1,11 @@
+{
+  "registry_id": "AUTHORITY_REGISTRY",
+  "version": "0.1.0",
+  "package_version": "STSF_SOURCE_v0.1.23",
+  "root_authority": {
+    "identifier": "STD-STSF-004",
+    "version": "7.8.23",
+    "path": "std/STD-STSF-004_v7.8.23_reconstructed.txt",
+    "variant": "reconstructed"
+  }
+}

@@ -1,0 +1,7 @@
+STSF_SOURCE_v0.1.28
+- Repaired the third identified governing-standard defect without changing STSF authority version 7.8.23.
+- SCHEMA_VALIDATE_SOURCE_SYSTEM_INPUT now carries the parent standard, PRG source, SPL language text, target STSF version, and archival mode explicitly.
+- IFACE_VALIDATE_SOURCE_SYSTEM no longer depends on undeclared filesystem or working-directory context.
+- A filesystem-root invocation is retained only as a host adapter that captures a complete logical input before validation.
+- Incremented the included validator implementation from PRG-VALIDATE-001_v0.1.6.py to PRG-VALIDATE-001_v0.1.7.py while retaining STD-VALIDATE-001 package authority version 0.1.5.
+- Added regression probes for missing content, content/hash mismatch, direct closed-input validation, and validation after the source filesystem is removed.

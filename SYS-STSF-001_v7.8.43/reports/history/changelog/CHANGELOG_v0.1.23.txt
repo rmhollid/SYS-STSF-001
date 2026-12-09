@@ -1,0 +1,10 @@
+STSF_SOURCE v0.1.23
+
+- Reconstructed stale STSF, PRG, and SPL program authority bindings.
+- Added operational PRG and SPL functions and semantic validation.
+- Replaced the nonterminating root validation path with bounded direct gates.
+- Expanded compute validation to positive, negative, preservation, receipt, and metadata-isolation vectors.
+- Normalized root version and variant representation.
+- Updated tool registry package identity.
+- Added reproducible current validation evidence.
+- CTI status: CTI_EXTERNAL_UNAVAILABLE; no CTI execution or opinion claimed.

@@ -1,0 +1,14 @@
+STSF_SOURCE_v0.1.46 CHANGELOG
+
+SCOPE
+- Repair the canonicalization audit-request contract without changing STSF authority version 7.8.23.
+
+CHANGES
+- Added required canonical_evidence_mode to SCHEMA_CANONICALIZE_DOCUMENT_INPUT.
+- Defined standard mode to omit canonical_byte_sequence_hex and audit mode to emit it exactly.
+- Aligned logical runtime, CLI, task-json adapter, validator self-tests, and focused regressions.
+
+IMPLEMENTATION VERSIONS
+- PRG-STSF-CORE-001 v0.1.23 -> v0.1.24.
+- SPL-STSF-CORE-001 v0.2.9 -> v0.2.10.
+- PRG-VALIDATE-001 v0.1.21 -> v0.1.22.

@@ -1,0 +1,17 @@
+module examples.records_and_enums;
+export { main, Status, Command };
+
+record Command { id: Int, name: String }
+enum Status { Ready, Failed }
+
+pure fn status_code(status: Status) -> Int {
+    return match status {
+        case Ready => 1;
+        case Failed => 0;
+    };
+}
+
+pure fn main() -> Int {
+    const command: Command = Command { id: 7, name: "run" };
+    return command.id + status_code(Ready);
+}

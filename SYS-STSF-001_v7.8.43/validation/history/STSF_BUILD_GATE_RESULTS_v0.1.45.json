@@ -1,0 +1,134 @@
+{
+  "package": "STSF_SOURCE_v0.1.45",
+  "operation": "stsf.validate",
+  "status": "PASS",
+  "duration_seconds": 2.344,
+  "gates": [
+    {
+      "gate": "MANIFEST_VALIDATION",
+      "status": "PASS",
+      "execution_blocked": false
+    },
+    {
+      "gate": "ROOT_SAFETY",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "gate": "PARENT_REGISTRY_VALIDATION",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "gate": "PRG_STATIC_VALIDATION",
+      "status": "PASS",
+      "results": [
+        {
+          "family": "STSF",
+          "status": "PASS",
+          "errors": []
+        },
+        {
+          "family": "PRG",
+          "status": "PASS",
+          "errors": []
+        },
+        {
+          "family": "SPL",
+          "status": "PASS",
+          "errors": []
+        },
+        {
+          "family": "CMP",
+          "status": "PASS",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "gate": "STD_VALIDATION",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/mnt/data/_stsf_thirteenth_defect_work/blueprint/STSF_SOURCE_v0.1.45/std.py",
+        "validate"
+      ],
+      "stdout": "{\n  \"layer\": \"STD\",\n  \"status\": \"PASS\",\n  \"results\": [\n    {\n      \"artifact\": \"std/STD-CMP-001_v1.1.0.txt\",\n      \"status\": \"PASS\",\n      \"stdout\": \"{\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validation_summary_result\\\":{\\\"archival_status\\\":\\\"ACTIVE_EVALUATION\\\",\\\"canonical_ast_digest\\\":\\\"493f4e27793bd3cf7063f3c469d83bed8309fd03e2015525a734ce39d1b6bd8d\\\",\\\"canonical_evidence_mode\\\":\\\"summary\\\",\\\"canonical_hash\\\":\\\"493f4e27793bd3cf7063f3c469d83bed8309fd03e2015525a734ce39d1b6bd8d\\\",\\\"compliance_classification\\\":\\\"COMPLIANT\\\",\\\"defect_counts_by_severity\\\":{\\\"CRITICAL\\\":0,\\\"INFORMATIONAL\\\":0,\\\"MAJOR\\\":0,\\\"MINOR\\\":0},\\\"defect_location_evidence\\\":[],\\\"exact_version_status\\\":\\\"EXACT_VERSION\\\",\\\"hash_computation_status\\\":\\\"SUCCEEDED\\\",\\\"structural_acceptance_status\\\":\\\"STRUCTURALLY_ACCEPTED\\\",\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validity_classification\\\":\\\"VALID\\\"}}\\n\",\n      \"stderr\": \"\"\n    },\n    {\n      \"artifact\": \"std/STD-PRG-001_v0.3.1.txt\",\n      \"status\": \"PASS\",\n      \"stdout\": \"{\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validation_summary_result\\\":{\\\"archival_status\\\":\\\"ACTIVE_EVALUATION\\\",\\\"canonical_ast_digest\\\":\\\"34f181b777d1a156244eb09db31ce4531516b22dbc679d756f1adcdfcc226d93\\\",\\\"canonical_evidence_mode\\\":\\\"summary\\\",\\\"canonical_hash\\\":\\\"34f181b777d1a156244eb09db31ce4531516b22dbc679d756f1adcdfcc226d93\\\",\\\"compliance_classification\\\":\\\"COMPLIANT\\\",\\\"defect_counts_by_severity\\\":{\\\"CRITICAL\\\":0,\\\"INFORMATIONAL\\\":0,\\\"MAJOR\\\":0,\\\"MINOR\\\":0},\\\"defect_location_evidence\\\":[],\\\"exact_version_status\\\":\\\"EXACT_VERSION\\\",\\\"hash_computation_status\\\":\\\"SUCCEEDED\\\",\\\"structural_acceptance_status\\\":\\\"STRUCTURALLY_ACCEPTED\\\",\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validity_classification\\\":\\\"VALID\\\"}}\\n\",\n      \"stderr\": \"\"\n    },\n    {\n      \"artifact\": \"std/STD-SPL-001_v0.4.0.txt\",\n      \"status\": \"PASS\",\n      \"stdout\": \"{\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validation_summary_result\\\":{\\\"archival_status\\\":\\\"ACTIVE_EVALUATION\\\",\\\"canonical_ast_digest\\\":\\\"193a1d93753a8e2726ebefb00a12584a4af4a49f09cd9add9a1c3a1a7f22e3d8\\\",\\\"canonical_evidence_mode\\\":\\\"summary\\\",\\\"canonical_hash\\\":\\\"193a1d93753a8e2726ebefb00a12584a4af4a49f09cd9add9a1c3a1a7f22e3d8\\\",\\\"compliance_classification\\\":\\\"COMPLIANT\\\",\\\"defect_counts_by_severity\\\":{\\\"CRITICAL\\\":0,\\\"INFORMATIONAL\\\":0,\\\"MAJOR\\\":0,\\\"MINOR\\\":0},\\\"defect_location_evidence\\\":[],\\\"exact_version_status\\\":\\\"EXACT_VERSION\\\",\\\"hash_computation_status\\\":\\\"SUCCEEDED\\\",\\\"structural_acceptance_status\\\":\\\"STRUCTURALLY_ACCEPTED\\\",\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validity_classification\\\":\\\"VALID\\\"}}\\n\",\n      \"stderr\": \"\"\n    },\n    {\n      \"artifact\": \"std/STD-STSF-004_v7.8.23_reconstructed.txt\",\n      \"status\": \"PASS\",\n      \"stdout\": \"{\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validation_summary_result\\\":{\\\"archival_status\\\":\\\"ACTIVE_EVALUATION\\\",\\\"canonical_ast_digest\\\":\\\"d0f84ab6d5f5a54f584060d42be2f997fcdd86ff26af3600653b3ae035994277\\\",\\\"canonical_evidence_mode\\\":\\\"summary\\\",\\\"canonical_hash\\\":\\\"d0f84ab6d5f5a54f584060d42be2f997fcdd86ff26af3600653b3ae035994277\\\",\\\"compliance_classification\\\":\\\"COMPLIANT\\\",\\\"defect_counts_by_severity\\\":{\\\"CRITICAL\\\":0,\\\"INFORMATIONAL\\\":0,\\\"MAJOR\\\":0,\\\"MINOR\\\":0},\\\"defect_location_evidence\\\":[],\\\"exact_version_status\\\":\\\"EXACT_VERSION\\\",\\\"hash_computation_status\\\":\\\"SUCCEEDED\\\",\\\"structural_acceptance_status\\\":\\\"STRUCTURALLY_ACCEPTED\\\",\\\"validation_output_mode\\\":\\\"summary\\\",\\\"validity_classification\\\":\\\"VALID\\\"}}\\n\",\n      \"stderr\": \"\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "gate": "PRG_VALIDATION",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/mnt/data/_stsf_thirteenth_defect_work/blueprint/STSF_SOURCE_v0.1.45/prg.py",
+        "validate"
+      ],
+      "stdout": "{\n  \"layer\": \"PRG\",\n  \"status\": \"PASS\",\n  \"execution_mode\": \"non-executing-AST-validation\",\n  \"results\": [\n    {\n      \"identifier\": \"PRG-STSF-CORE-001\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    },\n    {\n      \"identifier\": \"PRG-PRG-001\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    },\n    {\n      \"identifier\": \"PRG-SPL-001\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    },\n    {\n      \"identifier\": \"PRG-CMP-001\",\n      \"status\": \"PASS\",\n      \"errors\": []\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "gate": "SPL_VALIDATION",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/mnt/data/_stsf_thirteenth_defect_work/blueprint/STSF_SOURCE_v0.1.45/spl.py",
+        "validate"
+      ],
+      "stdout": "{\n  \"layer\": \"SPL\",\n  \"results\": [\n    {\n      \"errors\": [],\n      \"family\": \"STSF\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"errors\": [],\n      \"family\": \"PRG\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"errors\": [],\n      \"family\": \"SPL\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"errors\": [],\n      \"family\": \"CMP\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"errors\": [],\n      \"family\": \"SPL_REFERENCE\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"errors\": [],\n      \"family\": \"SPL_LANGUAGE\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"status\": \"PASS\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "gate": "CMP_RUNTIME_TESTS",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/mnt/data/_stsf_thirteenth_defect_work/blueprint/STSF_SOURCE_v0.1.45/cmp/tests/test_cmp_cli.py"
+      ],
+      "stdout": "PASS\n",
+      "stderr": ""
+    },
+    {
+      "gate": "CORE_SECURITY_TESTS",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/mnt/data/_stsf_thirteenth_defect_work/blueprint/STSF_SOURCE_v0.1.45/validation/test_core_security.py"
+      ],
+      "stdout": "PASS\n",
+      "stderr": ""
+    },
+    {
+      "gate": "SPL_SOURCE_COMPLIANCE_TESTS",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/mnt/data/_stsf_thirteenth_defect_work/blueprint/STSF_SOURCE_v0.1.45/validation/test_spl_source_compliance.py"
+      ],
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"checks\": 8,\n  \"source_system_result\": {\n    \"source_system_validity_classification\": \"VALID\",\n    \"source_system_compliance_classification\": \"NON_COMPLIANT\",\n    \"defects\": [],\n    \"parent_document_validation_result\": {\n      \"structural_acceptance_status\": \"STRUCTURALLY_ACCEPTED\",\n      \"validity_classification\": \"VALID\",\n      \"compliance_classification\": \"COMPLIANT\",\n      \"exact_version_status\": \"EXACT_VERSION\",\n      \"archival_status\": \"ACTIVE_EVALUATION\",\n      \"defects\": [],\n      \"hash_computation_status\": \"SUCCEEDED\",\n      \"canonical_hash\": \"d0f84ab6d5f5a54f584060d42be2f997fcdd86ff26af3600653b3ae035994277\",\n      \"canonical_ast_digest\": \"d0f84ab6d5f5a54f584060d42be2f997fcdd86ff26af3600653b3ae035994277\",\n      \"validation_output_mode\": \"standard\",\n      \"canonical_evidence_mode\": \"standard\"\n    },\n    \"spl_document_validation_result\": {\n      \"structural_acceptance_status\": \"STRUCTURALLY_ACCEPTED\",\n      \"validity_classification\": \"VALID\",\n      \"compliance_classification\": \"NON_COMPLIANT\",\n      \"exact_version_status\": \"LEGACY\",\n      \"archival_status\": \"ACTIVE_EVALUATION\",\n      \"defects\": [],\n      \"hash_computation_status\": \"SUCCEEDED\",\n      \"canonical_hash\": \"7bab581a1c9317fb7caaba83bce4da6af539dcee10306913ca74bc24ed4afac7\",\n      \"canonical_ast_digest\": \"7bab581a1c9317fb7caaba83bce4da6af539dcee10306913ca74bc24ed4afac7\",\n      \"validation_output_mode\": \"standard\",\n      \"canonical_evidence_mode\": \"standard\"\n    }\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "gate": "RECORD_PLACEMENT_TESTS",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/mnt/data/_stsf_thirteenth_defect_work/blueprint/STSF_SOURCE_v0.1.45/validation/test_thirteenth_defect.py"
+      ],
+      "stdout": "{\n  \"package\": \"STSF_SOURCE_v0.1.45\",\n  \"scope\": \"intrinsic record semantic placement\",\n  \"status\": \"PASS\",\n  \"checks\": [\n    {\n      \"check\": \"record_present_once\",\n      \"status\": \"PASS\",\n      \"detail\": 1\n    },\n    {\n      \"check\": \"record_under_requirement_heading\",\n      \"status\": \"PASS\",\n      \"detail\": {\n        \"requirement_heading\": 80650,\n        \"record\": 81898,\n        \"interface_heading\": 82685\n      }\n    },\n    {\n      \"check\": \"current_standard_compliant\",\n      \"status\": \"PASS\",\n      \"detail\": {\n        \"archival_status\": \"ACTIVE_EVALUATION\",\n        \"canonical_ast_digest\": \"d0f84ab6d5f5a54f584060d42be2f997fcdd86ff26af3600653b3ae035994277\",\n        \"canonical_evidence_mode\": \"standard\",\n        \"canonical_hash\": \"d0f84ab6d5f5a54f584060d42be2f997fcdd86ff26af3600653b3ae035994277\",\n        \"compliance_classification\": \"COMPLIANT\",\n        \"defects\": [],\n        \"exact_version_status\": \"EXACT_VERSION\",\n        \"hash_computation_status\": \"SUCCEEDED\",\n        \"structural_acceptance_status\": \"STRUCTURALLY_ACCEPTED\",\n        \"validation_output_mode\": \"standard\",\n        \"validity_classification\": \"VALID\"\n      }\n    },\n    {\n      \"check\": \"misplaced_record_rejected\",\n      \"status\": \"PASS\",\n      \"detail\": {\n        \"returncode\": 0,\n        \"placement_defects\": [\n          {\n            \"auto_fix_allowed\": false,\n            \"defect_id\": \"DEFECT-7921A1539EFC82DC7BF7BF8C\",\n            \"error_code\": \"ERR_STSF_RECORD_SET\",\n            \"expected\": \"heading=Requirement Records\",\n            \"location\": \"/record/requirements/REQ-STSF-CORE-LAYER-001/placement\",\n            \"message\": \"Intrinsic record instance appears under the wrong third-level semantic family heading.\",\n            \"observed\": \"heading=Validation Rule Records\",\n            \"remediation_class\": \"SEMANTIC\",\n            \"rule_id\": \"VAL-STSF-010\",\n            \"severity\": \"MAJOR\"\n          }\n        ]\n      }\n    },\n    {\n      \"check\": \"misplaced_record_noncompliant\",\n      \"status\": \"PASS\",\n      \"detail\": {\n        \"archival_status\": \"ACTIVE_EVALUATION\",\n        \"canonical_ast_digest\": \"af65a30d2d1e0af8f4b59cb09ab939a63c021741886f17a50dcc4636b1f37c08\",\n        \"canonical_evidence_mode\": \"standard\",\n        \"canonical_hash\": \"af65a30d2d1e0af8f4b59cb09ab939a63c021741886f17a50dcc4636b1f37c08\",\n        \"compliance_classification\": \"NON_COMPLIANT\",\n        \"defects\": [\n          {\n            \"auto_fix_allowed\": false,\n            \"defect_id\": \"DEFECT-7921A1539EFC82DC7BF7BF8C\",\n            \"error_code\": \"ERR_STSF_RECORD_SET\",\n            \"expected\": \"heading=Requirement Records\",\n            \"location\": \"/record/requirements/REQ-STSF-CORE-LAYER-001/placement\",\n            \"message\": \"Intrinsic record instance appears under the wrong third-level semantic family heading.\",\n            \"observed\": \"heading=Validation Rule Records\",\n            \"remediation_class\": \"SEMANTIC\",\n            \"rule_id\": \"VAL-STSF-010\",\n            \"severity\": \"MAJOR\"\n          },\n          {\n            \"auto_fix_allowed\": false,\n            \"defect_id\": \"DEFECT-07EE51CE871405F3A3FDCBD5\",\n            \"error_code\": \"ERR_STSF_TRACEABILITY\",\n            \"expected\": \"Each traceability record links a declared requirement to declared validation or artifact surfaces deterministically.\",\n            \"location\": \"/record/traceability\",\n            \"message\": \"Traceability records are unresolved or non-deterministic.\",\n            \"observed\": \"TRACE-STSF-006:source_requirement_id=REQ-STSF-CORE-LAYER-001; TRACE-STSF-007:source_requirement_id=REQ-STSF-CORE-LAYER-001; TRACE-STSF-008:source_requirement_id=REQ-STSF-CORE-LAYER-001; TRACE-STSF-009:source_requirement_id=REQ-STSF-CORE-LAYER-001; TRACE-STSF-010:source_requirement_id=REQ-STSF-CORE-LAYER-001; TRACE-STSF-013:source_requirement_id=REQ-STSF-CORE-LAYER-001; TRACE-STSF-014:source_requirement_id=REQ-STSF-CORE-LAYER-001\",\n            \"remediation_class\": \"SEMANTIC\",\n            \"rule_id\": \"VAL-STSF-012\",\n            \"severity\": \"MAJOR\"\n          }\n        ],\n        \"exact_version_status\": \"EXACT_VERSION\",\n        \"hash_computation_status\": \"SUCCEEDED\",\n        \"structural_acceptance_status\": \"STRUCTURALLY_ACCEPTED\",\n        \"validation_output_mode\": \"standard\",\n        \"validity_classification\": \"VALID\"\n      }\n    },\n    {\n      \"check\": \"misplaced_record_excluded_from_canonical_records\",\n      \"status\": \"PASS\",\n      \"detail\": [\n        {\n          \"failure_code\": \"ERR_STSF_RECORD_SET\",\n          \"implementation_class\": \"record_extraction_and_profile_validation\",\n          \"priority\": \"CRITICAL\",\n          \"rationale\": \"Self-hosting codebase-profile conformance requires actual record instances for every intrinsic record family and complete materialized integral surface coverage.\",\n          \"requirement_id\": \"REQ-STSF-CODEBASE-001\",\n          \"statement\": \"A self-hosting STSF document claiming STSF_CODEBASE_PROFILE SHALL instantiate requirement, interface, artifact, traceability, and validation-rule records sufficient to support deterministic materialized integral surface generation.\",\n          \"testability\": \"EXACT\"\n        },\n        {\n          \"failure_code\": \"ERR_STSF_DOCUMENT_BYTE_DECODING\",\n          \"implementation_class\": \"byte_boundary_and_utf8_validation\",\n          \"priority\": \"CRITICAL\",\n          \"rationale\": \"A byte-preserving logical interface is required to represent and deterministically reject invalid UTF-8 rather than hiding decoding outside the governed interface.\",\n          \"requirement_id\": \"REQ-STSF-INPUT-001\",\n          \"statement\": \"Document parsing and validation SHALL receive the exact candidate byte sequence through canonical RFC 4648 Base64 and SHALL apply strict UTF-8 decoding before normalization.\",\n          \"testability\": \"EXACT\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "gate": "NORMALIZATION",
+      "status": "PASS",
+      "artifacts": []
+    },
+    {
+      "gate": "RESIDUE",
+      "status": "PASS",
+      "artifacts": []
+    }
+  ],
+  "errors": [],
+  "cti_status": "CTI_EXTERNAL_UNAVAILABLE"
+}

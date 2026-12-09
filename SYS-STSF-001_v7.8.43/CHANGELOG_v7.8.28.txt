@@ -1,0 +1,13 @@
+SYS-STSF-001 / VERSION 7.8.28 / REVIEW
+DATE: 2026-10-09
+BASELINE: SYS-STSF-001_v7.8.27_REVIEW.tar.gz
+SCOPE: Core-STD print layout only.
+
+- Reconstructed core STD as STD-STSF-001 v7.8.28 REVIEW.
+- Added 10.14 PRINTABLE_PAGE_FORMAT for Letter/A4 plain-text page fitting.
+- Updated the self-hosting exact version constants to 7.8.28.
+- Updated root descriptor, registry, human access file, and manifests.
+- Archived prior v7.8.27 build status, retained other historical evidence.
+- Left unrelated program, validator, canonicalization, and SPL/PRG fixes
+  to separate independently validated reconstruction cycles.
+- No production or compliance claim is made.

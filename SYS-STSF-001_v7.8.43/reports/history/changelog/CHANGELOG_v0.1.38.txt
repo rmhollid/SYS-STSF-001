@@ -1,0 +1,7 @@
+STSF_SOURCE_v0.1.38
+- Repaired the first refreshed validation-foundation blocker without changing STSF authority version 7.8.23.
+- Made document validation, canonicalization, artifact generation, and source-system logical outputs conform to their closed STSF schemas.
+- Removed CLI transport fields from governed interface results and derived process exit status separately.
+- Converted source-system failures to canonical SCHEMA_DEFECT_RECORD objects.
+- Incremented the included validator implementation from PRG-VALIDATE-001_v0.1.14.py to PRG-VALIDATE-001_v0.1.15.py while retaining STD-VALIDATE-001 authority version 0.1.5.
+- Preserved the remaining refreshed validation-foundation blockers for separate repair.

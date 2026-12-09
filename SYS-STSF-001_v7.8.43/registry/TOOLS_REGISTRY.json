@@ -1,0 +1,8 @@
+{
+  "registry_id": "TOOLS_REGISTRY",
+  "version": "0.2.1",
+  "package_version": "SYS-STSF-001_v7.8.43",
+  "purpose": "Register packaged tools included under the STSF root tools/ folder and preserve each included tool authority boundary.",
+  "tools": {},
+  "canonical_family_registry": "registry/PARENT_STANDARD_REGISTRY.json"
+}

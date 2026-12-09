@@ -1,0 +1,1 @@
+R15: make source-function fingerprints independent of Python AST display defaults; validate the separate artifact/inventory path domains; preserve explicit strict-UTF-8 source failures.
