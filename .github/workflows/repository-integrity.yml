@@ -121,6 +121,31 @@ jobs:
           baseline = {root: verify(root) for _, root in packages}
           print(f"Active package: {active}", flush=True)
 
+          # If the active source archive is published, bind it to the exact
+          # tracked payload as well as to its transport checksum above.
+          active_archive = Path(f"{active.name}.tar.gz")
+          if active_archive.is_file():
+              expected_files = inventory(active)
+              archived_files = set()
+              with tarfile.open(active_archive, "r:gz") as tar:
+                  for member in tar:
+                      member_path = PurePosixPath(member.name)
+                      require(member_path.parts[0] == active.name,
+                              f"Unexpected archive root: {member.name}")
+                      if not member.isfile():
+                          continue
+                      relpath = PurePosixPath(*member_path.parts[1:]).as_posix()
+                      require(relpath in expected_files and relpath not in archived_files,
+                              f"Extra or duplicate archived file: {member.name}")
+                      with tar.extractfile(member) as stream:
+                          require(hashlib.file_digest(stream, "sha256").hexdigest()
+                                  == digest(active / relpath),
+                                  f"Archive differs from checkout: {relpath}")
+                      archived_files.add(relpath)
+              require(archived_files == expected_files,
+                      f"Active archive is missing tracked files: {expected_files - archived_files}")
+              print(f"Archive and checkout match: {len(archived_files)} files", flush=True)
+
           for directory in ("std", "prg", "spl", "cmp", "registry", "tools",
                             "validation", "reports", "archive", "artifacts"):
               require((active / directory).is_dir(), f"Missing active directory: {directory}")
